@@ -201,7 +201,7 @@
     <!-- Greeting Row -->
     <div class="flex items-center gap-2 mb-3">
       <h1 onclick="openSettingsModal()" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-1.5 group">
-        <span>Hi, <span id="userNameDisplay" class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">Bambi</span></span>
+        <span>Hi, <span id="userNameDisplay" class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">BunBun</span></span>
         <!-- Sparkle Star -->
         <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/>
@@ -398,7 +398,7 @@
       <div class="surface-card rounded-[24px] p-5 space-y-4">
         <div>
           <label class="block text-xs font-bold mb-1.5 opacity-80">Your Bunny Name</label>
-          <input id="settingsUserNameInput" type="text" placeholder="e.g. Bambi"
+          <input id="settingsUserNameInput" type="text" placeholder="e.g. BunBun"
             class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
 
@@ -623,7 +623,7 @@
   <script>
     // Default Application State
     const DEFAULT_STATE = {
-      userName: 'Bambi',
+      userName: 'BunBun',
       partnerName: 'Owner',
       partnerRole: 'Caretaker',
       points: 0,
@@ -846,7 +846,7 @@
     }
 
     function saveSettingsFromModal() {
-      state.userName = document.getElementById('modalUserNameInput').value.trim() || 'Bambi';
+      state.userName = document.getElementById('modalUserNameInput').value.trim() || 'BunBun';
       state.partnerName = document.getElementById('modalPartnerNameInput').value.trim() || 'Owner';
       state.partnerRole = document.getElementById('modalPartnerRoleInput').value.trim() || 'Caretaker';
       closeModal('settingsModal');
@@ -855,7 +855,7 @@
     }
 
     function saveSettingsFromTab() {
-      state.userName = document.getElementById('settingsUserNameInput').value.trim() || 'Bambi';
+      state.userName = document.getElementById('settingsUserNameInput').value.trim() || 'BunBun';
       state.partnerName = document.getElementById('settingsPartnerNameInput').value.trim() || 'Owner';
       state.partnerRole = document.getElementById('settingsPartnerRoleInput').value.trim() || 'Caretaker';
       saveState();
