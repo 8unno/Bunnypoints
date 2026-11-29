@@ -1010,12 +1010,12 @@
     // 2. Enable Firestore Database & Anonymous Authentication
     // 3. Copy your firebaseConfig object from Project Settings and paste it here:
     const STANDALONE_FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyAnJEIH-IftnFGJ8nQVtQl-HXrH-V0waxw",
+      authDomain: "bunny-points-sa.firebaseapp.com",
+      projectId: "bunny-points-sa",
+      storageBucket: "bunny-points-sa.firebasestorage.app",
+      messagingSenderId: "901252887296",
+      appId: "1:901252887296:web:67582e9abf2d9b7f1439e5"
     };
 
     // Support both embedded environment globals and standalone GitHub Pages config
@@ -1045,11 +1045,11 @@
         {
           id: 101,
           emoji: '💧',
-          title: 'Drink 3 bottles of water',
+          title: 'Drink 3 bottles of water (500ml)',
           points: 15,
           penalty: 5,
           requireProof: true,
-          proofHint: 'Photo / Screenshot',
+          proofHint: 'Photo',
           repeatable: true,
           status: 'todo', // 'todo' | 'review' | 'approved' | 'rejected'
           proofDataUrl: '',
@@ -1060,11 +1060,11 @@
         {
           id: 102,
           emoji: '🪥',
-          title: 'Brush your teeth',
+          title: 'Lunch',
           points: 10,
           penalty: 5,
           requireProof: true,
-          proofHint: '5 sec video',
+          proofHint: 'Photo',
           repeatable: true,
           status: 'todo',
           proofDataUrl: '',
@@ -1078,8 +1078,8 @@
           title: 'Take your morning meds',
           points: 15,
           penalty: 10,
-          requireProof: false,
-          proofHint: '',
+          requireProof: true,
+          proofHint: '5 sec video',
           repeatable: true,
           status: 'todo',
           proofDataUrl: '',
@@ -1090,7 +1090,7 @@
       ],
       rewards: [
         { id: 1, emoji: '🐰', title: 'Head Pats & Cuddles', cost: 25 },
-        { id: 2, emoji: '🧋', title: 'Favorite Boba or Sweet Treat', cost: 75 },
+        { id: 2, emoji: '🧋', title: 'Sweet Treat', cost: 75 },
         { id: 3, emoji: '🎬', title: 'Cozy Movie Night Pick', cost: 120 }
       ],
       activity: []
