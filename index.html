@@ -2097,7 +2097,6 @@
       views.forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
 
-        // Mobile bottom bar active state
         const navBtn = document.getElementById(`nav-${v}`);
         if (navBtn) {
           if (v === tabName) {
@@ -2109,7 +2108,6 @@
           }
         }
 
-        // Desktop/Tablet sidebar active state
         const sideBtn = document.getElementById(`side-nav-${v}`);
         if (sideBtn) {
           if (v === tabName) {
@@ -2130,10 +2128,9 @@
         markChatRead();
         renderAll();
         setTimeout(scrollChatToBottom, 50);
-        }
-        
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } // <-- Make sure this closing brace is AFTER the if (tabName === 'chat') block!
 
     function populateSettingsInputs() {
       document.getElementById('settingsUserNameInput').value = state.userName;
