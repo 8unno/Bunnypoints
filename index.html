@@ -2130,7 +2130,7 @@
         setTimeout(scrollChatToBottom, 50);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    } // <-- Make sure this closing brace is AFTER the if (tabName === 'chat') block!
+    }
 
     function populateSettingsInputs() {
       document.getElementById('settingsUserNameInput').value = state.userName;
@@ -3008,7 +3008,6 @@
 
       // 4. Partner Card & Settings Role Controls
       document.getElementById('partnerNameDisplay').textContent = state.partnerName;
-      document.getElementById('partnerRoleDisplay').textContent = state.partnerRole;
       document.getElementById('partnerCardActionBtn').textContent = isOwnerMode ? 'Bunny Mode' : 'Owner Mode';
 
       document.getElementById('homeAddTaskBtn').classList.toggle('hidden', !isOwnerMode);
