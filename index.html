@@ -2091,8 +2091,8 @@
         toast.classList.add('opacity-0', '-translate-y-3');
       }, 2600);
     }
-    currentActiveTab = tabName;
     function switchTab(tabName) {
+      currentActiveTab = tabName;
       const views = ['home', 'tasks', 'chat', 'ledger', 'shop', 'settings'];
       views.forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
@@ -2125,13 +2125,14 @@
       if (tabName === 'settings') {
         populateSettingsInputs();
         updateNotifPermissionLabel();
+      }
       if (tabName === 'chat') {
-      markChatRead();
-      renderAll();
-      setTimeout(scrollChatToBottom, 50);
-      }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        markChatRead();
+        renderAll();
+        setTimeout(scrollChatToBottom, 50);
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function populateSettingsInputs() {
