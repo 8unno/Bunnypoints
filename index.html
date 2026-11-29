@@ -1421,16 +1421,64 @@
       state.notifications = state.notifications.slice(0, 40);
       return true;
     }
+    let swRegistrationPromise = null;
 
-    function triggerDeviceNotification(title, body) {
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, {
-            body,
-            silent: false
-          });
-        } catch (e) {}
+    function getServiceWorkerRegistration() {
+      if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+      if (swRegistrationPromise) return swRegistrationPromise;
+
+      const swCode = `
+        self.addEventListener('notificationclick', (event) => {
+          event.notification.close();
+          event.waitUntil(
+            clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+              for (const client of clientList) {
+                if ('focus' in client) return client.focus();
+              }
+              if (clients.openWindow) return clients.openWindow(self.registration.scope);
+            })
+          );
+        });
+      `;
+
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+
+      swRegistrationPromise = navigator.serviceWorker
+        .register(swUrl)
+        .then((reg) => {
+          URL.revokeObjectURL(swUrl);
+          return navigator.serviceWorker.ready.then(() => reg);
+        })
+        .catch((err) => {
+          console.warn('Service Worker registration failed:', err);
+          return null;
+        });
+
+      return swRegistrationPromise;
+    }
+    async function triggerDeviceNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const options = {
+        body,
+        silent: false,
+        vibrate: [120, 60, 120]
+      };
+
+      try {
+        const reg = await getServiceWorkerRegistration();
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (e) {
+        console.warn('Service Worker showNotification failed, falling back:', e);
       }
+
+      try {
+        new Notification(title, options);
+      } catch (e) {}
     }
 
     function detectAndAlertNewIncomingNotifications() {
@@ -1597,6 +1645,7 @@
       const dot = document.getElementById('welcomeSyncDot');
       const label = document.getElementById('welcomeSyncLabel');
       updateNotifPermissionLabel();
+      getServiceWorkerRegistration();
 
       if (firebaseConfig) {
         try {
