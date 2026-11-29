@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BunnyPoints ✨ Cute Rewards Tracker</title>
+  <!-- Google Fonts: Quicksand for soft, rounded bubbly typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              bg: '#FFF9FB',
+              card: '#FFF0F5',
+              pink: '#FFD6E5',
+              pinkDeep: '#FFACC7',
+              accent: '#F48FB1',
+            },
+            cocoa: {
+              DEFAULT: '#5A434B',
+              light: '#8E737D',
+              muted: '#B59CA5',
+            },
+            mint: '#D4F0E0',
+            lavender: '#E6D9FF',
+            carrot: '#FFCCA8',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'wiggle': 'wiggle 3s ease-in-out infinite',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(6deg)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0.7' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Theme Variables for Daylight Pastel & Starlight Pastel Modes */
+    :root {
+      --bg-main: #FFF9FB;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #FFF0F5;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --border-soft: #F9DCE6;
+      --text-main: #5A434B;
+      --text-sub: #8E737D;
+      --hero-grad-start: #FFD6E5;
+      --hero-grad-end: #FFB8D2;
+      --ear-outer: #FFD6E5;
+      --ear-inner: #FFA6C5;
+      --pill-bg: #FFF5F8;
+      --shadow-soft: 0 10px 25px -5px rgba(244, 143, 177, 0.18);
+    }
+
+    body.starlight-mode {
+      --bg-main: #231D2B;
+      --bg-surface: #2E2638;
+      --bg-surface-soft: #382E44;
+      --bg-nav: rgba(35, 29, 43, 0.94);
+      --border-soft: #483B57;
+      --text-main: #FBEFF4;
+      --text-sub: #C8B5C8;
+      --hero-grad-start: #D982A6;
+      --hero-grad-end: #B5658B;
+      --ear-outer: #D982A6;
+      --ear-inner: #F7B2CD;
+      --pill-bg: #3D324A;
+      --shadow-soft: 0 10px 28px -5px rgba(15, 10, 22, 0.45);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+    }
+
+    .surface-soft {
+      background-color: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--hero-grad-start) 0%, var(--hero-grad-end) 100%);
+      box-shadow: 0 14px 30px -6px rgba(244, 143, 177, 0.32);
+    }
+
+    .nav-bar {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border-soft);
+    }
+
+    /* Hide scrollbar for clean mobile look */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4B8CD;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 select-none relative">
+
+  <!-- Subtle Floating Background Decorations (Stars, Carrots, Paw Prints) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-55">
+    <!-- Top Right Floating Star -->
+    <svg class="absolute top-14 right-6 w-6 h-6 text-[#FFCCA8] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+    </svg>
+    <!-- Mid Left Floating Carrot -->
+    <svg class="absolute top-1/3 left-3 w-7 h-7 text-[#FFCCA8] animate-float-delayed opacity-70" viewBox="0 0 24 24" fill="none">
+      <path d="M16.5 7.5C18.5 9.5 19.5 13 12 19.5C5.5 13 6.5 9.5 8.5 7.5C10.5 5.5 14.5 5.5 16.5 7.5Z" fill="#FFCCA8"/>
+      <path d="M12 6C12 6 10.5 2.5 8 3M12 6C12 6 12 2 12 1.5M12 6C12 6 13.5 2.5 16 3" stroke="#98D8B5" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <!-- Bottom Right Faint Paw Print -->
+    <svg class="absolute bottom-28 right-5 w-10 h-10 text-[#FFD6E5] opacity-60 rotate-12" viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
+      <circle cx="6.8" cy="10.5" r="1.8"/>
+      <circle cx="10.2" cy="8.2" r="1.9"/>
+      <circle cx="13.8" cy="8.2" r="1.9"/>
+      <circle cx="17.2" cy="10.5" r="1.8"/>
+    </svg>
+    <!-- Bottom Left Small Star -->
+    <svg class="absolute bottom-40 left-5 w-5 h-5 text-[#E6D9FF] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+  </div>
+
+  <!-- Main Mobile-First App Container -->
+  <div class="max-w-md mx-auto px-5 pt-5 relative z-10">
+
+    <!-- Top Header Bar -->
+    <header class="flex items-center justify-between mb-4">
+      <!-- Theme Toggle Button (Daylight / Starlight Pastel) -->
+      <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Pastel Theme"
+        class="w-11 h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform">
+        <!-- Moon Icon (shown in Daylight mode) -->
+        <svg id="moonIcon" class="w-5 h-5 text-[#E07A9E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          <path d="M19 3v4M21 5h-4" stroke="#FFCCA8"/>
+        </svg>
+        <!-- Sun Icon (shown in Starlight mode) -->
+        <svg id="sunIcon" class="w-5 h-5 text-[#FFCCA8] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+
+      <!-- Profile / Paw Print Badge -->
+      <button onclick="openSettingsModal()" aria-label="Edit Profile"
+        class="w-11 h-11 rounded-full bg-[#FFD6E5] border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative">
+        <!-- Cute Bunny Paw Print SVG -->
+        <svg class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+          <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+          <circle cx="6.8" cy="10.8" r="1.7"/>
+          <circle cx="10.1" cy="8.4" r="1.8"/>
+          <circle cx="13.9" cy="8.4" r="1.8"/>
+          <circle cx="17.2" cy="10.8" r="1.7"/>
+        </svg>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white"></span>
+      </button>
+    </header>
+
+    <!-- Greeting Row -->
+    <div class="flex items-center gap-2 mb-3">
+      <h1 onclick="openSettingsModal()" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-1.5 group">
+        <span>Hi, <span id="userNameDisplay" class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">Bambi</span></span>
+        <!-- Sparkle Star -->
+        <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/>
+        </svg>
+      </h1>
+    </div>
+
+    <!-- ==================== TAB 1: HOME VIEW ==================== -->
+    <main id="view-home" class="space-y-6 animate-pop">
+
+      <!-- Hero BunnyPoints Card with Bunny Ears Peeking Out -->
+      <div class="relative pt-11">
+        <!-- Cute SVG Bunny Ears Peeking Over Top Edge -->
+        <div class="absolute top-0 left-7 right-7 flex justify-between pointer-events-none z-0 px-4">
+          <!-- Left Bunny Ear -->
+          <svg class="w-14 h-16 -rotate-6 origin-bottom animate-wiggle" viewBox="0 0 60 80" fill="none">
+            <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" style="fill: var(--ear-inner)"/>
+          </svg>
+          <!-- Right Bunny Ear -->
+          <svg class="w-14 h-16 rotate-6 origin-bottom animate-wiggle" viewBox="0 0 60 80" fill="none">
+            <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" style="fill: var(--ear-inner)"/>
+          </svg>
+        </div>
+
+        <!-- Main Pink Card -->
+        <div class="hero-card rounded-[28px] p-6 relative z-10 overflow-hidden text-[#5A434B]">
+          <!-- Decorative Watermark Paw & Star inside card -->
+          <svg class="absolute -right-4 -bottom-4 w-28 h-28 text-white/25 rotate-[-15deg] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
+            <circle cx="6.8" cy="10.5" r="1.8"/>
+            <circle cx="10.2" cy="8.2" r="1.9"/>
+            <circle cx="13.8" cy="8.2" r="1.9"/>
+            <circle cx="17.2" cy="10.5" r="1.8"/>
+          </svg>
+
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold tracking-wide opacity-90 flex items-center gap-1.5">
+              Your BunnyPoints
+              <!-- Mini Carrot Icon -->
+              <svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none">
+                <path d="M16.5 7.5C18.5 9.5 19.5 13 12 19.5C5.5 13 6.5 9.5 8.5 7.5C10.5 5.5 14.5 5.5 16.5 7.5Z" fill="#FF9E6D"/>
+                <path d="M12 6C12 6 10.5 2.5 8 3M12 6C12 6 12 2 12 1.5M12 6C12 6 13.5 2.5 16 3" stroke="#5EB589" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+
+            <!-- Quick Log Carrots Pill Button -->
+            <button onclick="openPointsModal()"
+              class="bg-white/85 hover:bg-white text-[#5A434B] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 active:scale-95 transition-transform">
+              <span>+ Log Carrots</span>
+            </button>
+          </div>
+
+          <div class="mt-2 flex items-baseline justify-between">
+            <div id="pointsBalanceDisplay" class="text-5xl font-bold tracking-tight text-white drop-shadow-sm">
+              0
+            </div>
+            <!-- Quick +10 / -10 Pill Controls -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="quickAdjustPoints(10, 'Good bunny bonus! 🥕')"
+                class="bg-white/75 hover:bg-white text-[#5A434B] text-xs font-bold px-2.5 py-1 rounded-full active:scale-90 transition">
+                +10
+              </button>
+              <button onclick="quickAdjustPoints(25, 'Extra sweet bunny! ✨')"
+                class="bg-white/75 hover:bg-white text-[#5A434B] text-xs font-bold px-2.5 py-1 rounded-full active:scale-90 transition">
+                +25
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Preview Section -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold flex items-center gap-1.5">
+            <span>Shop</span>
+            <svg class="w-4 h-4 text-[#FFACC7]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+          </h2>
+          <button onclick="switchTab('shop')" class="text-sm font-bold text-[#E07A9E] hover:opacity-80 transition">
+            See all
+          </button>
+        </div>
+
+        <div id="homeShopPreview" class="space-y-2.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Latest Activity Section -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold flex items-center gap-1.5">
+            <span>Latest activity</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#D4F0E0] text-[#456B56]">recent</span>
+          </h2>
+          <button id="homeClearHistoryBtn" onclick="switchTab('ledger')" class="text-xs font-bold text-[#8E737D] hover:underline hidden">
+            Full ledger
+          </button>
+        </div>
+
+        <div id="homeActivityList" class="space-y-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Your Partner Card Section -->
+      <section>
+        <h2 class="text-lg font-bold mb-3">Your partner</h2>
+        <div class="surface-card rounded-[24px] p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <!-- Circular Lavender Badge with Bunny Paw Print -->
+            <div class="w-12 h-12 rounded-full bg-[#E6D9FF] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+                <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+                <circle cx="6.8" cy="10.8" r="1.7"/>
+                <circle cx="10.1" cy="8.4" r="1.8"/>
+                <circle cx="13.9" cy="8.4" r="1.8"/>
+                <circle cx="17.2" cy="10.8" r="1.7"/>
+              </svg>
+            </div>
+            <div>
+              <div id="partnerNameDisplay" class="font-bold text-base leading-tight">Owner</div>
+              <div id="partnerRoleDisplay" class="text-xs font-semibold opacity-70 mt-0.5">Caretaker</div>
+            </div>
+          </div>
+
+          <button onclick="openSettingsModal()"
+            class="px-4 py-2 rounded-full border-2 border-[#FFACC7] text-[#E07A9E] font-bold text-xs hover:bg-[#FFD6E5]/30 active:scale-95 transition">
+            Settings
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: LEDGER VIEW ==================== -->
+    <main id="view-ledger" class="hidden space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold">Carrot Ledger 🥕</h2>
+          <p class="text-xs opacity-75">Every hop, treat & reward logged</p>
+        </div>
+        <button onclick="openPointsModal()"
+          class="bg-[#FFD6E5] text-[#5A434B] font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition">
+          + Log Entry
+        </button>
+      </div>
+
+      <div id="fullLedgerList" class="space-y-2.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div id="clearLedgerWrapper" class="pt-3 text-center hidden">
+        <button onclick="clearHistory()" class="text-xs font-bold text-[#E07A9E] underline">
+          Clear activity history
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: SHOP VIEW ==================== -->
+    <main id="view-shop" class="hidden space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold">Bunny Shop 🎀</h2>
+          <p class="text-xs opacity-75">Spend your BunnyPoints on treats</p>
+        </div>
+        <button onclick="openAddRewardModal()"
+          class="bg-[#D4F0E0] text-[#3F6350] font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition">
+          + Add Reward
+        </button>
+      </div>
+
+      <!-- Current Balance Pill -->
+      <div class="surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
+        <span class="text-xs font-bold opacity-80">Available Balance</span>
+        <span class="font-bold text-base text-[#E07A9E]"><span id="shopBalanceDisplay">0</span> pts 🥕</span>
+      </div>
+
+      <div id="fullShopList" class="space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </main>
+
+    <!-- ==================== TAB 4: SETTINGS VIEW ==================== -->
+    <main id="view-settings" class="hidden space-y-5 animate-pop">
+      <div>
+        <h2 class="text-xl font-bold">Bunny Settings ✨</h2>
+        <p class="text-xs opacity-75">Customize your profile, partner & theme</p>
+      </div>
+
+      <div class="surface-card rounded-[24px] p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold mb-1.5 opacity-80">Your Bunny Name</label>
+          <input id="settingsUserNameInput" type="text" placeholder="e.g. Bambi"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1.5 opacity-80">Partner Name</label>
+          <input id="settingsPartnerNameInput" type="text" placeholder="e.g. Owner"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1.5 opacity-80">Partner Title / Subtitle</label>
+          <input id="settingsPartnerRoleInput" type="text" placeholder="e.g. Caretaker"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+
+        <button onclick="saveSettingsFromTab()"
+          class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition">
+          Save Profile Changes 🐾
+        </button>
+      </div>
+
+      <!-- Theme Switch Card -->
+      <div class="surface-card rounded-[24px] p-4 flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm">Pastel Theme Mode</div>
+          <div id="themeModeLabel" class="text-xs opacity-70">Daylight Pastel</div>
+        </div>
+        <button onclick="toggleTheme()"
+          class="px-4 py-2 rounded-full bg-[#E6D9FF] text-[#4C3D6B] font-bold text-xs active:scale-95 transition">
+          Switch Theme
+        </button>
+      </div>
+
+      <!-- Reset Demo Data -->
+      <div class="surface-card rounded-[24px] p-4 flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm">Reset All Data</div>
+          <div class="text-xs opacity-70">Reset points to 0 & restore defaults</div>
+        </div>
+        <button onclick="openConfirmResetModal()"
+          class="px-4 py-2 rounded-full border border-[#FFACC7] text-[#E07A9E] font-bold text-xs active:scale-95 transition">
+          Reset
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==================== DOCKED BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="nav-bar fixed bottom-0 left-0 right-0 z-30 pb-safe">
+    <div class="max-w-md mx-auto grid grid-cols-4 py-2.5 px-2">
+      <!-- Home Tab -->
+      <button onclick="switchTab('home')" id="nav-home"
+        class="flex flex-col items-center justify-center gap-1 py-1 text-[#E07A9E] font-bold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
+        </svg>
+        <span class="text-[11px]">Home</span>
+      </button>
+
+      <!-- Ledger Tab -->
+      <button onclick="switchTab('ledger')" id="nav-ledger"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+        </svg>
+        <span class="text-[11px]">Ledger</span>
+      </button>
+
+      <!-- Shop Tab -->
+      <button onclick="switchTab('shop')" id="nav-shop"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+          <path d="M2 7h20v5H2z"/>
+          <path d="M12 22V7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        <span class="text-[11px]">Shop</span>
+      </button>
+
+      <!-- Settings Tab -->
+      <button onclick="switchTab('settings')" id="nav-settings"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span class="text-[11px]">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: LOG POINTS / CARROTS ==================== -->
+  <div id="pointsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Log BunnyPoints 🥕</h3>
+        <button onclick="closeModal('pointsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Mode Switch: Add vs Deduct -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-soft">
+        <button id="modeAddBtn" onclick="setPointsMode('add')"
+          class="py-2 rounded-xl bg-[#D4F0E0] text-[#3F6350] font-bold text-xs transition">
+          + Earn Points
+        </button>
+        <button id="modeSubBtn" onclick="setPointsMode('sub')"
+          class="py-2 rounded-xl opacity-70 font-bold text-xs transition">
+          - Deduct Points
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Amount</label>
+        <input id="pointsAmountInput" type="number" min="1" value="15"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Note / Reason</label>
+        <input id="pointsReasonInput" type="text" placeholder="e.g. Finished chores, Extra cute today!"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="submitPointsModal()"
+        class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition">
+        Confirm Points ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEW REWARD ==================== -->
+  <div id="addRewardModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">New Shop Reward 🎁</h3>
+        <button onclick="closeModal('addRewardModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <div class="col-span-1">
+          <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
+          <input id="rewardEmojiInput" type="text" value="🍓" maxlength="2"
+            class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
+        </div>
+        <div class="col-span-3">
+          <label class="block text-xs font-bold mb-1 opacity-80">Reward Title</label>
+          <input id="rewardTitleInput" type="text" placeholder="e.g. Strawberry Matcha"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Cost (BunnyPoints)</label>
+        <input id="rewardCostInput" type="number" min="1" value="50"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="submitNewReward()"
+        class="w-full py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-sm shadow-sm active:scale-98 transition">
+        Add to Bunny Shop 🐰
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: QUICK PROFILE SETTINGS ==================== -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Edit Bunny & Partner 🐾</h3>
+        <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Your Name</label>
+        <input id="modalUserNameInput" type="text"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Partner Name</label>
+        <input id="modalPartnerNameInput" type="text"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Partner Subtitle</label>
+        <input id="modalPartnerRoleInput" type="text"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="saveSettingsFromModal()"
+        class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition">
+        Save Changes ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: RESET CONFIRMATION ==================== -->
+  <div id="resetModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
+      <div class="text-3xl">🐰💭</div>
+      <h3 class="text-base font-bold">Reset all BunnyPoints?</h3>
+      <p class="text-xs opacity-75">This will set your balance back to 0 and restore default rewards.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeModal('resetModal')" class="py-2.5 rounded-2xl surface-soft font-bold text-xs">Cancel</button>
+        <button onclick="confirmResetApp()" class="py-2.5 rounded-2xl bg-[#FFD6E5] text-[#5A434B] font-bold text-xs">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-[#5A434B] text-white text-xs font-bold shadow-lg flex items-center gap-2">
+      ✨ Saved!
+    </div>
+  </div>
+
+  <script>
+    // Default Application State
+    const DEFAULT_STATE = {
+      userName: 'Bambi',
+      partnerName: 'Owner',
+      partnerRole: 'Caretaker',
+      points: 0,
+      theme: 'daylight', // 'daylight' or 'starlight'
+      rewards: [
+        { id: 1, emoji: '🐰', title: 'Head Pats & Cuddles', cost: 25 },
+        { id: 2, emoji: '🧋', title: 'Favorite Boba or Sweet Treat', cost: 75 },
+        { id: 3, emoji: '🎬', title: 'Cozy Movie Night Pick', cost: 120 }
+      ],
+      activity: []
+    };
+
+    let state = loadState();
+    let currentPointsMode = 'add';
+
+    // Load from localStorage safely
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('bunnyPointsState_v1');
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    // Save to localStorage
+    function saveState() {
+      try {
+        localStorage.setItem('bunnyPointsState_v1', JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+      renderAll();
+    }
+
+    // Show non-blocking pastel toast notification
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2400);
+    }
+
+    // Theme Toggle (Daylight Pastel vs Starlight Pastel)
+    function applyTheme() {
+      const isStarlight = state.theme === 'starlight';
+      document.body.classList.toggle('starlight-mode', isStarlight);
+      document.getElementById('moonIcon').classList.toggle('hidden', isStarlight);
+      document.getElementById('sunIcon').classList.toggle('hidden', !isStarlight);
+      const label = document.getElementById('themeModeLabel');
+      if (label) label.textContent = isStarlight ? 'Starlight Pastel' : 'Daylight Pastel';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'daylight' ? 'starlight' : 'daylight';
+      applyTheme();
+      saveState();
+      showToast(state.theme === 'starlight' ? '🌙 Starlight Pastel mode' : '☀️ Daylight Pastel mode');
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      const views = ['home', 'ledger', 'shop', 'settings'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (v === tabName) {
+          navBtn.classList.add('text-[#E07A9E]', 'font-bold');
+          navBtn.classList.remove('opacity-60', 'font-semibold');
+        } else {
+          navBtn.classList.remove('text-[#E07A9E]', 'font-bold');
+          navBtn.classList.add('opacity-60', 'font-semibold');
+        }
+      });
+
+      if (tabName === 'settings') {
+        document.getElementById('settingsUserNameInput').value = state.userName;
+        document.getElementById('settingsPartnerNameInput').value = state.partnerName;
+        document.getElementById('settingsPartnerRoleInput').value = state.partnerRole;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Quick Point Adjustment (+10 / +25 buttons)
+    function quickAdjustPoints(delta, note) {
+      state.points = Math.max(0, state.points + delta);
+      state.activity.unshift({
+        id: Date.now(),
+        type: delta >= 0 ? 'earn' : 'spend',
+        amount: delta,
+        note: note,
+        time: formatNow()
+      });
+      saveState();
+      showToast(`${delta >= 0 ? '+' : ''}${delta} BunnyPoints! 🥕`);
+    }
+
+    // Points Modal Logic
+    function openPointsModal() {
+      setPointsMode('add');
+      document.getElementById('pointsAmountInput').value = 15;
+      document.getElementById('pointsReasonInput').value = '';
+      document.getElementById('pointsModal').classList.remove('hidden');
+    }
+
+    function setPointsMode(mode) {
+      currentPointsMode = mode;
+      const addBtn = document.getElementById('modeAddBtn');
+      const subBtn = document.getElementById('modeSubBtn');
+      if (mode === 'add') {
+        addBtn.className = 'py-2 rounded-xl bg-[#D4F0E0] text-[#3F6350] font-bold text-xs transition';
+        subBtn.className = 'py-2 rounded-xl opacity-70 font-bold text-xs transition';
+      } else {
+        subBtn.className = 'py-2 rounded-xl bg-[#FFD6E5] text-[#5A434B] font-bold text-xs transition';
+        addBtn.className = 'py-2 rounded-xl opacity-70 font-bold text-xs transition';
+      }
+    }
+
+    function submitPointsModal() {
+      const rawVal = parseInt(document.getElementById('pointsAmountInput').value, 10);
+      if (isNaN(rawVal) || rawVal <= 0) {
+        showToast('Please enter a valid number 🐰');
+        return;
+      }
+      const delta = currentPointsMode === 'add' ? rawVal : -rawVal;
+      const defaultNote = currentPointsMode === 'add' ? 'Earned BunnyPoints 🥕' : 'Points deducted 🐾';
+      const note = document.getElementById('pointsReasonInput').value.trim() || defaultNote;
+
+      state.points = Math.max(0, state.points + delta);
+      state.activity.unshift({
+        id: Date.now(),
+        type: delta >= 0 ? 'earn' : 'spend',
+        amount: delta,
+        note: note,
+        time: formatNow()
+      });
+
+      closeModal('pointsModal');
+      saveState();
+      showToast(`${delta >= 0 ? '+' : ''}${delta} pts logged! ✨`);
+    }
+
+    // Redeem Reward from Shop
+    function redeemReward(rewardId) {
+      const reward = state.rewards.find(r => r.id === rewardId);
+      if (!reward) return;
+
+      if (state.points < reward.cost) {
+        showToast(`Need ${reward.cost - state.points} more BunnyPoints! 🥕`);
+        return;
+      }
+
+      state.points -= reward.cost;
+      state.activity.unshift({
+        id: Date.now(),
+        type: 'spend',
+        amount: -reward.cost,
+        note: `Redeemed: ${reward.emoji} ${reward.title}`,
+        time: formatNow()
+      });
+      saveState();
+      showToast(`Redeemed ${reward.title}! 🎉`);
+    }
+
+    // Add & Delete Custom Rewards
+    function openAddRewardModal() {
+      document.getElementById('rewardEmojiInput').value = '🍓';
+      document.getElementById('rewardTitleInput').value = '';
+      document.getElementById('rewardCostInput').value = 50;
+      document.getElementById('addRewardModal').classList.remove('hidden');
+    }
+
+    function submitNewReward() {
+      const emoji = document.getElementById('rewardEmojiInput').value.trim() || '🎀';
+      const title = document.getElementById('rewardTitleInput').value.trim();
+      const cost = parseInt(document.getElementById('rewardCostInput').value, 10);
+
+      if (!title) {
+        showToast('Give your reward a cute name! 🎀');
+        return;
+      }
+      if (isNaN(cost) || cost <= 0) {
+        showToast('Set a point cost above 0 🥕');
+        return;
+      }
+
+      state.rewards.push({
+        id: Date.now(),
+        emoji,
+        title,
+        cost
+      });
+      closeModal('addRewardModal');
+      saveState();
+      showToast('Added to Bunny Shop! ✨');
+    }
+
+    function deleteReward(rewardId) {
+      state.rewards = state.rewards.filter(r => r.id !== rewardId);
+      saveState();
+      showToast('Reward removed 🐾');
+    }
+
+    // Profile & Partner Settings Modals
+    function openSettingsModal() {
+      document.getElementById('modalUserNameInput').value = state.userName;
+      document.getElementById('modalPartnerNameInput').value = state.partnerName;
+      document.getElementById('modalPartnerRoleInput').value = state.partnerRole;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function saveSettingsFromModal() {
+      state.userName = document.getElementById('modalUserNameInput').value.trim() || 'Bambi';
+      state.partnerName = document.getElementById('modalPartnerNameInput').value.trim() || 'Owner';
+      state.partnerRole = document.getElementById('modalPartnerRoleInput').value.trim() || 'Caretaker';
+      closeModal('settingsModal');
+      saveState();
+      showToast('Profile updated! 🐰');
+    }
+
+    function saveSettingsFromTab() {
+      state.userName = document.getElementById('settingsUserNameInput').value.trim() || 'Bambi';
+      state.partnerName = document.getElementById('settingsPartnerNameInput').value.trim() || 'Owner';
+      state.partnerRole = document.getElementById('settingsPartnerRoleInput').value.trim() || 'Caretaker';
+      saveState();
+      showToast('Settings saved! ✨');
+    }
+
+    // Clear Activity & Reset Confirmation
+    function clearHistory() {
+      state.activity = [];
+      saveState();
+      showToast('Activity ledger cleared 🧹');
+    }
+
+    function openConfirmResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function confirmResetApp() {
+      const currentTheme = state.theme;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.theme = currentTheme;
+      closeModal('resetModal');
+      saveState();
+      switchTab('home');
+      showToast('All reset to fresh bunny defaults! 🐰');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function formatNow() {
+      const d = new Date();
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' • ' +
+             d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Render UI Elements
+    function renderAll() {
+      document.getElementById('userNameDisplay').textContent = state.userName;
+      document.getElementById('pointsBalanceDisplay').textContent = state.points;
+      document.getElementById('shopBalanceDisplay').textContent = state.points;
+      document.getElementById('partnerNameDisplay').textContent = state.partnerName;
+      document.getElementById('partnerRoleDisplay').textContent = state.partnerRole;
+
+      // Render Home Shop Preview (first 2 rewards)
+      const homeShopEl = document.getElementById('homeShopPreview');
+      if (state.rewards.length === 0) {
+        homeShopEl.innerHTML = `<p class="text-sm opacity-65 py-1">No rewards yet.</p>`;
+      } else {
+        homeShopEl.innerHTML = state.rewards.slice(0, 2).map(r => renderRewardCard(r, false)).join('');
+      }
+
+      // Render Full Shop List
+      const fullShopEl = document.getElementById('fullShopList');
+      if (state.rewards.length === 0) {
+        fullShopEl.innerHTML = `
+          <div class="surface-card rounded-[24px] p-6 text-center space-y-2">
+            <div class="text-2xl">🛍️</div>
+            <p class="text-sm font-bold">No rewards in your shop yet</p>
+            <p class="text-xs opacity-70">Tap "+ Add Reward" above to create custom treats!</p>
+          </div>`;
+      } else {
+        fullShopEl.innerHTML = state.rewards.map(r => renderRewardCard(r, true)).join('');
+      }
+
+      // Render Home Latest Activity (first 3 items)
+      const homeActEl = document.getElementById('homeActivityList');
+      const homeLedgerLink = document.getElementById('homeClearHistoryBtn');
+      if (state.activity.length === 0) {
+        homeActEl.innerHTML = `<p class="text-sm opacity-65 py-1">No activity yet.</p>`;
+        homeLedgerLink.classList.add('hidden');
+      } else {
+        homeLedgerLink.classList.remove('hidden');
+        homeActEl.innerHTML = state.activity.slice(0, 3).map(item => renderActivityItem(item)).join('');
+      }
+
+      // Render Full Ledger List
+      const fullLedgerEl = document.getElementById('fullLedgerList');
+      const clearWrapper = document.getElementById('clearLedgerWrapper');
+      if (state.activity.length === 0) {
+        fullLedgerEl.innerHTML = `
+          <div class="surface-card rounded-[24px] p-6 text-center space-y-1.5">
+            <div class="text-2xl">🥕</div>
+            <p class="text-sm font-bold">No activity yet</p>
+            <p class="text-xs opacity-70">Earn or redeem BunnyPoints to see your history here.</p>
+          </div>`;
+        clearWrapper.classList.add('hidden');
+      } else {
+        clearWrapper.classList.remove('hidden');
+        fullLedgerEl.innerHTML = state.activity.map(item => renderActivityItem(item)).join('');
+      }
+    }
+
+    function renderRewardCard(r, showDelete) {
+      const canAfford = state.points >= r.cost;
+      return `
+        <div class="surface-card rounded-[22px] p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#FFF0F5] border border-[#F9DCE6] flex items-center justify-center text-xl shrink-0">
+              ${escapeHtml(r.emoji)}
+            </div>
+            <div class="truncate">
+              <div class="font-bold text-sm truncate">${escapeHtml(r.title)}</div>
+              <div class="text-xs font-bold text-[#E07A9E]">${r.cost} BunnyPoints</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="redeemReward(${r.id})"
+              class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${
+                canAfford
+                  ? 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
+                  : 'surface-soft opacity-60'
+              }">
+              Redeem
+            </button>
+            ${showDelete ? `
+              <button onclick="deleteReward(${r.id})" aria-label="Delete reward"
+                class="w-7 h-7 rounded-full surface-soft text-xs opacity-60 hover:opacity-100 flex items-center justify-center">
+                ✕
+              </button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivityItem(item) {
+      const isEarn = item.amount >= 0;
+      return `
+        <div class="surface-card rounded-[20px] px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full ${isEarn ? 'bg-[#D4F0E0]' : 'bg-[#FFD6E5]'} flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+                <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+                <circle cx="6.8" cy="10.8" r="1.7"/>
+                <circle cx="10.1" cy="8.4" r="1.8"/>
+                <circle cx="13.9" cy="8.4" r="1.8"/>
+                <circle cx="17.2" cy="10.8" r="1.7"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div class="font-bold text-xs sm:text-sm truncate">${escapeHtml(item.note)}</div>
+              <div class="text-[11px] opacity-65">${escapeHtml(item.time)}</div>
+            </div>
+          </div>
+          <span class="font-bold text-xs px-2.5 py-1 rounded-full shrink-0 ${
+            isEarn ? 'bg-[#D4F0E0]/70 text-[#3F6350]' : 'bg-[#FFD6E5]/70 text-[#8F4360]'
+          }">
+            ${isEarn ? '+' : ''}${item.amount}
+          </span>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
