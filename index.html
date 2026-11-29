@@ -265,19 +265,27 @@
         <span id="headerLockIcon" class="opacity-70 text-[11px]">🔒</span>
       </button>
 
-      <!-- Profile / Paw Print Badge -->
-      <button onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
-        class="w-11 h-11 rounded-full bg-[#FFD6E5] border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative shrink-0">
-        <!-- Cute Bunny Paw Print SVG -->
-        <svg class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
-          <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
-          <circle cx="6.8" cy="10.8" r="1.7"/>
-          <circle cx="10.1" cy="8.4" r="1.8"/>
-          <circle cx="13.9" cy="8.4" r="1.8"/>
-          <circle cx="17.2" cy="10.8" r="1.7"/>
-        </svg>
-        <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white"></span>
-      </button>
+      <!-- Notifications Bell + Profile / Paw Print Badge -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openAlertsModal()" aria-label="Notifications"
+          class="w-10 h-10 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative">
+          <span class="text-base">🔔</span>
+          <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#FF7AA2] border border-white"></span>
+        </button>
+
+        <button onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
+          class="w-11 h-11 rounded-full bg-[#FFD6E5] border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative">
+          <!-- Cute Bunny Paw Print SVG -->
+          <svg class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+            <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+            <circle cx="6.8" cy="10.8" r="1.7"/>
+            <circle cx="10.1" cy="8.4" r="1.8"/>
+            <circle cx="13.9" cy="8.4" r="1.8"/>
+            <circle cx="17.2" cy="10.8" r="1.7"/>
+          </svg>
+          <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white"></span>
+        </button>
+      </div>
     </header>
 
     <!-- Dynamic Greeting & Active Room Code Row -->
@@ -295,6 +303,19 @@
         <span>🏠</span>
         <span id="headerRoomCodeText">BUNNY-0000</span>
       </button>
+    </div>
+
+    <!-- Live In-App Notification Banner (Clickable to open Alerts Center) -->
+    <div id="liveAlertBanner" onclick="openAlertsModal()"
+      class="hidden mb-4 surface-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[#FF8FB1] animate-pop">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="liveAlertBannerIcon" class="text-base shrink-0">🔔</span>
+        <div class="truncate">
+          <div id="liveAlertBannerTitle" class="text-xs font-bold truncate">New update</div>
+          <div id="liveAlertBannerSub" class="text-[11px] opacity-75 truncate">Tap to view notifications</div>
+        </div>
+      </div>
+      <span id="liveAlertUnreadPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B] shrink-0">New</span>
     </div>
 
     <!-- ==================== TAB 1: HOME VIEW ==================== -->
@@ -536,7 +557,22 @@
     <main id="view-settings" class="hidden space-y-5 animate-pop">
       <div>
         <h2 class="text-xl font-bold">Bunny Settings ✨</h2>
-        <p class="text-xs opacity-75">Shared space, Owner Mode & theme</p>
+        <p class="text-xs opacity-75">Shared space, notifications, Owner Mode & theme</p>
+      </div>
+
+      <!-- Browser / Device Notifications Card -->
+      <div class="surface-card rounded-[24px] p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-sm">Push & Sound Alerts 🔔</div>
+            <div id="notifPermissionStatusText" class="text-xs opacity-70">Alerts ready in-app</div>
+          </div>
+          <button onclick="requestSystemNotificationPermission()"
+            class="px-3.5 py-2 rounded-full bg-[#D4F0E0] text-[#3F6350] font-bold text-xs shrink-0 active:scale-95 transition">
+            Enable Alerts
+          </button>
+        </div>
+        <p class="text-[11px] opacity-70">Sends live alerts when tasks are completed, scheduled task times arrive (in each person's local time!), rewards are redeemed, or points change.</p>
       </div>
 
       <!-- Shared Room Invite Card -->
@@ -790,7 +826,7 @@
         </div>
         <div class="col-span-3">
           <label class="block text-xs font-bold mb-1 opacity-80">Task Description</label>
-          <input id="taskTitleInput" type="text" placeholder="e.g. Drink 3 bottles of water"
+          <input id="taskTitleInput" type="text" placeholder="e.g. Lunch or Take evening meds"
             class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -805,6 +841,25 @@
           <label class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected</label>
           <input id="taskPenaltyInput" type="number" min="0" value="0"
             class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <!-- Optional Scheduled Local Time (e.g. 13:00 for lunch, 21:00 for meds) -->
+      <div class="surface-soft rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold">Scheduled Time (Optional) ⏰</div>
+            <div class="text-[11px] opacity-70">Notifies bunny at that clock time in their local time zone</div>
+          </div>
+          <input id="taskScheduledTimeInput" type="time"
+            class="px-2.5 py-1.5 rounded-xl bg-white/85 text-[#5A434B] font-bold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFACC7] shrink-0" />
+        </div>
+        <div class="flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold">🍽️ 13:00 Lunch</button>
+            <button type="button" onclick="setScheduledTimePreset('21:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold">💊 21:00 Meds</button>
+          </div>
+          <button type="button" onclick="setScheduledTimePreset('')" class="text-[10px] font-bold opacity-70 underline">Clear time</button>
         </div>
       </div>
 
@@ -978,7 +1033,27 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 8: RESET CONFIRMATION (OWNER ONLY) ==================== -->
+  <!-- ==================== MODAL 8: NOTIFICATIONS CENTER ==================== -->
+  <div id="alertsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-bold">Notifications 🔔</h3>
+          <p id="alertsRoleSubtitle" class="text-[11px] opacity-70">Alerts for your current mode</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="clearAlertsForCurrentRole()" class="text-[11px] font-bold text-[#E07A9E] px-2 py-1">Clear</button>
+          <button onclick="closeModal('alertsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm">✕</button>
+        </div>
+      </div>
+
+      <div id="alertsListContainer" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 9: RESET CONFIRMATION (OWNER ONLY) ==================== -->
   <div id="resetModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
       <div class="text-3xl">🐰💭</div>
@@ -1006,9 +1081,6 @@
     // =========================================================================
     // FIREBASE CONFIGURATION (PASTE YOUR FIREBASE WEB CONFIG BELOW FOR GITHUB PAGES)
     // =========================================================================
-    // 1. Go to console.firebase.google.com -> Create Project (free Spark plan)
-    // 2. Enable Firestore Database & Anonymous Authentication
-    // 3. Copy your firebaseConfig object from Project Settings and paste it here:
     const STANDALONE_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAnJEIH-IftnFGJ8nQVtQl-HXrH-V0waxw",
       authDomain: "bunny-points-sa.firebaseapp.com",
@@ -1018,7 +1090,6 @@
       appId: "1:901252887296:web:67582e9abf2d9b7f1439e5"
     };
 
-    // Support both embedded environment globals and standalone GitHub Pages config
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
     let firebaseConfig = null;
     if (typeof __firebase_config !== 'undefined') {
@@ -1034,7 +1105,7 @@
       firebaseConfig = STANDALONE_FIREBASE_CONFIG;
     }
 
-    // Default Space Data Structure (includes sample tasks matching user's examples)
+    // Default Space Data Structure
     const DEFAULT_ROOM_DATA = {
       userName: 'BunBun',
       partnerName: 'Owner',
@@ -1048,10 +1119,11 @@
           title: 'Drink 3 bottles of water (500ml)',
           points: 15,
           penalty: 5,
+          scheduledTime: '',
           requireProof: true,
           proofHint: 'Photo',
           repeatable: true,
-          status: 'todo', // 'todo' | 'review' | 'approved' | 'rejected'
+          status: 'todo',
           proofDataUrl: '',
           proofMediaType: '',
           proofNote: '',
@@ -1059,10 +1131,11 @@
         },
         {
           id: 102,
-          emoji: '🪥',
+          emoji: '🍽️',
           title: 'Lunch',
           points: 10,
           penalty: 5,
+          scheduledTime: '13:00',
           requireProof: true,
           proofHint: 'Photo',
           repeatable: true,
@@ -1075,9 +1148,10 @@
         {
           id: 103,
           emoji: '💊',
-          title: 'Take your morning meds',
+          title: 'Take evening meds',
           points: 15,
           penalty: 10,
+          scheduledTime: '21:00',
           requireProof: true,
           proofHint: '5 sec video',
           repeatable: true,
@@ -1093,7 +1167,8 @@
         { id: 2, emoji: '🧋', title: 'Sweet Treat', cost: 75 },
         { id: 3, emoji: '🎬', title: 'Cozy Movie Night Pick', cost: 120 }
       ],
-      activity: []
+      activity: [],
+      notifications: [] // Shared event feed: { id, target: 'owner'|'bunny', icon, title, body, createdAt, eventKey }
     };
 
     let db = null;
@@ -1101,12 +1176,17 @@
     let currentUser = null;
     let isCloudReady = false;
     let unsubscribeSnapshot = null;
+    let scheduleTickerInterval = null;
 
     let activeRoomCode = null;
-    let isOwnerMode = false; // Always starts in Bunny Mode (false) when opening/joining
-    let manualThemeOverride = null; // null = automatic by role (Bunny = daylight, Owner = starlight/dark)
+    let isOwnerMode = false;
+    let manualThemeOverride = null;
     let state = JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA));
     let currentPointsMode = 'add';
+
+    // Track seen notification IDs per device/role so new incoming events trigger live banners/OS alerts
+    let seenNotificationIds = new Set();
+    let isInitialSnapshotLoaded = false;
 
     // Task creation & proof submission temporary state
     let newTaskRequireProof = false;
@@ -1116,7 +1196,6 @@
     let pendingProofMediaType = '';
     let activeReviewTaskId = null;
 
-    // Build Firestore document reference following strict public path rules
     function getRoomDocRef(roomCode) {
       return doc(db, 'artifacts', appId, 'public', 'data', 'bunnySpaces', roomCode);
     }
@@ -1134,7 +1213,6 @@
       return `BUNNY-${suffix}`;
     }
 
-    // Local cache fallback per room code so offline/unconfigured tests still work smoothly
     function saveLocalRoomBackup(roomCode, data) {
       try {
         localStorage.setItem('bunnyPoints_activeRoomCode', roomCode);
@@ -1146,23 +1224,248 @@
       try {
         const raw = localStorage.getItem(`bunnyPoints_space_${roomCode}`);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            ...DEFAULT_ROOM_DATA,
-            ...parsed,
-            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : DEFAULT_ROOM_DATA.tasks,
-            rewards: Array.isArray(parsed.rewards) ? parsed.rewards : DEFAULT_ROOM_DATA.rewards,
-            activity: Array.isArray(parsed.activity) ? parsed.activity : []
-          };
+          return sanitizeRoomData(JSON.parse(raw));
         }
       } catch (e) {}
       return null;
     }
 
-    // Initialize Firebase Auth & Check URL / Saved Room
+    function sanitizeRoomData(raw) {
+      const parsed = raw || {};
+      return {
+        ...DEFAULT_ROOM_DATA,
+        ...parsed,
+        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.tasks)),
+        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.rewards)),
+        activity: Array.isArray(parsed.activity) ? parsed.activity : [],
+        notifications: Array.isArray(parsed.notifications) ? parsed.notifications : []
+      };
+    }
+
+    // =========================================================================
+    // NOTIFICATIONS SYSTEM (OWNER <-> BUNNY + LOCAL TIME SCHEDULED ALERTS)
+    // =========================================================================
+
+    function getReadNotifKey() {
+      return `bunnyPoints_readNotifs_${activeRoomCode || 'default'}_${isOwnerMode ? 'owner' : 'bunny'}`;
+    }
+
+    function getReadNotifIds() {
+      try {
+        const raw = localStorage.getItem(getReadNotifKey());
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function markCurrentRoleAlertsRead() {
+      const currentAlerts = (state.notifications || []).filter(n => n.target === (isOwnerMode ? 'owner' : 'bunny'));
+      const readSet = getReadNotifIds();
+      currentAlerts.forEach(a => readSet.add(a.id));
+      try {
+        localStorage.setItem(getReadNotifKey(), JSON.stringify([...readSet]));
+      } catch (e) {}
+    }
+
+    function pushSharedNotification(target, icon, title, body, eventKey = null) {
+      if (!Array.isArray(state.notifications)) state.notifications = [];
+      if (eventKey && state.notifications.some(n => n.eventKey === eventKey)) {
+        return false;
+      }
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+      state.notifications.unshift({
+        id,
+        target, // 'owner' or 'bunny'
+        icon,
+        title,
+        body,
+        createdAt: formatNow(),
+        eventKey: eventKey || null
+      });
+      // Keep latest 40 notifications so the Firestore doc stays compact
+      state.notifications = state.notifications.slice(0, 40);
+      return true;
+    }
+
+    function triggerDeviceNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, {
+            body,
+            silent: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function detectAndAlertNewIncomingNotifications() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      const matching = (state.notifications || []).filter(n => n.target === roleTarget);
+
+      if (!isInitialSnapshotLoaded) {
+        matching.forEach(n => seenNotificationIds.add(n.id));
+        isInitialSnapshotLoaded = true;
+        return;
+      }
+
+      const freshOnes = matching.filter(n => !seenNotificationIds.has(n.id));
+      matching.forEach(n => seenNotificationIds.add(n.id));
+
+      if (freshOnes.length > 0) {
+        const newest = freshOnes[0];
+        showToast(`${newest.icon} ${newest.title}`);
+        triggerDeviceNotification(newest.title, newest.body);
+      }
+    }
+
+    async function requestSystemNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('In-app alerts are active! 🔔');
+        updateNotifPermissionLabel();
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('System notifications already enabled! 🔔');
+        updateNotifPermissionLabel();
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotifPermissionLabel();
+        if (perm === 'granted') {
+          showToast('Notifications enabled! 🔔✨');
+          triggerDeviceNotification('BunnyPoints Alerts On 🐰', 'You will get notified for tasks, rewards & points.');
+        } else {
+          showToast('In-app banner alerts will still show! 🔔');
+        }
+      } catch (e) {
+        updateNotifPermissionLabel();
+      }
+    }
+
+    function updateNotifPermissionLabel() {
+      const el = document.getElementById('notifPermissionStatusText');
+      if (!el) return;
+      if (!('Notification' in window)) {
+        el.textContent = 'In-app banner alerts active';
+      } else if (Notification.permission === 'granted') {
+        el.textContent = 'Browser & in-app alerts enabled 🔔';
+      } else if (Notification.permission === 'denied') {
+        el.textContent = 'Browser blocked — using in-app alerts';
+      } else {
+        el.textContent = 'Tap Enable Alerts for phone/browser popups';
+      }
+    }
+
+    function openAlertsModal() {
+      markCurrentRoleAlertsRead();
+      renderAlertsModalList();
+      renderAll();
+      document.getElementById('alertsModal').classList.remove('hidden');
+    }
+
+    function renderAlertsModalList() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      document.getElementById('alertsRoleSubtitle').textContent = isOwnerMode
+        ? `Showing notifications for ${state.partnerName} (Owner)`
+        : `Showing notifications for ${state.userName} (Bunny)`;
+
+      const list = (state.notifications || []).filter(n => n.target === roleTarget);
+      const container = document.getElementById('alertsListContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="surface-soft rounded-2xl p-5 text-center space-y-1">
+            <div class="text-2xl">🔔</div>
+            <div class="text-xs font-bold">No notifications yet</div>
+            <div class="text-[11px] opacity-70">${isOwnerMode
+              ? `You'll be notified when ${escapeHtml(state.userName)} completes tasks or redeems rewards.`
+              : `You'll be notified when ${escapeHtml(state.partnerName)} adds tasks, updates points, or when scheduled task times arrive.`
+            }</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="surface-soft rounded-2xl p-3 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-white/80 text-[#5A434B] flex items-center justify-center text-base shrink-0">
+            ${escapeHtml(item.icon || '🔔')}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold leading-snug">${escapeHtml(item.title)}</div>
+            <div class="text-[11px] opacity-80 leading-snug mt-0.5">${escapeHtml(item.body)}</div>
+            <div class="text-[10px] opacity-60 mt-1">${escapeHtml(item.createdAt)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function clearAlertsForCurrentRole() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      state.notifications = (state.notifications || []).filter(n => n.target !== roleTarget);
+      await saveState();
+      renderAlertsModalList();
+      showToast('Notifications cleared 🧹');
+    }
+
+    // Scheduled Task Time Checker:
+    // Compares each task's scheduled HH:MM against the viewer's OWN device local clock
+    // so e.g. 13:00 (lunch) or 21:00 (meds) fires at 13:00 or 21:00 in the bunny's local time zone!
+    function getLocalDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getLocalCurrentHHMM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function checkScheduledTaskTimes() {
+      if (!activeRoomCode || !Array.isArray(state.tasks) || state.tasks.length === 0) return;
+      const nowHHMM = getLocalCurrentHHMM();
+      const dateKey = getLocalDateKey();
+      let addedAny = false;
+
+      for (const task of state.tasks) {
+        if (!task.scheduledTime) continue;
+        if (task.status !== 'todo' && task.status !== 'rejected') continue;
+        if (task.scheduledTime <= nowHHMM) {
+          const eventKey = `sched_${task.id}_${dateKey}_${task.scheduledTime}`;
+          const created = pushSharedNotification(
+            'bunny',
+            '⏰',
+            `Time for: ${task.emoji} ${task.title}`,
+            `Scheduled for ${task.scheduledTime} (your local time) • +${task.points} BunnyPoints`,
+            eventKey
+          );
+          if (created) addedAny = true;
+        }
+      }
+
+      if (addedAny) {
+        await saveState();
+      }
+    }
+
+    function startScheduleTicker() {
+      if (scheduleTickerInterval) clearInterval(scheduleTickerInterval);
+      checkScheduledTaskTimes();
+      scheduleTickerInterval = setInterval(checkScheduledTaskTimes, 25000);
+    }
+
+    // =========================================================================
+    // FIREBASE INIT & ROOM MANAGEMENT
+    // =========================================================================
+
     async function initApp() {
       const dot = document.getElementById('welcomeSyncDot');
       const label = document.getElementById('welcomeSyncLabel');
+      updateNotifPermissionLabel();
 
       if (firebaseConfig) {
         try {
@@ -1192,7 +1495,6 @@
         label.textContent = 'Local Device Mode (Paste Firebase Config to Sync)';
       }
 
-      // Check for ?room=BUNNY-XXXX in URL first, then previously joined room
       const params = new URLSearchParams(window.location.search);
       const urlRoom = normalizeRoomCode(params.get('room'));
       const savedRoom = normalizeRoomCode(localStorage.getItem('bunnyPoints_activeRoomCode'));
@@ -1218,7 +1520,6 @@
       document.getElementById('bottomNavBar').classList.remove('hidden');
     }
 
-    // Create a New Bunny Space from Welcome Screen
     async function handleWelcomeCreate() {
       const bunnyName = document.getElementById('welcomeBunnyNameInput').value.trim() || 'BunBun';
       const ownerTitle = document.getElementById('welcomeOwnerTitleInput').value.trim() || 'Owner';
@@ -1249,12 +1550,10 @@
 
       saveLocalRoomBackup(newCode, newSpaceData);
       state = newSpaceData;
-      // Creator starts in Owner Mode automatically (dark mode + "Hello, [Owner Title]")
       await connectToRoom(newCode, true);
       showToast(`Created ${newCode}! Share it with ${bunnyName} ✨`);
     }
 
-    // Join Existing Space from Welcome Screen
     async function handleWelcomeJoin() {
       const code = normalizeRoomCode(document.getElementById('welcomeJoinCodeInput').value);
       if (!code) {
@@ -1269,14 +1568,7 @@
             showToast(`Space "${code}" not found—check the code! 🐰`);
             return;
           }
-          const remote = snap.data();
-          state = {
-            ...DEFAULT_ROOM_DATA,
-            ...remote,
-            tasks: Array.isArray(remote.tasks) ? remote.tasks : DEFAULT_ROOM_DATA.tasks,
-            rewards: Array.isArray(remote.rewards) ? remote.rewards : DEFAULT_ROOM_DATA.rewards,
-            activity: Array.isArray(remote.activity) ? remote.activity : []
-          };
+          state = sanitizeRoomData(snap.data());
           saveLocalRoomBackup(code, state);
         } catch (err) {
           console.error('Error checking room:', err);
@@ -1292,12 +1584,10 @@
         state = local;
       }
 
-      // Joining defaults to Bunny Mode (light pastel + "Hi, BunBun")
       await connectToRoom(code, false);
       showToast(`Joined ${code} as ${state.userName}! 🐰`);
     }
 
-    // Subscribe to Real-Time Firestore Updates for a Room
     async function connectToRoom(roomCode, startAsOwner = false) {
       if (typeof unsubscribeSnapshot === 'function') {
         unsubscribeSnapshot();
@@ -1306,9 +1596,10 @@
 
       activeRoomCode = roomCode;
       isOwnerMode = startAsOwner;
-      manualThemeOverride = null; // Let role determine theme automatically
+      manualThemeOverride = null;
+      seenNotificationIds = new Set();
+      isInitialSnapshotLoaded = false;
 
-      // Update URL cleanly without reloading so user can copy/bookmark directly
       try {
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set('room', roomCode);
@@ -1324,6 +1615,7 @@
       applyEffectiveTheme();
       renderAll();
       showMainApp();
+      startScheduleTicker();
 
       if (isCloudReady && currentUser) {
         const roomRef = getRoomDocRef(roomCode);
@@ -1331,17 +1623,12 @@
         try {
           const initialSnap = await getDoc(roomRef);
           if (initialSnap.exists()) {
-            const remote = initialSnap.data();
-            state = {
-              ...DEFAULT_ROOM_DATA,
-              ...remote,
-              tasks: Array.isArray(remote.tasks) ? remote.tasks : DEFAULT_ROOM_DATA.tasks,
-              rewards: Array.isArray(remote.rewards) ? remote.rewards : DEFAULT_ROOM_DATA.rewards,
-              activity: Array.isArray(remote.activity) ? remote.activity : []
-            };
+            state = sanitizeRoomData(initialSnap.data());
             saveLocalRoomBackup(roomCode, state);
             applyEffectiveTheme();
             renderAll();
+            detectAndAlertNewIncomingNotifications();
+            checkScheduledTaskTimes();
           }
         } catch (e) {
           console.warn('Initial fetch warning:', e);
@@ -1351,28 +1638,25 @@
           roomRef,
           (snapshot) => {
             if (snapshot.exists()) {
-              const remote = snapshot.data();
-              state = {
-                ...DEFAULT_ROOM_DATA,
-                ...remote,
-                tasks: Array.isArray(remote.tasks) ? remote.tasks : DEFAULT_ROOM_DATA.tasks,
-                rewards: Array.isArray(remote.rewards) ? remote.rewards : DEFAULT_ROOM_DATA.rewards,
-                activity: Array.isArray(remote.activity) ? remote.activity : []
-              };
+              state = sanitizeRoomData(snapshot.data());
               saveLocalRoomBackup(roomCode, state);
               renderAll();
+              detectAndAlertNewIncomingNotifications();
             }
           },
           (error) => {
             console.error('Firestore listener error:', error);
           }
         );
+      } else {
+        isInitialSnapshotLoaded = true;
       }
     }
 
-    // Persist State Updates to Firestore & Local Cache
     async function saveState() {
       if (!activeRoomCode) return;
+      // Mark any notifications created locally by this client as already seen so we don't double-toast
+      (state.notifications || []).forEach(n => seenNotificationIds.add(n.id));
       saveLocalRoomBackup(activeRoomCode, state);
       renderAll();
 
@@ -1391,11 +1675,14 @@
       }
     }
 
-    // Leave Space & Return to Welcome Overlay
     function leaveSpaceToWelcome() {
       if (typeof unsubscribeSnapshot === 'function') {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
+      }
+      if (scheduleTickerInterval) {
+        clearInterval(scheduleTickerInterval);
+        scheduleTickerInterval = null;
       }
       activeRoomCode = null;
       isOwnerMode = false;
@@ -1410,17 +1697,18 @@
       showWelcomeOverlay();
     }
 
-    // Role Switching: Bunny Mode (Daylight) <-> Owner Mode (Dark + "Hello, [Owner Title]")
+    // =========================================================================
+    // ROLE SWITCHING & THEME
+    // =========================================================================
+
     function handleRoleToggle() {
       if (isOwnerMode) {
-        // Switch back to Bunny Mode -> Automatically restores Daylight Pastel & "Hi, BunBun"
         isOwnerMode = false;
         manualThemeOverride = null;
         applyEffectiveTheme();
         renderAll();
         showToast(`Switched back to ${state.userName}'s Bunny Mode 🐰`);
       } else {
-        // Prompt for 4-digit Owner PIN
         document.getElementById('pinUnlockInput').value = '';
         document.getElementById('pinModal').classList.remove('hidden');
         setTimeout(() => document.getElementById('pinUnlockInput').focus(), 80);
@@ -1432,7 +1720,7 @@
       const expected = String(state.ownerPin || '1234');
       if (entered === expected) {
         isOwnerMode = true;
-        manualThemeOverride = null; // Automatically switch to dark mode (starlight-mode)
+        manualThemeOverride = null;
         closeModal('pinModal');
         applyEffectiveTheme();
         renderAll();
@@ -1442,7 +1730,6 @@
       }
     }
 
-    // Theme Handling: Automatic by Role unless manually toggled
     function getEffectiveTheme() {
       if (manualThemeOverride) return manualThemeOverride;
       return isOwnerMode ? 'starlight' : 'daylight';
@@ -1467,7 +1754,6 @@
       showToast(manualThemeOverride === 'starlight' ? '🌙 Starlight Dark mode' : '☀️ Daylight Pastel mode');
     }
 
-    // Greeting & Profile Click Shortcuts
     function handleGreetingClick() {
       if (isOwnerMode) {
         switchTab('settings');
@@ -1480,7 +1766,6 @@
       switchTab('settings');
     }
 
-    // Copy Room Code or Direct Shareable Invite URL
     function copyTextFallback(text, successMsg) {
       try {
         const el = document.createElement('textarea');
@@ -1510,7 +1795,6 @@
       copyTextFallback(shareUrl.toString(), 'Copied invite link to send to your partner! 🔗');
     }
 
-    // Show non-blocking pastel toast notification
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -1525,7 +1809,6 @@
       }, 2600);
     }
 
-    // Tab Navigation (5 tabs: home, tasks, ledger, shop, settings)
     function switchTab(tabName) {
       const views = ['home', 'tasks', 'ledger', 'shop', 'settings'];
       views.forEach(v => {
@@ -1542,6 +1825,7 @@
 
       if (tabName === 'settings') {
         populateSettingsInputs();
+        updateNotifPermissionLabel();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1554,10 +1838,9 @@
     }
 
     // =========================================================================
-    // TASKS & PROOF VERIFICATION SYSTEM
+    // TASKS, SCHEDULED TIME & PROOF VERIFICATION SYSTEM
     // =========================================================================
 
-    // Owner: Open Create Task Modal
     function openAddTaskModal() {
       if (!isOwnerMode) {
         handleRoleToggle();
@@ -1567,6 +1850,7 @@
       document.getElementById('taskTitleInput').value = '';
       document.getElementById('taskPointsInput').value = 15;
       document.getElementById('taskPenaltyInput').value = 0;
+      document.getElementById('taskScheduledTimeInput').value = '';
 
       newTaskRequireProof = false;
       updateProofSwitchUI();
@@ -1576,6 +1860,10 @@
       updateRepeatableSwitchUI();
 
       document.getElementById('addTaskModal').classList.remove('hidden');
+    }
+
+    function setScheduledTimePreset(hhmm) {
+      document.getElementById('taskScheduledTimeInput').value = hhmm;
     }
 
     function toggleTaskProofSwitch() {
@@ -1630,12 +1918,13 @@
       }
     }
 
-    function submitNewTask() {
+    async function submitNewTask() {
       if (!isOwnerMode) return;
       const emoji = document.getElementById('taskEmojiInput').value.trim() || '✅';
       const title = document.getElementById('taskTitleInput').value.trim();
       const points = parseInt(document.getElementById('taskPointsInput').value, 10);
       const penalty = Math.max(0, parseInt(document.getElementById('taskPenaltyInput').value, 10) || 0);
+      const scheduledTime = document.getElementById('taskScheduledTimeInput').value.trim() || '';
       const proofHint = newTaskRequireProof
         ? (document.getElementById('taskProofHintInput').value.trim() || 'Photo or short video')
         : '';
@@ -1649,12 +1938,14 @@
         return;
       }
 
+      const taskId = Date.now();
       state.tasks.unshift({
-        id: Date.now(),
+        id: taskId,
         emoji,
         title,
         points,
         penalty,
+        scheduledTime,
         requireProof: newTaskRequireProof,
         proofHint,
         repeatable: newTaskRepeatable,
@@ -1665,22 +1956,32 @@
         submittedAt: ''
       });
 
+      // Notify Bunny that a new task was added
+      const timeNote = scheduledTime ? ` at ${scheduledTime}` : '';
+      pushSharedNotification(
+        'bunny',
+        '📋',
+        `New Task: ${emoji} ${title}`,
+        `${state.partnerName} added a task${timeNote} (+${points} pts)${newTaskRequireProof ? ` • Proof: ${proofHint}` : ''}`
+      );
+
       closeModal('addTaskModal');
-      saveState();
+      await saveState();
+      await checkScheduledTaskTimes();
       showToast(`Added task for ${state.userName}! ✨`);
     }
 
-    function deleteTask(taskId) {
+    async function deleteTask(taskId) {
       if (!isOwnerMode) {
         showToast('Only Owner can delete tasks 👑');
         return;
       }
       state.tasks = state.tasks.filter(t => t.id !== taskId);
-      saveState();
+      await saveState();
       showToast('Task removed 🐾');
     }
 
-    function resetTaskToTodo(taskId) {
+    async function resetTaskToTodo(taskId) {
       if (!isOwnerMode) return;
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
@@ -1689,12 +1990,13 @@
       task.proofMediaType = '';
       task.proofNote = '';
       task.submittedAt = '';
-      saveState();
+      await saveState();
+      await checkScheduledTaskTimes();
       showToast(`Reset "${task.title}" for ${state.userName}! 🔄`);
     }
 
     // Bunny: Tap Complete Task (Allows both fresh 'todo' and 'rejected' tasks)
-    function handleBunnyTaskAction(taskId) {
+    async function handleBunnyTaskAction(taskId) {
       const task = state.tasks.find(t => t.id === taskId);
       if (!task || (task.status !== 'todo' && task.status !== 'rejected')) return;
 
@@ -1704,7 +2006,16 @@
         task.proofMediaType = '';
         task.proofNote = '';
         task.submittedAt = formatNow();
-        saveState();
+
+        // Notify Owner that Bunny completed a task
+        pushSharedNotification(
+          'owner',
+          '✅',
+          `${state.userName} completed: ${task.emoji} ${task.title}`,
+          `Ready for your review (+${task.points} pts)`
+        );
+
+        await saveState();
         showToast(`Sent "${task.title}" to ${state.partnerName} for review! ⏳`);
       } else {
         openSubmitProofModal(task);
@@ -1728,7 +2039,6 @@
       document.getElementById('submitProofModal').classList.remove('hidden');
     }
 
-    // Compress image via HTML5 Canvas so it fits comfortably inside Firestore's 1MB doc limit
     function compressImageFile(file, maxWidth = 480, quality = 0.7) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1790,7 +2100,6 @@
           labelEl.textContent = 'Tap to choose photo or short video';
         }
       } else if (file.type.startsWith('video/')) {
-        // Firestore documents have a strict 1MB limit (~700KB raw file before base64 overhead)
         const maxVideoBytes = 700 * 1024;
         if (file.size > maxVideoBytes) {
           pendingProofDataUrl = '';
@@ -1820,7 +2129,7 @@
       }
     }
 
-    function confirmSubmitProof() {
+    async function confirmSubmitProof() {
       const task = state.tasks.find(t => t.id === activeProofTaskId);
       if (!task) return;
 
@@ -1836,12 +2145,20 @@
       task.proofNote = note;
       task.submittedAt = formatNow();
 
+      // Notify Owner that Bunny completed a task and attached proof
+      const mediaTag = pendingProofMediaType === 'video' ? '🎥 video' : (pendingProofMediaType === 'image' ? '📷 photo' : 'completion');
+      pushSharedNotification(
+        'owner',
+        '📷',
+        `${state.userName} finished: ${task.emoji} ${task.title}`,
+        `Attached ${mediaTag} proof for review (+${task.points} pts)`
+      );
+
       closeModal('submitProofModal');
-      saveState();
+      await saveState();
       showToast(`Proof sent! Waiting for ${state.partnerName} to review ⏳`);
     }
 
-    // Owner: Open Review Modal for a Task Under Revision
     function openReviewTaskModal(taskId) {
       if (!isOwnerMode) {
         showToast(`Only ${state.partnerName} can approve or reject tasks 👑`);
@@ -1894,7 +2211,7 @@
       document.getElementById('fullscreenImageModal').classList.remove('hidden');
     }
 
-    function handleOwnerAcceptTask() {
+    async function handleOwnerAcceptTask() {
       if (!isOwnerMode) return;
       const task = state.tasks.find(t => t.id === activeReviewTaskId);
       if (!task) return;
@@ -1910,16 +2227,23 @@
       });
 
       task.status = 'approved';
-      // Clear heavy proof payload after approval to keep cloud room document light & fast
       task.proofDataUrl = '';
       task.proofMediaType = '';
 
+      // Notify Bunny that task was approved & points were awarded
+      pushSharedNotification(
+        'bunny',
+        '🎉',
+        `Task Approved: +${awarded} BunnyPoints!`,
+        `${state.partnerName} accepted "${task.title}"`
+      );
+
       closeModal('reviewTaskModal');
-      saveState();
+      await saveState();
       showToast(`Approved! +${awarded} BunnyPoints awarded to ${state.userName} 🎉`);
     }
 
-    function handleOwnerRejectTask() {
+    async function handleOwnerRejectTask() {
       if (!isOwnerMode) return;
       const task = state.tasks.find(t => t.id === activeReviewTaskId);
       if (!task) return;
@@ -1944,15 +2268,22 @@
         });
       }
 
-      // Mark task as rejected so Bunny sees it was rejected and can redo it
       task.status = 'rejected';
       task.proofDataUrl = '';
       task.proofMediaType = '';
       task.proofNote = '';
       task.submittedAt = '';
 
+      // Notify Bunny that task was rejected (with or without point deduction)
+      pushSharedNotification(
+        'bunny',
+        '🐾',
+        penalty > 0 ? `Task Rejected (-${penalty} pts)` : `Task Needs Redo`,
+        `${state.partnerName} rejected "${task.title}"${penalty > 0 ? ` and deducted ${penalty} pts` : ' — tap to try again'}`
+      );
+
       closeModal('reviewTaskModal');
-      saveState();
+      await saveState();
       showToast(penalty > 0
         ? `Rejected (-${penalty} pts). ${state.userName} can redo it 🐾`
         : `Rejected—${state.userName} can redo the task 🔄`
@@ -1960,11 +2291,10 @@
     }
 
     // =========================================================================
-    // POINTS & SHOP ACTIONS
+    // POINTS, REDEEM NOTIFICATIONS & SHOP ACTIONS
     // =========================================================================
 
-    // Quick Point Adjustment (+10 / +25 buttons - Owner Only)
-    function quickAdjustPoints(delta, note) {
+    async function quickAdjustPoints(delta, note) {
       if (!isOwnerMode) {
         showToast('Unlock Owner Mode to adjust points 👑');
         return;
@@ -1977,11 +2307,19 @@
         note: note,
         time: formatNow()
       });
-      saveState();
+
+      // Notify Bunny when Owner gives or takes points
+      pushSharedNotification(
+        'bunny',
+        delta >= 0 ? '🥕' : '💔',
+        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
+        `${note} • New balance: ${state.points} pts`
+      );
+
+      await saveState();
       showToast(`${delta >= 0 ? '+' : ''}${delta} BunnyPoints! 🥕`);
     }
 
-    // Points Modal Logic (Owner Only)
     function openPointsModal() {
       if (!isOwnerMode) {
         handleRoleToggle();
@@ -2006,7 +2344,7 @@
       }
     }
 
-    function submitPointsModal() {
+    async function submitPointsModal() {
       if (!isOwnerMode) return;
       const rawVal = parseInt(document.getElementById('pointsAmountInput').value, 10);
       if (isNaN(rawVal) || rawVal <= 0) {
@@ -2026,13 +2364,20 @@
         time: formatNow()
       });
 
+      // Notify Bunny when Owner gives or takes points
+      pushSharedNotification(
+        'bunny',
+        delta >= 0 ? '🥕' : '💔',
+        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
+        `${note} • Balance: ${state.points} pts`
+      );
+
       closeModal('pointsModal');
-      saveState();
+      await saveState();
       showToast(`${delta >= 0 ? '+' : ''}${delta} pts logged! ✨`);
     }
 
-    // Redeem Reward from Shop (Available to Bunny & Owner)
-    function redeemReward(rewardId) {
+    async function redeemReward(rewardId) {
       const reward = state.rewards.find(r => r.id === rewardId);
       if (!reward) return;
 
@@ -2049,11 +2394,19 @@
         note: `Redeemed: ${reward.emoji} ${reward.title}`,
         time: formatNow()
       });
-      saveState();
+
+      // Notify Owner whenever Bunny redeems a reward
+      pushSharedNotification(
+        'owner',
+        '🎁',
+        `${state.userName} redeemed: ${reward.emoji} ${reward.title}`,
+        `Spent ${reward.cost} BunnyPoints • ${state.points} pts remaining`
+      );
+
+      await saveState();
       showToast(`Redeemed ${reward.title}! 🎉`);
     }
 
-    // Add & Delete Custom Rewards (Owner Only)
     function openAddRewardModal() {
       if (!isOwnerMode) {
         handleRoleToggle();
@@ -2065,7 +2418,7 @@
       document.getElementById('addRewardModal').classList.remove('hidden');
     }
 
-    function submitNewReward() {
+    async function submitNewReward() {
       if (!isOwnerMode) return;
       const emoji = document.getElementById('rewardEmojiInput').value.trim() || '🎀';
       const title = document.getElementById('rewardTitleInput').value.trim();
@@ -2087,22 +2440,21 @@
         cost
       });
       closeModal('addRewardModal');
-      saveState();
+      await saveState();
       showToast('Added to Bunny Shop! ✨');
     }
 
-    function deleteReward(rewardId) {
+    async function deleteReward(rewardId) {
       if (!isOwnerMode) {
         showToast('Only Owner can remove rewards 👑');
         return;
       }
       state.rewards = state.rewards.filter(r => r.id !== rewardId);
-      saveState();
+      await saveState();
       showToast('Reward removed 🐾');
     }
 
-    // Save Space Settings from Settings Tab (Owner Only)
-    function saveSettingsFromTab() {
+    async function saveSettingsFromTab() {
       if (!isOwnerMode) {
         showToast('Unlock Owner Mode first 👑');
         return;
@@ -2117,15 +2469,14 @@
       state.partnerName = document.getElementById('settingsPartnerNameInput').value.trim() || 'Owner';
       state.partnerRole = document.getElementById('settingsPartnerRoleInput').value.trim() || 'Caretaker';
       state.ownerPin = nextPin;
-      saveState();
+      await saveState();
       showToast('Space settings saved! ✨');
     }
 
-    // Clear Activity & Reset Confirmation (Owner Only)
-    function clearHistory() {
+    async function clearHistory() {
       if (!isOwnerMode) return;
       state.activity = [];
-      saveState();
+      await saveState();
       showToast('Activity ledger cleared 🧹');
     }
 
@@ -2134,7 +2485,7 @@
       document.getElementById('resetModal').classList.remove('hidden');
     }
 
-    function confirmResetApp() {
+    async function confirmResetApp() {
       if (!isOwnerMode) return;
       state = {
         ...JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA)),
@@ -2144,7 +2495,7 @@
         ownerPin: state.ownerPin
       };
       closeModal('resetModal');
-      saveState();
+      await saveState();
       switchTab('home');
       showToast('Points, tasks & shop reset to fresh defaults! 🐰');
     }
@@ -2164,9 +2515,7 @@
     // =========================================================================
 
     function renderAll() {
-      // 1. Dynamic Top Greeting:
-      //    - Bunny Mode: "Hi, BunBun" (or custom Bunny Name)
-      //    - Owner Mode: "Hello, [Owner's Set Title]"
+      // 1. Dynamic Top Greeting
       const greetingEl = document.getElementById('greetingContainer');
       if (isOwnerMode) {
         greetingEl.innerHTML = `Hello, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">${escapeHtml(state.partnerName)}</span>`;
@@ -2174,12 +2523,40 @@
         greetingEl.innerHTML = `Hi, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">${escapeHtml(state.userName)}</span>`;
       }
 
-      // 2. Header Role Pill & Room Code
+      // 2. Header Role Pill, Notifications Bell & Room Code
       document.getElementById('headerRoleEmoji').textContent = isOwnerMode ? '👑' : '🐰';
       document.getElementById('headerRoleText').textContent = isOwnerMode ? 'Owner Mode' : 'Bunny Mode';
       document.getElementById('headerLockIcon').textContent = isOwnerMode ? '🔓' : '🔒';
       document.getElementById('headerRoomCodeText').textContent = activeRoomCode || 'BUNNY-0000';
       document.getElementById('settingsRoomCodeDisplay').textContent = activeRoomCode || 'BUNNY-0000';
+
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      const roleAlerts = (state.notifications || []).filter(n => n.target === roleTarget);
+      const readSet = getReadNotifIds();
+      const unreadAlerts = roleAlerts.filter(n => !readSet.has(n.id));
+
+      const alertDot = document.getElementById('headerAlertDot');
+      const bannerEl = document.getElementById('liveAlertBanner');
+      if (roleAlerts.length > 0) {
+        const latest = roleAlerts[0];
+        document.getElementById('liveAlertBannerIcon').textContent = latest.icon || '🔔';
+        document.getElementById('liveAlertBannerTitle').textContent = latest.title;
+        document.getElementById('liveAlertBannerSub').textContent = latest.body;
+        const unreadPill = document.getElementById('liveAlertUnreadPill');
+        if (unreadAlerts.length > 0) {
+          alertDot.classList.remove('hidden');
+          unreadPill.textContent = unreadAlerts.length > 1 ? `${unreadAlerts.length} New` : 'New';
+          unreadPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B] shrink-0';
+        } else {
+          alertDot.classList.add('hidden');
+          unreadPill.textContent = 'Alerts';
+          unreadPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full surface-soft opacity-75 shrink-0';
+        }
+        bannerEl.classList.remove('hidden');
+      } else {
+        alertDot.classList.add('hidden');
+        bannerEl.classList.add('hidden');
+      }
 
       const syncBadge = document.getElementById('settingsSyncStatusBadge');
       const syncDot = document.getElementById('syncIndicatorDot');
@@ -2258,7 +2635,6 @@
         reviewBanner.classList.add('hidden');
       }
 
-      // Sort tasks: 'review' first, then 'rejected', then 'todo', then 'approved'
       const orderMap = { review: 0, rejected: 1, todo: 2, approved: 3 };
       const sortedTasks = [...state.tasks].sort((a, b) => (orderMap[a.status] ?? 9) - (orderMap[b.status] ?? 9));
 
@@ -2281,7 +2657,7 @@
         fullTasksEl.innerHTML = sortedTasks.map(t => renderTaskCard(t, true)).join('');
       }
 
-      // 6. Render Home Shop Preview (first 2 rewards)
+      // 6. Render Home Shop Preview
       const homeShopEl = document.getElementById('homeShopPreview');
       if (state.rewards.length === 0) {
         homeShopEl.innerHTML = `<p class="text-sm opacity-65 py-1">No rewards yet.</p>`;
@@ -2289,7 +2665,7 @@
         homeShopEl.innerHTML = state.rewards.slice(0, 2).map(r => renderRewardCard(r, false)).join('');
       }
 
-      // 7. Render Full Shop List (show delete button only in Owner Mode)
+      // 7. Render Full Shop List
       const fullShopEl = document.getElementById('fullShopList');
       if (state.rewards.length === 0) {
         fullShopEl.innerHTML = `
@@ -2302,7 +2678,7 @@
         fullShopEl.innerHTML = state.rewards.map(r => renderRewardCard(r, isOwnerMode)).join('');
       }
 
-      // 8. Render Home Latest Activity (first 3 items)
+      // 8. Render Home Latest Activity
       const homeActEl = document.getElementById('homeActivityList');
       const homeLedgerLink = document.getElementById('homeClearHistoryBtn');
       if (state.activity.length === 0) {
@@ -2334,6 +2710,10 @@
     }
 
     function renderTaskCard(t, showOwnerManageControls) {
+      const timeBadge = t.scheduledTime
+        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFCCA8]/75 text-[#5A434B]">⏰ ${escapeHtml(t.scheduledTime)}</span>`
+        : '';
+
       const proofBadge = t.requireProof
         ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">📷 ${escapeHtml(t.proofHint || 'Proof required')}</span>`
         : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D4F0E0]/80 text-[#3F6350]">✨ No proof needed</span>`;
@@ -2392,7 +2772,6 @@
         }
       }
 
-      // Inline proof thumbnail/video preview in Owner Mode when task is under revision
       let ownerInlineProofHtml = '';
       if (isOwnerMode && t.status === 'review' && t.proofDataUrl) {
         if (t.proofMediaType === 'image') {
@@ -2421,6 +2800,7 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-xs font-bold text-[#E07A9E]">+${t.points} pts</span>
+                  ${timeBadge}
                   ${proofBadge}
                   ${penaltyBadge}
                   ${rejectedBadge}
@@ -2511,7 +2891,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Expose functions globally for inline HTML event handlers
     Object.assign(window, {
       handleWelcomeCreate,
       handleWelcomeJoin,
@@ -2525,6 +2904,7 @@
       copyInviteLink,
       switchTab,
       openAddTaskModal,
+      setScheduledTimePreset,
       toggleTaskProofSwitch,
       setProofPreset,
       toggleTaskRepeatableSwitch,
@@ -2550,10 +2930,12 @@
       clearHistory,
       openConfirmResetModal,
       confirmResetApp,
+      openAlertsModal,
+      clearAlertsForCurrentRole,
+      requestSystemNotificationPermission,
       closeModal
     });
 
-    // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
       initApp();
     });
