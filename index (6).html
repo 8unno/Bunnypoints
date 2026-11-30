@@ -1,0 +1,4013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BunnyPoints ✨ Cute Rewards Tracker</title>
+  <!-- Google Fonts: Quicksand for soft, rounded bubbly typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              bg: '#FFF9FB',
+              card: '#FFF0F5',
+              pink: '#FFD6E5',
+              pinkDeep: '#FFACC7',
+              accent: '#F48FB1',
+            },
+            cocoa: {
+              DEFAULT: '#5A434B',
+              light: '#8E737D',
+              muted: '#B59CA5',
+            },
+            mint: '#D4F0E0',
+            lavender: '#E6D9FF',
+            carrot: '#FFCCA8',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 7s ease-in-out 2s infinite',
+            'wiggle': 'wiggle 3s ease-in-out infinite',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(6deg)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-2deg)' },
+              '50%': { transform: 'rotate(2deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.7' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Theme Variables for Daylight Pastel & Starlight Pastel (Dark) Modes */
+    :root {
+      --bg-main: #FFF9FB;
+      --bg-surface: #FFFFFF;
+      --bg-surface-soft: #FFF0F5;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --border-soft: #F9DCE6;
+      --text-main: #5A434B;
+      --text-sub: #8E737D;
+      --hero-grad-start: #FFD6E5;
+      --hero-grad-end: #FFB8D2;
+      --ear-outer: #FFD6E5;
+      --ear-inner: #FFA6C5;
+      --pill-bg: #FFF5F8;
+      --shadow-soft: 0 10px 25px -5px rgba(244, 143, 177, 0.18);
+    }
+
+    body.starlight-mode {
+      --bg-main: #231D2B;
+      --bg-surface: #2E2638;
+      --bg-surface-soft: #382E44;
+      --bg-nav: rgba(35, 29, 43, 0.94);
+      --border-soft: #483B57;
+      --text-main: #FBEFF4;
+      --text-sub: #C8B5C8;
+      --hero-grad-start: #D982A6;
+      --hero-grad-end: #B5658B;
+      --ear-outer: #D982A6;
+      --ear-inner: #F7B2CD;
+      --pill-bg: #3D324A;
+      --shadow-soft: 0 10px 28px -5px rgba(15, 10, 22, 0.45);
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Quicksand', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+    }
+
+    .surface-soft {
+      background-color: var(--bg-surface-soft);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--hero-grad-start) 0%, var(--hero-grad-end) 100%);
+      box-shadow: 0 14px 30px -6px rgba(244, 143, 177, 0.32);
+    }
+
+    .nav-bar {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border-soft);
+    }
+
+    .side-rail {
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4B8CD;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 md:pb-12 select-none relative">
+
+  <!-- Subtle Floating Background Decorations (Stars, Carrots, Paw Prints) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-55">
+    <!-- Top Right Floating Star -->
+    <svg class="absolute top-14 right-6 md:right-16 w-6 h-6 md:w-8 md:h-8 text-[#FFCCA8] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+    </svg>
+    <!-- Top Left Star (visible on wider screens) -->
+    <svg class="hidden md:block absolute top-24 left-12 w-7 h-7 text-[#FFD6E5] animate-float-delayed" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+    <!-- Mid Left Floating Carrot -->
+    <svg class="absolute top-1/3 left-3 md:left-10 w-7 h-7 md:w-9 md:h-9 text-[#FFCCA8] animate-float-delayed opacity-70" viewBox="0 0 24 24" fill="none">
+      <path d="M16.5 7.5C18.5 9.5 19.5 13 12 19.5C5.5 13 6.5 9.5 8.5 7.5C10.5 5.5 14.5 5.5 16.5 7.5Z" fill="#FFCCA8"/>
+      <path d="M12 6C12 6 10.5 2.5 8 3M12 6C12 6 12 2 12 1.5M12 6C12 6 13.5 2.5 16 3" stroke="#98D8B5" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <!-- Bottom Right Faint Paw Print -->
+    <svg class="absolute bottom-28 right-5 md:right-14 w-10 h-10 md:w-14 md:h-14 text-[#FFD6E5] opacity-60 rotate-12" viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
+      <circle cx="6.8" cy="10.5" r="1.8"/>
+      <circle cx="10.2" cy="8.2" r="1.9"/>
+      <circle cx="13.8" cy="8.2" r="1.9"/>
+      <circle cx="17.2" cy="10.5" r="1.8"/>
+    </svg>
+    <!-- Bottom Left Small Star -->
+    <svg class="absolute bottom-40 left-5 md:left-16 w-5 h-5 md:w-7 md:h-7 text-[#E6D9FF] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+  </div>
+
+  <!-- ==================== WELCOME / SPACE SELECTION OVERLAY ==================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-40 overflow-y-auto px-5 py-8 md:py-12 flex items-center justify-center" style="background-color: var(--bg-main);">
+    <div class="w-full max-w-md md:max-w-3xl space-y-6 relative z-10 animate-pop my-auto">
+      <!-- Cute Bunny Ears Header -->
+      <div class="text-center space-y-2">
+        <div class="flex justify-center gap-3 -mb-2">
+          <svg class="w-11 h-14 md:w-14 md:h-16 -rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
+            <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" fill="#FFD6E5" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" fill="#FFA6C5"/>
+          </svg>
+          <svg class="w-11 h-14 md:w-14 md:h-16 rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
+            <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" fill="#FFD6E5" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" fill="#FFA6C5"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints ✨</h1>
+        <p data-i18n="welcome_subtitle" class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for couples</p>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-soft text-[11px] font-bold">
+            <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
+            <span id="welcomeSyncLabel">Connecting...</span>
+          </div>
+          <div class="relative inline-flex items-center">
+            <select id="welcomeLangSelect" onchange="setLanguage(this.value)" aria-label="Language"
+              class="appearance-none pl-3.5 pr-7 py-1.5 rounded-full surface-card text-[11px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFACC7]">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select>
+            <svg class="w-3.5 h-3.5 pointer-events-none absolute right-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive 1-col on mobile, 2-col side-by-side on tablet/desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <!-- Option 1: Join Existing Space -->
+        <div class="surface-card rounded-[28px] p-5 md:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 data-i18n="join_title" class="font-bold text-base md:text-lg">Join Existing Space 🐰</h2>
+              <span data-i18n="join_badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">Partner</span>
+            </div>
+            <p data-i18n="join_desc" class="text-xs md:text-sm opacity-75 leading-relaxed">
+              Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.
+            </p>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <input id="welcomeJoinCodeInput" type="text" placeholder="BUNNY-1234"
+              class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+            <button data-i18n="join_btn" onclick="handleWelcomeJoin()"
+              class="px-5 py-2.5 rounded-2xl bg-[#E6D9FF] hover:bg-[#dac8ff] text-[#4C3D6B] font-bold text-sm shrink-0 active:scale-95 transition cursor-pointer">
+              Join
+            </button>
+          </div>
+        </div>
+
+        <!-- Option 2: Create a New Bunny Space -->
+        <div class="surface-card rounded-[28px] p-5 md:p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 data-i18n="create_title" class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
+            <span data-i18n="create_badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B]">New</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label data-i18n="bunny_name_label" class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
+              <input id="welcomeBunnyNameInput" type="text" value="BunBun" placeholder="BunBun"
+                class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+            </div>
+            <div>
+              <label data-i18n="owner_title_label" class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
+              <input id="welcomeOwnerTitleInput" type="text" value="Owner" placeholder="Owner"
+                class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+            </div>
+          </div>
+
+          <div>
+            <label data-i18n="owner_pin_label" class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN (protects tasks & points)</label>
+            <input id="welcomeOwnerPinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="1234"
+              class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+          </div>
+
+          <button data-i18n="create_btn" onclick="handleWelcomeCreate()"
+            class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+            Create Space & Get Room Code ✨
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN RESPONSIVE APP SHELL ==================== -->
+  <div id="mainAppContainer" class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 relative z-10 hidden">
+    <div class="md:flex md:items-start md:gap-6 lg:gap-8">
+
+      <!-- DESKTOP / TABLET LEFT SIDEBAR RAIL (Hidden on Mobile) -->
+      <aside class="hidden md:flex md:flex-col md:w-56 lg:w-64 shrink-0 sticky top-8 side-rail rounded-[28px] p-4 space-y-5">
+        <!-- Brand Header in Sidebar -->
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div class="w-10 h-10 rounded-2xl bg-[#FFD6E5] flex items-center justify-center text-xl shadow-xs shrink-0">
+            🐰
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-base leading-tight truncate">BunnyPoints ✨</div>
+            <div class="text-[11px] opacity-70 truncate">Rewards & Tasks</div>
+          </div>
+        </div>
+
+        <!-- Vertical Navigation Links -->
+        <nav class="space-y-1.5">
+          <button onclick="switchTab('home')" id="side-nav-home"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFD6E5]/55 text-[#E07A9E] font-bold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"/>
+              <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
+            </svg>
+            <span data-i18n="nav_home">Home</span>
+          </button>
+
+          <button onclick="switchTab('tasks')" id="side-nav-tasks"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-[#FFF0F5]/60 opacity-75 font-semibold text-sm transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              <span data-i18n="nav_tasks">Tasks</span>
+            </div>
+            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <button onclick="switchTab('chat')" id="side-nav-chat"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl hover:bg-[#FFF0F5]/60 opacity-75 font-semibold text-sm transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span data-i18n="nav_chat">Bunny Chat</span>
+            </div>
+            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <button onclick="switchTab('ledger')" id="side-nav-ledger"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-[#FFF0F5]/60 opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+            <span data-i18n="nav_ledger">Carrot Ledger</span>
+          </button>
+
+          <button onclick="switchTab('shop')" id="side-nav-shop"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-[#FFF0F5]/60 opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+              <path d="M2 7h20v5H2z"/>
+              <path d="M12 22V7"/>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+            </svg>
+            <span data-i18n="nav_shop">Bunny Shop</span>
+          </button>
+
+          <button onclick="switchTab('settings')" id="side-nav-settings"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-[#FFF0F5]/60 opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span data-i18n="nav_settings">Settings</span>
+          </button>
+        </nav>
+
+        <!-- Quick Space Info Card inside Sidebar -->
+        <div class="pt-2 border-t border-[#F9DCE6]/70 space-y-2.5">
+          <div class="surface-soft rounded-2xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold opacity-75">
+              <span>Active Space</span>
+              <span id="sideSyncDot" class="w-2 h-2 rounded-full bg-[#5EB589]"></span>
+            </div>
+            <button onclick="copyRoomCode()" class="w-full text-left font-bold text-xs tracking-wider hover:text-[#E07A9E] transition flex items-center justify-between cursor-pointer">
+              <span id="sideRoomCodeText">BUNNY-0000</span>
+              <span class="text-[10px] opacity-65">Copy 📋</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT COLUMN -->
+      <div class="flex-1 min-w-0">
+
+        <!-- Top Header Bar -->
+        <header class="flex items-center justify-between gap-2 mb-4 md:mb-6">
+          <!-- Left side on Desktop: Dynamic Greeting directly in top bar -->
+          <div class="hidden md:flex items-center gap-3 min-w-0">
+            <h1 onclick="handleGreetingClick()" class="text-2xl lg:text-3xl font-bold tracking-tight cursor-pointer flex items-center gap-2 group truncate">
+              <span id="desktopGreetingContainer">Hi, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">BunBun</span></span>
+              <svg class="w-6 h-6 text-[#FFB870] group-hover:rotate-12 transition-transform shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/>
+              </svg>
+            </h1>
+          </div>
+
+          <!-- Right/Full Action Cluster -->
+          <div class="flex items-center justify-between md:justify-end gap-2.5 w-full md:w-auto">
+            <!-- Theme Toggle Button (Daylight / Starlight Pastel) -->
+            <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Pastel Theme"
+              class="w-11 h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform shrink-0 cursor-pointer">
+              <!-- Moon Icon (shown in Daylight mode) -->
+              <svg id="moonIcon" class="w-5 h-5 text-[#E07A9E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                <path d="M19 3v4M21 5h-4" stroke="#FFCCA8"/>
+              </svg>
+              <!-- Sun Icon (shown in Starlight mode) -->
+              <svg id="sunIcon" class="w-5 h-5 text-[#FFCCA8] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </button>
+
+            <!-- Role Lock / Switch Pill (Bunny Mode vs Owner Mode) -->
+            <button id="headerRoleBtn" onclick="handleRoleToggle()"
+              class="px-3.5 md:px-4 py-2 rounded-full surface-card text-xs md:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition-transform cursor-pointer">
+              <span id="headerRoleEmoji">🐰</span>
+              <span id="headerRoleText">Bunny Mode</span>
+              <span id="headerLockIcon" class="opacity-70 text-[11px]">🔒</span>
+            </button>
+
+            <!-- Notifications Bell + Profile / Paw Print Badge -->
+            <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
+              <button onclick="openAlertsModal()" aria-label="Notifications"
+                class="w-10 h-10 md:w-11 md:h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative cursor-pointer">
+                <span class="text-base">🔔</span>
+                <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#FF7AA2] border border-white"></span>
+              </button>
+
+              <button onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
+                class="w-11 h-11 rounded-full bg-[#FFD6E5] border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative cursor-pointer overflow-visible">
+                <img id="headerProfileImg" class="hidden w-full h-full object-cover rounded-full" alt="Profile" />
+                <svg id="headerDefaultPawIcon" class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+                  <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+                  <circle cx="6.8" cy="10.8" r="1.7"/>
+                  <circle cx="10.1" cy="8.4" r="1.8"/>
+                  <circle cx="13.9" cy="8.4" r="1.8"/>
+                  <circle cx="17.2" cy="10.8" r="1.7"/>
+                </svg>
+                <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white"></span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Mobile-Only Greeting & Active Room Code Row -->
+        <div class="flex md:hidden items-center justify-between gap-2 mb-3">
+          <h1 onclick="handleGreetingClick()" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-1.5 group truncate">
+            <span id="greetingContainer">Hi, <span id="userNameDisplay" class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">BunBun</span></span>
+            <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/>
+            </svg>
+          </h1>
+
+          <button onclick="copyRoomCode()" title="Copy Room Code"
+            class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold flex items-center gap-1 shrink-0 active:scale-95 transition">
+            <span>🏠</span>
+            <span id="headerRoomCodeText">BUNNY-0000</span>
+          </button>
+        </div>
+
+        <!-- Live In-App Notification Banner (Clickable to open Alerts Center) -->
+        <div id="liveAlertBanner" onclick="openAlertsModal()"
+          class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[#FF8FB1] animate-pop">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="liveAlertBannerIcon" class="text-base shrink-0">🔔</span>
+            <div class="truncate">
+              <div id="liveAlertBannerTitle" class="text-xs md:text-sm font-bold truncate">New update</div>
+              <div id="liveAlertBannerSub" class="text-[11px] md:text-xs opacity-75 truncate">Tap to view notifications</div>
+            </div>
+          </div>
+          <span id="liveAlertUnreadPill" class="text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B] shrink-0">New</span>
+        </div>
+
+        <!-- ==================== TAB 1: HOME VIEW ==================== -->
+        <main id="view-home" class="animate-pop">
+          <!-- Responsive Dashboard Grid: 1 col on mobile, 12-col split on lg+ screens -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT / PRIMARY COLUMN (Balance Hero + Tasks Preview) -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Hero BunnyPoints Card with Bunny Ears Peeking Out -->
+              <div class="relative pt-11">
+                <!-- Cute SVG Bunny Ears Peeking Over Top Edge -->
+                <div class="absolute top-0 left-7 right-7 flex justify-between pointer-events-none z-0 px-4 md:px-10">
+                  <!-- Left Bunny Ear -->
+                  <svg class="w-14 h-16 -rotate-6 origin-bottom animate-wiggle" viewBox="0 0 60 80" fill="none">
+                    <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" style="fill: var(--ear-inner)"/>
+                  </svg>
+                  <!-- Right Bunny Ear -->
+                  <svg class="w-14 h-16 rotate-6 origin-bottom animate-wiggle" viewBox="0 0 60 80" fill="none">
+                    <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
+                    <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" style="fill: var(--ear-inner)"/>
+                  </svg>
+                </div>
+
+                <!-- Main Pink Card -->
+                <div class="hero-card rounded-[28px] p-6 md:p-7 relative z-10 overflow-hidden text-[#5A434B]">
+                  <!-- Decorative Watermark Paw & Star inside card -->
+                  <svg class="absolute -right-4 -bottom-4 w-28 h-28 md:w-36 md:h-36 text-white/25 rotate-[-15deg] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                    <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
+                    <circle cx="6.8" cy="10.5" r="1.8"/>
+                    <circle cx="10.2" cy="8.2" r="1.9"/>
+                    <circle cx="13.8" cy="8.2" r="1.9"/>
+                    <circle cx="17.2" cy="10.5" r="1.8"/>
+                  </svg>
+
+                  <div class="flex items-center justify-between">
+                    <span id="heroBalanceLabel" class="text-sm md:text-base font-bold tracking-wide opacity-90 flex items-center gap-1.5">
+                      Your BunnyPoints
+                      <!-- Mini Carrot Icon -->
+                      <svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none">
+                        <path d="M16.5 7.5C18.5 9.5 19.5 13 12 19.5C5.5 13 6.5 9.5 8.5 7.5C10.5 5.5 14.5 5.5 16.5 7.5Z" fill="#FF9E6D"/>
+                        <path d="M12 6C12 6 10.5 2.5 8 3M12 6C12 6 12 2 12 1.5M12 6C12 6 13.5 2.5 16 3" stroke="#5EB589" stroke-width="2.2" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+
+                    <!-- Owner-Only Quick Log Carrots Pill Button -->
+                    <button id="homeLogCarrotsBtn" onclick="openPointsModal()"
+                      class="hidden bg-white/85 hover:bg-white text-[#5A434B] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 active:scale-95 transition-transform cursor-pointer">
+                      <span>+ Log Carrots</span>
+                    </button>
+                  </div>
+
+                  <div class="mt-2 flex items-baseline justify-between gap-2 flex-wrap">
+                    <div id="pointsBalanceDisplay" class="text-5xl md:text-6xl font-bold tracking-tight text-white drop-shadow-sm">
+                      0
+                    </div>
+
+                    <!-- Owner-Only Quick +10 / +25 Pill Controls -->
+                    <div id="homeQuickAddControls" class="hidden items-center gap-1.5">
+                      <button onclick="quickAdjustPoints(10, 'Good bunny bonus! 🥕')"
+                        class="bg-white/75 hover:bg-white text-[#5A434B] text-xs font-bold px-3 py-1.5 rounded-full active:scale-90 transition cursor-pointer">
+                        +10
+                      </button>
+                      <button onclick="quickAdjustPoints(25, 'Extra sweet bunny! ✨')"
+                        class="bg-white/75 hover:bg-white text-[#5A434B] text-xs font-bold px-3 py-1.5 rounded-full active:scale-90 transition cursor-pointer">
+                        +25
+                      </button>
+                    </div>
+
+                    <!-- Bunny Mode Redeem Hint -->
+                    <div id="homeBunnyHint" class="bg-white/70 text-[#5A434B] text-[11px] md:text-xs font-bold px-3 py-1 rounded-full">
+                      Complete tasks & redeem treats 🎀
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tasks Preview Section -->
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-lg font-bold flex items-center gap-1.5">
+                      <span data-i18n="nav_tasks">Tasks</span>
+                      <span id="homeTasksCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFCCA8] text-[#5A434B]">0</span>
+                    </h2>
+                    <button id="homeAddTaskBtn" onclick="openAddTaskModal()"
+                      class="hidden bg-[#D4F0E0] text-[#3F6350] text-[11px] font-bold px-2.5 py-1 rounded-full active:scale-95 transition cursor-pointer">
+                      + Add
+                    </button>
+                  </div>
+                  <button onclick="switchTab('tasks')" class="text-sm font-bold text-[#E07A9E] hover:opacity-80 transition cursor-pointer">
+                    See all
+                  </button>
+                </div>
+
+                <div id="homeTasksPreview" class="space-y-2.5">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </section>
+            </div>
+
+            <!-- RIGHT / SECONDARY COLUMN (Shop Preview + Latest Activity + Partner Card) -->
+            <div class="lg:col-span-5 space-y-6 lg:pt-11">
+              <!-- Shop Preview Section -->
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-lg font-bold flex items-center gap-1.5">
+                    <span>Shop</span>
+                    <svg class="w-4 h-4 text-[#FFACC7]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                    </svg>
+                  </h2>
+                  <button onclick="switchTab('shop')" class="text-sm font-bold text-[#E07A9E] hover:opacity-80 transition cursor-pointer">
+                    See all
+                  </button>
+                </div>
+
+                <div id="homeShopPreview" class="space-y-2.5">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </section>
+
+              <!-- Latest Activity Section -->
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-lg font-bold flex items-center gap-1.5">
+                    <span data-i18n="home_activity_heading">Latest activity</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#D4F0E0] text-[#456B56]">recent</span>
+                  </h2>
+                  <button id="homeClearHistoryBtn" onclick="switchTab('ledger')" class="text-xs font-bold text-[#8E737D] hover:underline hidden cursor-pointer">
+                    Full ledger
+                  </button>
+                </div>
+
+                <div id="homeActivityList" class="space-y-2">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </section>
+
+              <!-- Your Partner Card Section -->
+              <section>
+                <h2 data-i18n="home_partner_heading" class="text-lg font-bold mb-3">Your partner</h2>
+                <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="relative w-12 h-12 rounded-full bg-[#E6D9FF] flex items-center justify-center shrink-0">
+                      <img id="partnerCardAvatarImg" class="hidden w-full h-full object-cover rounded-full border-2 border-white" alt="Partner avatar" />
+                      <svg id="partnerCardDefaultPaw" class="w-6 h-6 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+                        <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+                        <circle cx="6.8" cy="10.8" r="1.7"/>
+                        <circle cx="10.1" cy="8.4" r="1.8"/>
+                        <circle cx="13.9" cy="8.4" r="1.8"/>
+                        <circle cx="17.2" cy="10.8" r="1.7"/>
+                      </svg>
+                      <span id="partnerOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                    </div>
+                    <div class="truncate">
+                      <div id="partnerNameDisplay" class="font-bold text-base leading-tight truncate">Owner</div>
+                      <div id="partnerPresenceText" class="text-xs font-semibold opacity-75 mt-0.5 truncate">Offline</div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="switchTab('chat')"
+                      class="px-3.5 py-2 rounded-full bg-[#FFD6E5] text-[#5A434B] font-bold text-xs active:scale-95 transition cursor-pointer">
+                      💬 Chat
+                    </button>
+                    <button id="partnerCardActionBtn" onclick="handleRoleToggle()"
+                      class="px-3.5 py-2 rounded-full border-2 border-[#FFACC7] text-[#E07A9E] font-bold text-xs hover:bg-[#FFD6E5]/30 active:scale-95 transition cursor-pointer">
+                      Owner Mode
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+
+        <!-- ==================== TAB 2: TASKS VIEW ==================== -->
+        <main id="view-tasks" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 data-i18n="tasks_page_title" class="text-xl md:text-2xl font-bold">Bunny Tasks ✅</h2>
+              <p id="tasksTabSubtitle" class="text-xs md:text-sm opacity-75">Complete tasks & attach proof to earn carrots</p>
+            </div>
+            <button id="tasksAddBtn" onclick="openAddTaskModal()"
+              class="hidden bg-[#D4F0E0] text-[#3F6350] font-bold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-sm active:scale-95 transition cursor-pointer shrink-0">
+              + Add Task
+            </button>
+          </div>
+
+          <!-- Review Queue Banner (Shown when tasks are Under Review) -->
+          <div id="tasksReviewSummaryBanner" class="hidden surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base">⏳</span>
+              <span id="tasksReviewSummaryText" class="text-xs md:text-sm font-bold">1 task waiting for review</span>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFCCA8] text-[#5A434B]">Under Revision</span>
+          </div>
+
+          <div id="fullTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </main>
+
+        <!-- ==================== TAB: BUNNY CHAT VIEW ==================== -->
+        <main id="view-chat" class="hidden space-y-4 animate-pop">
+          <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="relative w-11 h-11 rounded-full bg-[#FFD6E5] flex items-center justify-center shrink-0">
+                <img id="chatHeaderAvatarImg" class="hidden w-full h-full object-cover rounded-full border-2 border-white" alt="Partner" />
+                <span id="chatHeaderAvatarEmoji" class="text-lg">👑</span>
+                <span id="chatHeaderOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+              </div>
+              <div class="truncate">
+                <h2 id="chatHeaderPartnerName" class="font-bold text-base truncate">Owner</h2>
+                <p id="chatHeaderPresenceText" class="text-xs opacity-75 truncate">Checking status...</p>
+              </div>
+            </div>
+            <button id="clearChatBtn" onclick="clearChatHistory()" class="hidden text-xs font-bold text-[#E07A9E] underline cursor-pointer shrink-0">
+              Clear chat
+            </button>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="chatMessagesContainer"
+            class="surface-card rounded-[28px] p-4 h-[52vh] min-h-[300px] max-h-[520px] overflow-y-auto space-y-3 flex flex-col">
+          </div>
+
+          <!-- Message Input Bar -->
+          <form onsubmit="event.preventDefault(); sendChatMessage();" class="flex items-center gap-2">
+            <input id="chatMessageInput" data-i18n-placeholder="chat_placeholder" type="text" maxlength="400" placeholder="Write a cute message..."
+              class="flex-1 px-4 py-3 rounded-full surface-card font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+            <button type="submit"
+              data-i18n="chat_send" class="px-5 py-3 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer shrink-0">
+              Send 💌
+            </button>
+          </form>
+        </main>
+
+        <!-- ==================== TAB 3: LEDGER VIEW ==================== -->
+        <main id="view-ledger" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 data-i18n="ledger_page_title" class="text-xl md:text-2xl font-bold">Carrot Ledger 🥕</h2>
+              <p data-i18n="ledger_page_sub" class="text-xs md:text-sm opacity-75">Every hop, treat & reward logged</p>
+            </div>
+            <button id="ledgerLogEntryBtn" onclick="openPointsModal()"
+              class="hidden bg-[#FFD6E5] text-[#5A434B] font-bold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-sm active:scale-95 transition cursor-pointer shrink-0">
+              + Log Entry
+            </button>
+          </div>
+
+          <div id="fullLedgerList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <div id="clearLedgerWrapper" class="pt-3 text-center hidden">
+            <button id="clearHistoryBtn" onclick="clearHistory()" class="hidden text-xs font-bold text-[#E07A9E] underline cursor-pointer">
+              Clear activity history
+            </button>
+          </div>
+        </main>
+
+        <!-- ==================== TAB 4: SHOP VIEW ==================== -->
+        <main id="view-shop" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 data-i18n="shop_page_title" class="text-xl md:text-2xl font-bold">Bunny Shop 🎀</h2>
+              <p data-i18n="shop_page_sub" class="text-xs md:text-sm opacity-75">Spend BunnyPoints on treats</p>
+            </div>
+            <button id="shopAddRewardBtn" onclick="openAddRewardModal()"
+              class="hidden bg-[#D4F0E0] text-[#3F6350] font-bold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-sm active:scale-95 transition cursor-pointer shrink-0">
+              + Add Reward
+            </button>
+          </div>
+
+          <!-- Current Balance Pill -->
+          <div class="surface-soft rounded-2xl px-4 py-3.5 flex items-center justify-between max-w-md">
+            <span data-i18n="shop_avail_balance" class="text-xs md:text-sm font-bold opacity-80">Available Balance</span>
+            <span class="font-bold text-base md:text-lg text-[#E07A9E]"><span id="shopBalanceDisplay">0</span> pts 🥕</span>
+          </div>
+
+          <div id="fullShopList" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </main>
+
+        <!-- ==================== TAB 5: SETTINGS VIEW ==================== -->
+        <main id="view-settings" class="hidden space-y-5 animate-pop">
+          <div>
+            <h2 data-i18n="settings_page_title" class="text-xl md:text-2xl font-bold">Bunny Settings ✨</h2>
+            <p data-i18n="settings_page_sub" class="text-xs md:text-sm opacity-75">Shared space, notifications, Owner Mode & theme</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            <!-- Left Column: Notifications, Room Code & Role -->
+            <div class="space-y-4">
+              <!-- Browser / Device Notifications Card -->
+              <div class="surface-card rounded-[24px] p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sm md:text-base">Push & Sound Alerts 🔔</div>
+                    <div id="notifPermissionStatusText" class="text-xs opacity-70">Alerts ready in-app</div>
+                  </div>
+                  <button onclick="requestSystemNotificationPermission()"
+                    class="px-3.5 py-2 rounded-full bg-[#D4F0E0] text-[#3F6350] font-bold text-xs shrink-0 active:scale-95 transition cursor-pointer">
+                    Enable Alerts
+                  </button>
+                </div>
+                <p class="text-[11px] md:text-xs opacity-70">Sends live alerts when tasks are completed, scheduled task times arrive (in each person's local time!), rewards are redeemed, or points change.</p>
+              </div>
+
+              <!-- Shared Room Invite Card -->
+              <div class="surface-card rounded-[24px] p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div class="text-xs font-bold opacity-70">Shared Space Code</div>
+                    <div id="settingsRoomCodeDisplay" class="text-lg font-bold tracking-wider">BUNNY-0000</div>
+                  </div>
+                  <span id="settingsSyncStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D4F0E0] text-[#3F6350]">
+                    ☁️ Synced
+                  </span>
+                </div>
+                <p class="text-xs opacity-75">Share your invite link or Room Code so your partner connects to this exact space.</p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="copyInviteLink()"
+                    class="py-2.5 px-3 rounded-2xl bg-[#FFD6E5] text-[#5A434B] font-bold text-xs active:scale-95 transition cursor-pointer">
+                    🔗 Copy Invite Link
+                  </button>
+                  <button onclick="leaveSpaceToWelcome()"
+                    class="py-2.5 px-3 rounded-2xl surface-soft font-bold text-xs active:scale-95 transition cursor-pointer">
+                    🚪 Switch / Leave Space
+                  </button>
+                </div>
+              </div>
+
+              <!-- Role Lock / Unlock Card -->
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm" id="settingsRoleTitle">Bunny Mode Active 🐰</div>
+                  <div class="text-xs opacity-70" id="settingsRoleSubtitle">Unlock Owner Mode with your 4-digit PIN</div>
+                </div>
+                <button onclick="handleRoleToggle()" id="settingsRoleToggleBtn"
+                  class="px-4 py-2 rounded-full bg-[#E6D9FF] text-[#4C3D6B] font-bold text-xs shrink-0 active:scale-95 transition cursor-pointer">
+                  Unlock Owner
+                </button>
+              </div>
+
+              <!-- Theme Switch Card -->
+              <div class="surface-card rounded-[24px] p-4 flex items-center justify-between">
+                <div>
+                  <div data-i18n="settings_theme_title" class="font-bold text-sm">Pastel Theme Mode</div>
+                  <div id="themeModeLabel" class="text-xs opacity-70">Daylight Pastel</div>
+                </div>
+                <button data-i18n="settings_theme_btn" onclick="toggleTheme()"
+                  class="px-4 py-2 rounded-full bg-[#E6D9FF] text-[#4C3D6B] font-bold text-xs active:scale-95 transition cursor-pointer">
+                  Switch Theme
+                </button>
+              </div>
+
+              <!-- Language Switch Card -->
+              <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div data-i18n="settings_lang_title" class="font-bold text-sm">Language</div>
+                  <div data-i18n="settings_lang_sub" class="text-xs opacity-70">Choose your display language</div>
+                </div>
+                <div class="relative inline-flex items-center shrink-0">
+                  <select id="settingsLangSelect" onchange="setLanguage(this.value)" aria-label="Language"
+                    class="appearance-none pl-4 pr-8 py-2 rounded-full bg-[#FFD6E5] text-[#5A434B] font-bold text-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFACC7]">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="pt">Português</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="it">Italiano</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                  </select>
+                  <svg class="w-3.5 h-3.5 pointer-events-none absolute right-2.5 text-[#5A434B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Profile Photo + Owner-Only Room Edit & Reset -->
+            <div class="space-y-4">
+              <!-- Profile Picture Card (Works for whichever role is active!) -->
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-14 h-14 rounded-full bg-[#FFD6E5] border-2 border-white shadow-xs flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="settingsAvatarPreviewImg" class="hidden w-full h-full object-cover" alt="Your avatar" />
+                    <span id="settingsAvatarFallbackEmoji" class="text-2xl">🐰</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div id="settingsAvatarTitle" class="font-bold text-sm md:text-base truncate">Bunny Profile Photo</div>
+                    <div class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label for="profileAvatarFileInput"
+                    class="px-3.5 py-2 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-xs cursor-pointer active:scale-95 transition">
+                    📷 Upload
+                  </label>
+                  <button id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
+                    class="hidden px-2.5 py-2 rounded-full surface-soft text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">
+                    ✕
+                  </button>
+                  <input id="profileAvatarFileInput" type="file" accept="image/*" onchange="handleProfileAvatarUpload(event)" class="hidden" />
+                </div>
+              </div>
+              
+              <!-- Owner-Only Room Edit Card -->
+              <div id="ownerRoomEditCard" class="hidden surface-card rounded-[24px] p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-sm md:text-base">Owner Controls & Names 👑</h3>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B]">Owner Only</span>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5 opacity-80">Bunny Name</label>
+                  <input id="settingsUserNameInput" type="text" placeholder="e.g. BunBun"
+                    class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5 opacity-80">Owner Title (Greeting Name)</label>
+                  <input id="settingsPartnerNameInput" type="text" placeholder="e.g. Owner"
+                    class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5 opacity-80">Owner Subtitle</label>
+                  <input id="settingsPartnerRoleInput" type="text" placeholder="e.g. Caretaker"
+                    class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold mb-1.5 opacity-80">4-Digit Owner PIN</label>
+                  <input id="settingsOwnerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="1234"
+                    class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+                </div>
+
+                <button onclick="saveSettingsFromTab()"
+                  class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+                  Save Space Settings 🐾
+                </button>
+              </div>
+
+              <!-- Owner-Only Reset Space Data -->
+              <div id="ownerResetCard" class="hidden surface-card rounded-[24px] p-4 flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-sm">Reset Space Data</div>
+                  <div class="text-xs opacity-70">Reset points to 0 & restore defaults</div>
+                </div>
+                <button onclick="openConfirmResetModal()"
+                  class="px-4 py-2 rounded-full border border-[#FFACC7] text-[#E07A9E] font-bold text-xs active:scale-95 transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE DOCKED BOTTOM NAVIGATION BAR (Hidden on md+) ==================== -->
+  <nav id="bottomNavBar" class="nav-bar fixed bottom-0 left-0 right-0 z-30 pb-safe md:hidden hidden">
+    <div class="max-w-md mx-auto grid grid-cols-6 py-2 px-1">
+      <!-- Home Tab -->
+      <button onclick="switchTab('home')" id="nav-home"
+        class="flex flex-col items-center justify-center gap-1 py-1 text-[#E07A9E] font-bold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
+        </svg>
+        <span data-i18n="nav_home" class="text-[10px]">Home</span>
+      </button>
+
+      <!-- Tasks Tab -->
+      <button onclick="switchTab('tasks')" id="nav-tasks"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors relative">
+        <div class="relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span id="navTasksBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
+            0
+          </span>
+        </div>
+        <span data-i18n="nav_tasks" class="text-[10px]">Tasks</span>
+      </button>
+
+      <!-- Chat Tab -->
+      <button onclick="switchTab('chat')" id="nav-chat"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors relative">
+        <div class="relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="navChatBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
+            0
+          </span>
+        </div>
+        <span data-i18n="nav_chat_short" class="text-[10px]">Chat</span>
+      </button>
+
+      <!-- Ledger Tab -->
+      <button onclick="switchTab('ledger')" id="nav-ledger"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+        </svg>
+        <span data-i18n="nav_ledger_short" class="text-[10px]">Ledger</span>
+      </button>
+
+      <!-- Shop Tab -->
+      <button onclick="switchTab('shop')" id="nav-shop"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+          <path d="M2 7h20v5H2z"/>
+          <path d="M12 22V7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+        <span data-i18n="nav_shop_short" class="text-[10px]">Shop</span>
+      </button>
+
+      <!-- Settings Tab -->
+      <button onclick="switchTab('settings')" id="nav-settings"
+        class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span data-i18n="nav_settings" class="text-[10px]">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL 1: LOG POINTS / CARROTS (OWNER ONLY) ==================== -->
+  <div id="pointsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Log BunnyPoints 🥕</h3>
+        <button onclick="closeModal('pointsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <!-- Mode Switch: Add vs Deduct -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-soft">
+        <button id="modeAddBtn" onclick="setPointsMode('add')"
+          class="py-2 rounded-xl bg-[#D4F0E0] text-[#3F6350] font-bold text-xs transition cursor-pointer">
+          + Earn Points
+        </button>
+        <button id="modeSubBtn" onclick="setPointsMode('sub')"
+          class="py-2 rounded-xl opacity-70 font-bold text-xs transition cursor-pointer">
+          - Deduct Points
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Amount</label>
+        <input id="pointsAmountInput" type="number" min="1" value="15"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Note / Reason</label>
+        <input id="pointsReasonInput" type="text" placeholder="e.g. Finished chores, Extra cute today!"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="submitPointsModal()"
+        class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+        Confirm Points ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADD NEW REWARD (OWNER ONLY) ==================== -->
+  <div id="addRewardModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">New Shop Reward 🎁</h3>
+        <button onclick="closeModal('addRewardModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <div class="col-span-1">
+          <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
+          <input id="rewardEmojiInput" type="text" value="🍓" maxlength="2"
+            class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
+        </div>
+        <div class="col-span-3">
+          <label class="block text-xs font-bold mb-1 opacity-80">Reward Title</label>
+          <input id="rewardTitleInput" type="text" placeholder="e.g. Strawberry Matcha"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Cost (BunnyPoints)</label>
+        <input id="rewardCostInput" type="number" min="1" value="50"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="submitNewReward()"
+        class="w-full py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+        Add to Bunny Shop 🐰
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADD NEW TASK (OWNER ONLY) ==================== -->
+  <div id="addTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">New Bunny Task ✅</h3>
+        <button onclick="closeModal('addTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <div class="col-span-1">
+          <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
+          <input id="taskEmojiInput" type="text" value="💧" maxlength="2"
+            class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
+        </div>
+        <div class="col-span-3">
+          <label class="block text-xs font-bold mb-1 opacity-80">Task Description</label>
+          <input id="taskTitleInput" type="text" placeholder="e.g. Lunch or Take evening meds"
+            class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-bold mb-1 opacity-80">Reward (+ pts)</label>
+          <input id="taskPointsInput" type="number" min="1" value="15"
+            class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected</label>
+          <input id="taskPenaltyInput" type="number" min="0" value="0"
+            class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <!-- Optional Scheduled Local Time -->
+      <div class="surface-soft rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold">Scheduled Time (Optional) ⏰</div>
+            <div class="text-[11px] opacity-70">Notifies bunny at that clock time in their local time zone</div>
+          </div>
+          <input id="taskScheduledTimeInput" type="time"
+            class="px-2.5 py-1.5 rounded-xl bg-white/85 text-[#5A434B] font-bold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFACC7] shrink-0" />
+        </div>
+        <div class="flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🍽️ 13:00 Lunch</button>
+            <button type="button" onclick="setScheduledTimePreset('21:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">💊 21:00 Meds</button>
+          </div>
+          <button type="button" onclick="setScheduledTimePreset('')" class="text-[10px] font-bold opacity-70 underline cursor-pointer">Clear time</button>
+        </div>
+      </div>
+
+      <!-- Toggle Switch: Require Proof? -->
+      <div class="surface-soft rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold">Require Proof? 📷</div>
+            <div class="text-[11px] opacity-70">Bunny must attach photo or short video</div>
+          </div>
+          <button type="button" id="taskRequireProofToggle" role="switch" aria-checked="false" onclick="toggleTaskProofSwitch()"
+            class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+            <span id="taskRequireProofKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
+          </button>
+        </div>
+
+        <!-- Revealed when Require Proof is ON -->
+        <div id="taskProofHintWrapper" class="hidden pt-1 border-t border-[#F9DCE6]/60 space-y-2">
+          <label class="block text-[11px] font-bold opacity-80">What proof is needed?</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setProofPreset('Photo / Screenshot')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">📷 Photo / Screenshot</button>
+            <button type="button" onclick="setProofPreset('5 sec video')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🎥 5 sec video</button>
+          </div>
+          <input id="taskProofHintInput" type="text" placeholder="e.g. Photo / Screenshot or 5 sec video"
+            class="w-full px-3.5 py-2 rounded-xl bg-white/85 text-[#5A434B] font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <!-- Toggle Switch: Daily / Repeatable Habit? -->
+      <div class="surface-soft rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-bold">Daily / Repeatable Habit 🔄</div>
+          <div class="text-[11px] opacity-70">Easily reset task after approval</div>
+        </div>
+        <button type="button" id="taskRepeatableToggle" role="switch" aria-checked="true" onclick="toggleTaskRepeatableSwitch()"
+          class="w-12 h-7 rounded-full bg-[#98D8B5] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+          <span id="taskRepeatableKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-5"></span>
+        </button>
+      </div>
+
+      <button onclick="submitNewTask()"
+        class="w-full py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+        Add Task for Bunny 🐰
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ATTACH PROOF & COMPLETE (BUNNY MODE) ==================== -->
+  <div id="submitProofModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Attach Proof 📷✨</h3>
+        <button onclick="closeModal('submitProofModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="surface-soft rounded-2xl p-3 space-y-1">
+        <div id="proofModalTaskTitle" class="font-bold text-sm">Drink 3 bottles of water</div>
+        <div id="proofModalRequirementHint" class="text-xs font-semibold text-[#E07A9E]">Required: Photo / Screenshot</div>
+      </div>
+
+      <!-- File Picker -->
+      <div>
+        <label class="block text-xs font-bold mb-1.5 opacity-80">Select Photo or Short Video (max ~5 sec)</label>
+        <label for="proofFileInput"
+          class="w-full py-3.5 px-4 rounded-2xl border-2 border-dashed border-[#FFACC7] surface-soft flex flex-col items-center justify-center gap-1 cursor-pointer active:scale-98 transition">
+          <span class="text-xl">📎</span>
+          <span id="proofFileLabelText" class="text-xs font-bold">Tap to choose photo or short video</span>
+          <span class="text-[10px] opacity-65">Images auto-compress • Keep videos short (3–5s)</span>
+        </label>
+        <input id="proofFileInput" type="file" accept="image/*,video/*" onchange="handleProofFileSelected(event)" class="hidden" />
+      </div>
+
+      <!-- Live Media Preview -->
+      <div id="proofPreviewContainer" class="hidden rounded-2xl overflow-hidden surface-soft p-2 space-y-1.5">
+        <img id="proofImagePreview" class="hidden w-full max-h-52 object-contain rounded-xl bg-black/5" alt="Proof preview" />
+        <video id="proofVideoPreview" class="hidden w-full max-h-52 rounded-xl bg-black" controls playsinline></video>
+        <div id="proofFileMetaText" class="text-[11px] font-semibold opacity-75 text-center"></div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">Optional Note for Owner</label>
+        <input id="proofBunnyNoteInput" type="text" placeholder="e.g. All done! 🐰💧"
+          class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button id="submitProofBtn" onclick="confirmSubmitProof()"
+        class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+        Send for Owner Review ⏳
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: OWNER REVIEW PROOF MODAL ==================== -->
+  <div id="reviewTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm sm:max-w-lg rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Review Task Submission 👑</h3>
+        <button onclick="closeModal('reviewTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="surface-soft rounded-2xl p-3.5 space-y-1">
+        <div id="reviewTaskTitle" class="font-bold text-sm">Task Name</div>
+        <div id="reviewTaskMeta" class="text-xs font-bold text-[#E07A9E]">+15 BunnyPoints</div>
+        <div id="reviewBunnyNote" class="text-xs opacity-80 italic pt-1 hidden"></div>
+      </div>
+
+      <!-- Proof Media Viewer -->
+      <div id="reviewMediaBox" class="rounded-2xl overflow-hidden surface-soft p-2.5 space-y-2">
+        <img id="reviewImageDisplay" onclick="openFullscreenImage(this.src)"
+          class="hidden w-full max-h-72 object-contain rounded-xl cursor-zoom-in bg-black/5" alt="Submitted proof" />
+        <video id="reviewVideoDisplay" class="hidden w-full max-h-72 rounded-xl bg-black" controls playsinline></video>
+        <div id="reviewNoMediaNotice" class="hidden text-xs text-center py-3 opacity-75">
+          ✨ No attachment required for this task
+        </div>
+        <div id="reviewTapZoomHint" class="hidden text-[10px] text-center opacity-65">Tap photo to view full screen</div>
+      </div>
+
+      <!-- Custom Points / Penalty Override -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-bold mb-1 opacity-80">Accept Reward (+ pts)</label>
+          <input id="reviewAcceptPointsInput" type="number" min="0" value="15"
+            class="w-full px-3 py-2 rounded-xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#98D8B5]" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold mb-1 opacity-80">Reject Penalty (- pts)</label>
+          <input id="reviewRejectPenaltyInput" type="number" min="0" value="0"
+            class="w-full px-3 py-2 rounded-xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="handleOwnerRejectTask()"
+          class="py-3 rounded-2xl border-2 border-[#FFACC7] text-[#E07A9E] font-bold text-xs active:scale-95 transition cursor-pointer">
+          ✕ Reject
+        </button>
+        <button onclick="handleOwnerAcceptTask()"
+          class="py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-xs shadow-sm active:scale-95 transition cursor-pointer">
+          ✓ Accept & Award
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: FULLSCREEN IMAGE LIGHTBOX ==================== -->
+  <div id="fullscreenImageModal" onclick="closeModal('fullscreenImageModal')"
+    class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
+    <img id="fullscreenImageEl" class="max-w-full max-h-full rounded-2xl shadow-2xl" alt="Full proof" />
+  </div>
+
+  <!-- ==================== MODAL 7: OWNER PIN UNLOCK ==================== -->
+  <div id="pinModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Unlock Owner Mode 🔐</h3>
+        <button onclick="closeModal('pinModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs opacity-75">Enter this space's 4-digit Owner PIN to switch to dark mode and manage tasks & BunnyPoints.</p>
+
+      <div>
+        <label class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN</label>
+        <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+          class="w-full px-4 py-3 rounded-2xl surface-soft font-bold text-center text-lg tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
+      </div>
+
+      <button onclick="submitOwnerPin()"
+        class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+        Enter Owner Mode 👑
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: NOTIFICATIONS CENTER ==================== -->
+  <div id="alertsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-lg font-bold">Notifications 🔔</h3>
+          <p id="alertsRoleSubtitle" class="text-[11px] opacity-70">Alerts for your current mode</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="clearAlertsForCurrentRole()" class="text-[11px] font-bold text-[#E07A9E] px-2 py-1 cursor-pointer">Clear</button>
+          <button onclick="closeModal('alertsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div id="alertsListContainer" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 9: RESET CONFIRMATION (OWNER ONLY) ==================== -->
+  <div id="resetModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-xs sm:max-w-sm rounded-[28px] p-6 text-center space-y-4 animate-pop">
+      <div class="text-3xl">🐰💭</div>
+      <h3 class="text-base font-bold">Reset all BunnyPoints?</h3>
+      <p class="text-xs opacity-75">This will set the balance back to 0 and restore default tasks & rewards for this space.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeModal('resetModal')" class="py-2.5 rounded-2xl surface-soft font-bold text-xs cursor-pointer">Cancel</button>
+        <button onclick="confirmResetApp()" class="py-2.5 rounded-2xl bg-[#FFD6E5] text-[#5A434B] font-bold text-xs cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-[#5A434B] text-white text-xs md:text-sm font-bold shadow-lg flex items-center gap-2">
+      ✨ Saved!
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // FIREBASE CONFIGURATION
+    // =========================================================================
+    const STANDALONE_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAnJEIH-IftnFGJ8nQVtQl-HXrH-V0waxw",
+      authDomain: "bunny-points-sa.firebaseapp.com",
+      projectId: "bunny-points-sa",
+      storageBucket: "bunny-points-sa.firebasestorage.app",
+      messagingSenderId: "901252887296",
+      appId: "1:901252887296:web:67582e9abf2d9b7f1439e5"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
+    let firebaseConfig = null;
+    if (typeof __firebase_config !== 'undefined') {
+      try {
+        firebaseConfig = JSON.parse(__firebase_config);
+      } catch (e) {
+        console.warn('Invalid __firebase_config', e);
+      }
+    } else if (
+      STANDALONE_FIREBASE_CONFIG.projectId &&
+      !STANDALONE_FIREBASE_CONFIG.projectId.startsWith('YOUR_')
+    ) {
+      firebaseConfig = STANDALONE_FIREBASE_CONFIG;
+    }
+
+
+    // =========================================================================
+    // MULTI-LANGUAGE SUPPORT (NO FLAGS)
+    // =========================================================================
+    const TRANSLATIONS = {
+      en: {
+        welcome_subtitle: 'Shared rewards, tasks & carrot tracker for couples',
+        sync_connecting: 'Connecting...',
+        sync_ready: 'Real-Time Cloud Sync Ready',
+        sync_local: 'Local Device Mode',
+        join_title: 'Join Existing Space 🐰',
+        join_badge: 'Partner',
+        join_desc: 'Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.',
+        join_btn: 'Join',
+        create_title: 'Create a New Space 🥕',
+        create_badge: 'New',
+        bunny_name_label: 'Bunny Name',
+        owner_title_label: 'Owner Title',
+        owner_pin_label: '4-Digit Owner PIN (protects tasks & points)',
+        create_btn: 'Create Space & Get Room Code ✨',
+        nav_home: 'Home',
+        nav_tasks: 'Tasks',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Carrot Ledger',
+        nav_ledger_short: 'Ledger',
+        nav_shop: 'Bunny Shop',
+        nav_shop_short: 'Shop',
+        nav_settings: 'Settings',
+        home_activity_heading: 'Latest activity',
+        home_partner_heading: 'Your partner',
+        tasks_page_title: 'Bunny Tasks ✅',
+        ledger_page_title: 'Carrot Ledger 🥕',
+        ledger_page_sub: 'Every hop, treat & reward logged',
+        shop_page_title: 'Bunny Shop 🎀',
+        shop_page_sub: 'Spend BunnyPoints on treats',
+        shop_avail_balance: 'Available Balance',
+        settings_page_title: 'Bunny Settings ✨',
+        settings_page_sub: 'Shared space, notifications, Owner Mode & theme',
+        settings_theme_title: 'Pastel Theme Mode',
+        settings_theme_btn: 'Switch Theme',
+        settings_lang_title: 'Language',
+        settings_lang_sub: 'Choose your display language',
+        chat_placeholder: 'Write a cute message...',
+        chat_send: 'Send 💌',
+        redeem_btn: 'Redeem',
+        bunny_only: 'Bunny only',
+        complete_btn: '✓ Complete',
+        attach_proof_btn: '📷 Attach Proof',
+        under_revision: '${t('under_revision')}',
+        review_proof_btn: '${t('review_proof_btn')}',
+        reset_again_btn: '${t('reset_again_btn')}'
+      },
+      es: {
+        welcome_subtitle: 'Recompensas compartidas, tareas y zanahorias para parejas',
+        sync_connecting: 'Conectando...',
+        sync_ready: 'Sincronización en la nube lista',
+        sync_local: 'Modo dispositivo local',
+        join_title: 'Unirse a un Espacio 🐰',
+        join_badge: 'Pareja',
+        join_desc: 'Ingresa el Código de Sala compartido por tu pareja para conectarse en tiempo real desde celular, tablet o PC.',
+        join_btn: 'Unirse',
+        create_title: 'Crear un Nuevo Espacio 🥕',
+        create_badge: 'Nuevo',
+        bunny_name_label: 'Nombre de Bunny',
+        owner_title_label: 'Título de Owner',
+        owner_pin_label: 'PIN de 4 dígitos de Owner (protege tareas y puntos)',
+        create_btn: 'Crear Espacio y Obtener Código ✨',
+        nav_home: 'Inicio',
+        nav_tasks: 'Tareas',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Historial',
+        nav_ledger_short: 'Historial',
+        nav_shop: 'Tienda',
+        nav_shop_short: 'Tienda',
+        nav_settings: 'Ajustes',
+        home_activity_heading: 'Actividad reciente',
+        home_partner_heading: 'Tu pareja',
+        tasks_page_title: 'Tareas de Bunny ✅',
+        ledger_page_title: 'Historial de Zanahorias 🥕',
+        ledger_page_sub: 'Cada salto, premio y recompensa registrada',
+        shop_page_title: 'Tienda Bunny 🎀',
+        shop_page_sub: 'Canjea BunnyPoints por premios',
+        shop_avail_balance: 'Saldo disponible',
+        settings_page_title: 'Ajustes de Bunny ✨',
+        settings_page_sub: 'Espacio compartido, notificaciones, Modo Owner y tema',
+        settings_theme_title: 'Modo de Tema Pastel',
+        settings_theme_btn: 'Cambiar Tema',
+        settings_lang_title: 'Idioma',
+        settings_lang_sub: 'Elige tu idioma de pantalla',
+        chat_placeholder: 'Escribe un mensaje lindo...',
+        chat_send: 'Enviar 💌',
+        redeem_btn: 'Canjear',
+        bunny_only: 'Solo Bunny',
+        complete_btn: '✓ Completar',
+        attach_proof_btn: '📷 Subir Prueba',
+        under_revision: '⏳ En Revisión',
+        review_proof_btn: '⏳ Revisar Prueba',
+        reset_again_btn: '🔄 Reiniciar'
+      },
+      pt: {
+        welcome_subtitle: 'Recompensas compartilhadas, tarefas e cenouras para casais',
+        sync_connecting: 'Conectando...',
+        sync_ready: 'Sincronização na nuvem pronta',
+        sync_local: 'Modo dispositivo local',
+        join_title: 'Entrar em um Espaço 🐰',
+        join_badge: 'Parceiro',
+        join_desc: 'Digite o Código da Sala compartilhado pelo seu par para conectar em tempo real no celular, tablet ou PC.',
+        join_btn: 'Entrar',
+        create_title: 'Criar um Novo Espaço 🥕',
+        create_badge: 'Novo',
+        bunny_name_label: 'Nome do Bunny',
+        owner_title_label: 'Título do Owner',
+        owner_pin_label: 'PIN de 4 dígitos do Owner (protege tarefas e pontos)',
+        create_btn: 'Criar Espaço e Gerar Código ✨',
+        nav_home: 'Início',
+        nav_tasks: 'Tarefas',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Extrato',
+        nav_ledger_short: 'Extrato',
+        nav_shop: 'Loja',
+        nav_shop_short: 'Loja',
+        nav_settings: 'Ajustes',
+        home_activity_heading: 'Atividade recente',
+        home_partner_heading: 'Seu par',
+        tasks_page_title: 'Tarefas do Bunny ✅',
+        ledger_page_title: 'Extrato de Cenouras 🥕',
+        ledger_page_sub: 'Cada conquista e recompensa registrada',
+        shop_page_title: 'Loja Bunny 🎀',
+        shop_page_sub: 'Troque BunnyPoints por mimos',
+        shop_avail_balance: 'Saldo disponível',
+        settings_page_title: 'Ajustes Bunny ✨',
+        settings_page_sub: 'Espaço compartilhado, notificações, Modo Owner e tema',
+        settings_theme_title: 'Modo de Tema Pastel',
+        settings_theme_btn: 'Trocar Tema',
+        settings_lang_title: 'Idioma',
+        settings_lang_sub: 'Escolha o idioma de exibição',
+        chat_placeholder: 'Escreva uma mensagem fofa...',
+        chat_send: 'Enviar 💌',
+        redeem_btn: 'Resgatar',
+        bunny_only: 'Só Bunny',
+        complete_btn: '✓ Concluir',
+        attach_proof_btn: '📷 Enviar Prova',
+        under_revision: '⏳ Em Revisão',
+        review_proof_btn: '⏳ Revisar Prova',
+        reset_again_btn: '🔄 Reiniciar'
+      },
+      fr: {
+        welcome_subtitle: 'Récompenses partagées, tâches et carottes pour couples',
+        sync_connecting: 'Connexion...',
+        sync_ready: 'Synchronisation cloud prête',
+        sync_local: 'Mode appareil local',
+        join_title: 'Rejoindre un Espace 🐰',
+        join_badge: 'Partenaire',
+        join_desc: 'Entrez le code partagé par votre partenaire pour vous connecter en temps réel sur téléphone, tablette ou PC.',
+        join_btn: 'Rejoindre',
+        create_title: 'Créer un Nouvel Espace 🥕',
+        create_badge: 'Nouveau',
+        bunny_name_label: 'Nom du Bunny',
+        owner_title_label: 'Titre du Owner',
+        owner_pin_label: 'Code PIN à 4 chiffres (protège tâches et points)',
+        create_btn: 'Créer l’Espace et Obtenir le Code ✨',
+        nav_home: 'Accueil',
+        nav_tasks: 'Tâches',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Carnet',
+        nav_ledger_short: 'Carnet',
+        nav_shop: 'Boutique',
+        nav_shop_short: 'Boutique',
+        nav_settings: 'Réglages',
+        home_activity_heading: 'Activité récente',
+        home_partner_heading: 'Votre partenaire',
+        tasks_page_title: 'Tâches Bunny ✅',
+        ledger_page_title: 'Carnet de Carottes 🥕',
+        ledger_page_sub: 'Chaque bond, douceur et récompense noté',
+        shop_page_title: 'Boutique Bunny 🎀',
+        shop_page_sub: 'Dépensez vos BunnyPoints en douceurs',
+        shop_avail_balance: 'Solde disponible',
+        settings_page_title: 'Réglages Bunny ✨',
+        settings_page_sub: 'Espace partagé, notifications, Mode Owner et thème',
+        settings_theme_title: 'Thème Pastel',
+        settings_theme_btn: 'Changer le thème',
+        settings_lang_title: 'Langue',
+        settings_lang_sub: 'Choisissez la langue d’affichage',
+        chat_placeholder: 'Écrivez un message mignon...',
+        chat_send: 'Envoyer 💌',
+        redeem_btn: 'Échanger',
+        bunny_only: 'Bunny uniquement',
+        complete_btn: '✓ Terminer',
+        attach_proof_btn: '📷 Joindre Preuve',
+        under_revision: '⏳ En révision',
+        review_proof_btn: '⏳ Vérifier',
+        reset_again_btn: '🔄 Réinitialiser'
+      },
+      de: {
+        welcome_subtitle: 'Geteilte Belohnungen, Aufgaben & Karotten-Tracker für Paare',
+        sync_connecting: 'Verbinden...',
+        sync_ready: 'Echtzeit-Cloud-Sync bereit',
+        sync_local: 'Lokaler Gerätemodus',
+        join_title: 'Einem Raum beitreten 🐰',
+        join_badge: 'Partner',
+        join_desc: 'Gib den Raumcode deines Partners ein, um euch in Echtzeit auf Handy, Tablet oder PC zu verbinden.',
+        join_btn: 'Beitreten',
+        create_title: 'Neuen Raum erstellen 🥕',
+        create_badge: 'Neu',
+        bunny_name_label: 'Bunny-Name',
+        owner_title_label: 'Owner-Titel',
+        owner_pin_label: '4-stellige Owner-PIN (schützt Aufgaben & Punkte)',
+        create_btn: 'Raum erstellen & Code erhalten ✨',
+        nav_home: 'Start',
+        nav_tasks: 'Aufgaben',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Verlauf',
+        nav_ledger_short: 'Verlauf',
+        nav_shop: 'Shop',
+        nav_shop_short: 'Shop',
+        nav_settings: 'Einstellungen',
+        home_activity_heading: 'Letzte Aktivitäten',
+        home_partner_heading: 'Dein Partner',
+        tasks_page_title: 'Bunny Aufgaben ✅',
+        ledger_page_title: 'Karotten-Verlauf 🥕',
+        ledger_page_sub: 'Jeder Erfolg und jede Belohnung erfasst',
+        shop_page_title: 'Bunny Shop 🎀',
+        shop_page_sub: 'Tausche BunnyPoints gegen Belohnungen',
+        shop_avail_balance: 'Verfügbares Guthaben',
+        settings_page_title: 'Bunny Einstellungen ✨',
+        settings_page_sub: 'Geteilter Raum, Benachrichtigungen, Owner-Modus & Design',
+        settings_theme_title: 'Pastell-Designmodus',
+        settings_theme_btn: 'Design wechseln',
+        settings_lang_title: 'Sprache',
+        settings_lang_sub: 'Anzeigesprache auswählen',
+        chat_placeholder: 'Schreibe eine süße Nachricht...',
+        chat_send: 'Senden 💌',
+        redeem_btn: 'Einlösen',
+        bunny_only: 'Nur Bunny',
+        complete_btn: '✓ Erledigt',
+        attach_proof_btn: '📷 Nachweis anhängen',
+        under_revision: '⏳ In Prüfung',
+        review_proof_btn: '⏳ Prüfen',
+        reset_again_btn: '🔄 Zurücksetzen'
+      },
+      it: {
+        welcome_subtitle: 'Ricompense condivise, attività e carote per coppie',
+        sync_connecting: 'Connessione...',
+        sync_ready: 'Sincronizzazione cloud pronta',
+        sync_local: 'Modalità dispositivo locale',
+        join_title: 'Unisciti a uno Spazio 🐰',
+        join_badge: 'Partner',
+        join_desc: 'Inserisci il Codice Stanza condiviso dal tuo partner per collegarvi in tempo reale su telefono, tablet o PC.',
+        join_btn: 'Entra',
+        create_title: 'Crea un Nuovo Spazio 🥕',
+        create_badge: 'Nuovo',
+        bunny_name_label: 'Nome Bunny',
+        owner_title_label: 'Titolo Owner',
+        owner_pin_label: 'PIN Owner a 4 cifre (protegge attività e punti)',
+        create_btn: 'Crea Spazio e Ottieni Codice ✨',
+        nav_home: 'Home',
+        nav_tasks: 'Attività',
+        nav_chat: 'Bunny Chat',
+        nav_chat_short: 'Chat',
+        nav_ledger: 'Registro',
+        nav_ledger_short: 'Registro',
+        nav_shop: 'Negozio',
+        nav_shop_short: 'Negozio',
+        nav_settings: 'Impostazioni',
+        home_activity_heading: 'Attività recente',
+        home_partner_heading: 'Il tuo partner',
+        tasks_page_title: 'Attività Bunny ✅',
+        ledger_page_title: 'Registro Carote 🥕',
+        ledger_page_sub: 'Ogni salto e premio registrato',
+        shop_page_title: 'Negozio Bunny 🎀',
+        shop_page_sub: 'Usa i BunnyPoints per i premi',
+        shop_avail_balance: 'Saldo disponibile',
+        settings_page_title: 'Impostazioni Bunny ✨',
+        settings_page_sub: 'Spazio condiviso, notifiche, Modalità Owner e tema',
+        settings_theme_title: 'Tema Pastello',
+        settings_theme_btn: 'Cambia tema',
+        settings_lang_title: 'Lingua',
+        settings_lang_sub: 'Scegli la lingua di visualizzazione',
+        chat_placeholder: 'Scrivi un messaggio dolce...',
+        chat_send: 'Invia 💌',
+        redeem_btn: 'Riscatta',
+        bunny_only: 'Solo Bunny',
+        complete_btn: '✓ Completa',
+        attach_proof_btn: '📷 Allega Prova',
+        under_revision: '⏳ In revisione',
+        review_proof_btn: '⏳ Controlla',
+        reset_again_btn: '🔄 Ripristina'
+      },
+      ja: {
+        welcome_subtitle: 'カップルのための共有ごほうび＆タスク管理',
+        sync_connecting: '接続中...',
+        sync_ready: 'リアルタイム同期の準備完了',
+        sync_local: 'ローカルデバイスモード',
+        join_title: '既存のスペースに参加 🐰',
+        join_badge: 'パートナー',
+        join_desc: 'パートナーから共有されたルームコードを入力して、スマホやPCでリアルタイムに接続します。',
+        join_btn: '参加',
+        create_title: '新しいスペースを作成 🥕',
+        create_badge: '新規',
+        bunny_name_label: 'バニーの名前',
+        owner_title_label: 'オーナーの呼び名',
+        owner_pin_label: '4桁のオーナーPIN（タスクとポイントを保護）',
+        create_btn: 'スペースを作成してコードを取得 ✨',
+        nav_home: 'ホーム',
+        nav_tasks: 'タスク',
+        nav_chat: 'チャット',
+        nav_chat_short: 'チャット',
+        nav_ledger: '履歴',
+        nav_ledger_short: '履歴',
+        nav_shop: 'ショップ',
+        nav_shop_short: 'ショップ',
+        nav_settings: '設定',
+        home_activity_heading: '最近のアクティビティ',
+        home_partner_heading: 'パートナー',
+        tasks_page_title: 'バニータスク ✅',
+        ledger_page_title: 'キャロット履歴 🥕',
+        ledger_page_sub: '獲得と交換のすべての記録',
+        shop_page_title: 'バニーショップ 🎀',
+        shop_page_sub: 'BunnyPointsをごほうびと交換',
+        shop_avail_balance: '利用可能残高',
+        settings_page_title: 'バニー設定 ✨',
+        settings_page_sub: '共有スペース、通知、オーナーモード、テーマ',
+        settings_theme_title: 'パステルテーマ',
+        settings_theme_btn: 'テーマ切替',
+        settings_lang_title: '言語',
+        settings_lang_sub: '表示言語を選択',
+        chat_placeholder: 'かわいいメッセージを入力...',
+        chat_send: '送信 💌',
+        redeem_btn: '交換する',
+        bunny_only: 'バニー専用',
+        complete_btn: '✓ 完了',
+        attach_proof_btn: '📷 証拠を添付',
+        under_revision: '⏳ 確認待ち',
+        review_proof_btn: '⏳ 確認する',
+        reset_again_btn: '🔄 リセット'
+      },
+      ko: {
+        welcome_subtitle: '커플을 위한 공유 보상, 할 일 & 당근 트래커',
+        sync_connecting: '연결 중...',
+        sync_ready: '실시간 클라우드 동기화 준비됨',
+        sync_local: '로컬 기기 모드',
+        join_title: '기존 스페이스 참여 🐰',
+        join_badge: '파트너',
+        join_desc: '파트너가 공유한 방 코드를 입력해 휴대폰, 태블릿, PC에서 실시간으로 연결하세요.',
+        join_btn: '참여',
+        create_title: '새 스페이스 만들기 🥕',
+        create_badge: '신규',
+        bunny_name_label: '버니 이름',
+        owner_title_label: '오너 호칭',
+        owner_pin_label: '4자리 오너 PIN (할 일 및 포인트 보호)',
+        create_btn: '스페이스 만들고 코드 받기 ✨',
+        nav_home: '홈',
+        nav_tasks: '할 일',
+        nav_chat: '버니 챗',
+        nav_chat_short: '채팅',
+        nav_ledger: '내역',
+        nav_ledger_short: '내역',
+        nav_shop: '상점',
+        nav_shop_short: '상점',
+        nav_settings: '설정',
+        home_activity_heading: '최근 활동',
+        home_partner_heading: '내 파트너',
+        tasks_page_title: '버니 할 일 ✅',
+        ledger_page_title: '당근 내역 🥕',
+        ledger_page_sub: '모든 적립과 사용 기록',
+        shop_page_title: '버니 상점 🎀',
+        shop_page_sub: 'BunnyPoints로 보상 교환하기',
+        shop_avail_balance: '사용 가능 포인트',
+        settings_page_title: '버니 설정 ✨',
+        settings_page_sub: '공유 스페이스, 알림, 오너 모드 및 테마',
+        settings_theme_title: '파스텔 테마 모드',
+        settings_theme_btn: '테마 전환',
+        settings_lang_title: '언어',
+        settings_lang_sub: '표시 언어를 선택하세요',
+        chat_placeholder: '귀여운 메시지를 입력하세요...',
+        chat_send: '보내기 💌',
+        redeem_btn: '교환',
+        bunny_only: '버니 전용',
+        complete_btn: '✓ 완료',
+        attach_proof_btn: '📷 인증 첨부',
+        under_revision: '⏳ 검토 중',
+        review_proof_btn: '⏳ 검토하기',
+        reset_again_btn: '🔄 초기화'
+      }
+    };
+
+    let currentLang = localStorage.getItem('bunnyPoints_lang') || 'en';
+    if (!TRANSLATIONS[currentLang]) currentLang = 'en';
+
+    function t(key) {
+      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key && TRANSLATIONS[currentLang]?.[key]) {
+          el.textContent = TRANSLATIONS[currentLang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (key && TRANSLATIONS[currentLang]?.[key]) {
+          el.setAttribute('placeholder', TRANSLATIONS[currentLang][key]);
+        }
+      });
+      const wSel = document.getElementById('welcomeLangSelect');
+      if (wSel) wSel.value = currentLang;
+      const sSel = document.getElementById('settingsLangSelect');
+      if (sSel) sSel.value = currentLang;
+    }
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      try {
+        localStorage.setItem('bunnyPoints_lang', lang);
+      } catch (e) {}
+      applyTranslations();
+      if (activeRoomCode) {
+        renderAll();
+      }
+    }
+
+    // Default Space Data Structure
+    const DEFAULT_ROOM_DATA = {
+      userName: 'BunBun',
+      partnerName: 'Owner',
+      partnerRole: 'Caretaker',
+      ownerPin: '1234',
+      points: 0,
+      tasks: [
+        {
+          id: 101,
+          emoji: '💧',
+          title: 'Drink 3 bottles of water (500ml)',
+          points: 15,
+          penalty: 5,
+          scheduledTime: '',
+          requireProof: true,
+          proofHint: 'Photo',
+          repeatable: true,
+          status: 'todo',
+          proofDataUrl: '',
+          proofMediaType: '',
+          proofNote: '',
+          submittedAt: ''
+        },
+        {
+          id: 102,
+          emoji: '🍽️',
+          title: 'Lunch',
+          points: 10,
+          penalty: 5,
+          scheduledTime: '13:00',
+          requireProof: true,
+          proofHint: 'Photo',
+          repeatable: true,
+          status: 'todo',
+          proofDataUrl: '',
+          proofMediaType: '',
+          proofNote: '',
+          submittedAt: ''
+        },
+        {
+          id: 103,
+          emoji: '💊',
+          title: 'Take evening meds',
+          points: 15,
+          penalty: 10,
+          scheduledTime: '21:00',
+          requireProof: true,
+          proofHint: '5 sec video',
+          repeatable: true,
+          status: 'todo',
+          proofDataUrl: '',
+          proofMediaType: '',
+          proofNote: '',
+          submittedAt: ''
+        }
+      ],
+      rewards: [
+        { id: 1, emoji: '🐰', title: 'Head Pats & Cuddles', cost: 25 },
+        { id: 2, emoji: '🧋', title: 'Sweet Treat', cost: 75 },
+        { id: 3, emoji: '🎬', title: 'Cozy Movie Night Pick', cost: 120 }
+      ],
+      activity: [],
+      notifications: [],
+      bunnyAvatar: '',
+      ownerAvatar: '',
+      bunnyLastSeen: 0,
+      ownerLastSeen: 0,
+      messages: []
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudReady = false;
+    let unsubscribeSnapshot = null;
+    let scheduleTickerInterval = null;
+
+    let activeRoomCode = null;
+    let isOwnerMode = false;
+    let manualThemeOverride = null;
+    let state = JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA));
+    let currentPointsMode = 'add';
+
+    let seenNotificationIds = new Set();
+    let isInitialSnapshotLoaded = false;
+
+    let newTaskRequireProof = false;
+    let newTaskRepeatable = true;
+    let activeProofTaskId = null;
+    let pendingProofDataUrl = '';
+    let pendingProofMediaType = '';
+    let activeReviewTaskId = null;
+
+    function getRoomDocRef(roomCode) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'bunnySpaces', roomCode);
+    }
+
+    function normalizeRoomCode(raw) {
+      return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    }
+
+    function generateRandomRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let suffix = '';
+      for (let i = 0; i < 4; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `BUNNY-${suffix}`;
+    }
+
+    function saveLocalRoomBackup(roomCode, data) {
+      try {
+        localStorage.setItem('bunnyPoints_activeRoomCode', roomCode);
+        localStorage.setItem(`bunnyPoints_space_${roomCode}`, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function loadLocalRoomBackup(roomCode) {
+      try {
+        const raw = localStorage.getItem(`bunnyPoints_space_${roomCode}`);
+        if (raw) {
+          return sanitizeRoomData(JSON.parse(raw));
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function sanitizeRoomData(raw) {
+      const parsed = raw || {};
+      return {
+        ...DEFAULT_ROOM_DATA,
+        ...parsed,
+        tasks: Array.isArray(parsed.tasks) ? parsed.tasks : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.tasks)),
+        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.rewards)),
+        activity: Array.isArray(parsed.activity) ? parsed.activity : [],
+        notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
+        messages: Array.isArray(parsed.messages) ? parsed.messages : []
+      };
+    }
+
+    // =========================================================================
+    // NOTIFICATIONS SYSTEM
+    // =========================================================================
+
+    function getReadNotifKey() {
+      return `bunnyPoints_readNotifs_${activeRoomCode || 'default'}_${isOwnerMode ? 'owner' : 'bunny'}`;
+    }
+
+    function getReadNotifIds() {
+      try {
+        const raw = localStorage.getItem(getReadNotifKey());
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function markCurrentRoleAlertsRead() {
+      const currentAlerts = (state.notifications || []).filter(n => n.target === (isOwnerMode ? 'owner' : 'bunny'));
+      const readSet = getReadNotifIds();
+      currentAlerts.forEach(a => readSet.add(a.id));
+      try {
+        localStorage.setItem(getReadNotifKey(), JSON.stringify([...readSet]));
+      } catch (e) {}
+    }
+
+    function pushSharedNotification(target, icon, title, body, eventKey = null) {
+      if (!Array.isArray(state.notifications)) state.notifications = [];
+      if (eventKey && state.notifications.some(n => n.eventKey === eventKey)) {
+        return false;
+      }
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+      state.notifications.unshift({
+        id,
+        target,
+        icon,
+        title,
+        body,
+        createdAt: formatNow(),
+        eventKey: eventKey || null
+      });
+      state.notifications = state.notifications.slice(0, 40);
+      return true;
+    }
+    let swRegistrationPromise = null;
+
+    function getServiceWorkerRegistration() {
+      if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+      if (swRegistrationPromise) return swRegistrationPromise;
+
+      const swCode = `
+        self.addEventListener('notificationclick', (event) => {
+          event.notification.close();
+          event.waitUntil(
+            clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+              for (const client of clientList) {
+                if ('focus' in client) return client.focus();
+              }
+              if (clients.openWindow) return clients.openWindow(self.registration.scope);
+            })
+          );
+        });
+      `;
+
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+
+      swRegistrationPromise = navigator.serviceWorker
+        .register(swUrl)
+        .then((reg) => {
+          URL.revokeObjectURL(swUrl);
+          return navigator.serviceWorker.ready.then(() => reg);
+        })
+        .catch((err) => {
+          console.warn('Service Worker registration failed:', err);
+          return null;
+        });
+
+      return swRegistrationPromise;
+    }
+    async function triggerDeviceNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+
+      const options = {
+        body,
+        silent: false,
+        vibrate: [120, 60, 120]
+      };
+
+      try {
+        const reg = await getServiceWorkerRegistration();
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification(title, options);
+          return;
+        }
+      } catch (e) {
+        console.warn('Service Worker showNotification failed, falling back:', e);
+      }
+
+      try {
+        new Notification(title, options);
+      } catch (e) {}
+    }
+
+    function detectAndAlertNewIncomingNotifications() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      const matching = (state.notifications || []).filter(n => n.target === roleTarget);
+
+      if (!isInitialSnapshotLoaded) {
+        matching.forEach(n => seenNotificationIds.add(n.id));
+        isInitialSnapshotLoaded = true;
+        return;
+      }
+
+      const freshOnes = matching.filter(n => !seenNotificationIds.has(n.id));
+      matching.forEach(n => seenNotificationIds.add(n.id));
+
+      if (freshOnes.length > 0) {
+        const newest = freshOnes[0];
+        showToast(`${newest.icon} ${newest.title}`);
+        triggerDeviceNotification(newest.title, newest.body);
+      }
+    }
+
+    async function requestSystemNotificationPermission() {
+      if (!('Notification' in window)) {
+        showToast('In-app alerts are active! 🔔');
+        updateNotifPermissionLabel();
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        showToast('System notifications already enabled! 🔔');
+        updateNotifPermissionLabel();
+        return;
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        updateNotifPermissionLabel();
+        if (perm === 'granted') {
+          showToast('Notifications enabled! 🔔✨');
+          triggerDeviceNotification('BunnyPoints Alerts On 🐰', 'You will get notified for tasks, rewards & points.');
+        } else {
+          showToast('In-app banner alerts will still show! 🔔');
+        }
+      } catch (e) {
+        updateNotifPermissionLabel();
+      }
+    }
+
+    function updateNotifPermissionLabel() {
+      const el = document.getElementById('notifPermissionStatusText');
+      if (!el) return;
+      if (!('Notification' in window)) {
+        el.textContent = 'In-app banner alerts active';
+      } else if (Notification.permission === 'granted') {
+        el.textContent = 'Browser & in-app alerts enabled 🔔';
+      } else if (Notification.permission === 'denied') {
+        el.textContent = 'Browser blocked — using in-app alerts';
+      } else {
+        el.textContent = 'Tap Enable Alerts for phone/browser popups';
+      }
+    }
+
+    function openAlertsModal() {
+      markCurrentRoleAlertsRead();
+      renderAlertsModalList();
+      renderAll();
+      document.getElementById('alertsModal').classList.remove('hidden');
+    }
+
+    function renderAlertsModalList() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      document.getElementById('alertsRoleSubtitle').textContent = isOwnerMode
+        ? `Showing notifications for ${state.partnerName} (Owner)`
+        : `Showing notifications for ${state.userName} (Bunny)`;
+
+      const list = (state.notifications || []).filter(n => n.target === roleTarget);
+      const container = document.getElementById('alertsListContainer');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="surface-soft rounded-2xl p-5 text-center space-y-1">
+            <div class="text-2xl">🔔</div>
+            <div class="text-xs font-bold">No notifications yet</div>
+            <div class="text-[11px] opacity-70">${isOwnerMode
+              ? `You'll be notified when ${escapeHtml(state.userName)} completes tasks or redeems rewards.`
+              : `You'll be notified when ${escapeHtml(state.partnerName)} adds tasks, updates points, or when scheduled task times arrive.`
+            }</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="surface-soft rounded-2xl p-3 flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-white/80 text-[#5A434B] flex items-center justify-center text-base shrink-0">
+            ${escapeHtml(item.icon || '🔔')}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold leading-snug">${escapeHtml(item.title)}</div>
+            <div class="text-[11px] opacity-80 leading-snug mt-0.5">${escapeHtml(item.body)}</div>
+            <div class="text-[10px] opacity-60 mt-1">${escapeHtml(item.createdAt)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function clearAlertsForCurrentRole() {
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      state.notifications = (state.notifications || []).filter(n => n.target !== roleTarget);
+      await saveState();
+      renderAlertsModalList();
+      showToast('Notifications cleared 🧹');
+    }
+
+    function getLocalDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getLocalCurrentHHMM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function checkScheduledTaskTimes() {
+      if (!activeRoomCode || !Array.isArray(state.tasks) || state.tasks.length === 0) return;
+      const nowHHMM = getLocalCurrentHHMM();
+      const dateKey = getLocalDateKey();
+      let addedAny = false;
+
+      for (const task of state.tasks) {
+        if (!task.scheduledTime) continue;
+        if (task.status !== 'todo' && task.status !== 'rejected') continue;
+        if (task.scheduledTime <= nowHHMM) {
+          const eventKey = `sched_${task.id}_${dateKey}_${task.scheduledTime}`;
+          const created = pushSharedNotification(
+            'bunny',
+            '⏰',
+            `Time for: ${task.emoji} ${task.title}`,
+            `Scheduled for ${task.scheduledTime} (your local time) • +${task.points} BunnyPoints`,
+            eventKey
+          );
+          if (created) addedAny = true;
+        }
+      }
+
+      if (addedAny) {
+        await saveState();
+      }
+    }
+
+    function startScheduleTicker() {
+      if (scheduleTickerInterval) clearInterval(scheduleTickerInterval);
+      checkScheduledTaskTimes();
+      scheduleTickerInterval = setInterval(checkScheduledTaskTimes, 25000);
+    }
+
+    // =========================================================================
+    // FIREBASE INIT & ROOM MANAGEMENT
+    // =========================================================================
+
+    async function initApp() {
+      const dot = document.getElementById('welcomeSyncDot');
+      const label = document.getElementById('welcomeSyncLabel');
+      applyTranslations();
+      updateNotifPermissionLabel();
+      getServiceWorkerRegistration();
+
+      if (firebaseConfig) {
+        try {
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          isCloudReady = Boolean(currentUser && db);
+          dot.className = 'w-2 h-2 rounded-full bg-[#5EB589]';
+          label.textContent = t('sync_ready');
+        } catch (err) {
+          console.warn('Firebase auth/init warning:', err);
+          isCloudReady = false;
+          dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
+          label.textContent = t('sync_local');
+        }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
+        label.textContent = t('sync_local');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const urlRoom = normalizeRoomCode(params.get('room'));
+      const savedRoom = normalizeRoomCode(localStorage.getItem('bunnyPoints_activeRoomCode'));
+
+      if (urlRoom) {
+        await connectToRoom(urlRoom, false);
+      } else if (savedRoom) {
+        await connectToRoom(savedRoom, false);
+      } else {
+        showWelcomeOverlay();
+      }
+    }
+
+    function showWelcomeOverlay() {
+      document.getElementById('welcomeOverlay').classList.remove('hidden');
+      document.getElementById('mainAppContainer').classList.add('hidden');
+      document.getElementById('bottomNavBar').classList.add('hidden');
+    }
+
+    function showMainApp() {
+      document.getElementById('welcomeOverlay').classList.add('hidden');
+      document.getElementById('mainAppContainer').classList.remove('hidden');
+      document.getElementById('bottomNavBar').classList.remove('hidden');
+    }
+
+    async function handleWelcomeCreate() {
+      const bunnyName = document.getElementById('welcomeBunnyNameInput').value.trim() || 'BunBun';
+      const ownerTitle = document.getElementById('welcomeOwnerTitleInput').value.trim() || 'Owner';
+      const rawPin = document.getElementById('welcomeOwnerPinInput').value.trim();
+
+      if (!/^\d{4}$/.test(rawPin)) {
+        showToast('Please enter a 4-digit Owner PIN (e.g. 1234) 🔐');
+        return;
+      }
+
+      const newCode = generateRandomRoomCode();
+      const newSpaceData = {
+        ...JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA)),
+        userName: bunnyName,
+        partnerName: ownerTitle,
+        ownerPin: rawPin,
+        createdAt: Date.now()
+      };
+
+      if (isCloudReady && currentUser) {
+        try {
+          await setDoc(getRoomDocRef(newCode), newSpaceData);
+        } catch (err) {
+          console.error('Error creating Firestore room:', err);
+          showToast('Could not create cloud room, saved locally 🐰');
+        }
+      }
+
+      saveLocalRoomBackup(newCode, newSpaceData);
+      state = newSpaceData;
+      await connectToRoom(newCode, true);
+      showToast(`Created ${newCode}! Share it with ${bunnyName} ✨`);
+    }
+
+    async function handleWelcomeJoin() {
+      const code = normalizeRoomCode(document.getElementById('welcomeJoinCodeInput').value);
+      if (!code) {
+        showToast('Enter a valid Room Code first 🏠');
+        return;
+      }
+
+      if (isCloudReady && currentUser) {
+        try {
+          const snap = await getDoc(getRoomDocRef(code));
+          if (!snap.exists()) {
+            showToast(`Space "${code}" not found—check the code! 🐰`);
+            return;
+          }
+          state = sanitizeRoomData(snap.data());
+          saveLocalRoomBackup(code, state);
+        } catch (err) {
+          console.error('Error checking room:', err);
+          showToast('Error connecting to space 🐾');
+          return;
+        }
+      } else {
+        const local = loadLocalRoomBackup(code);
+        if (!local) {
+          showToast(`Space "${code}" not found locally 🐰`);
+          return;
+        }
+        state = local;
+      }
+
+      await connectToRoom(code, false);
+      showToast(`Joined ${code} as ${state.userName}! 🐰`);
+    }
+
+    async function connectToRoom(roomCode, startAsOwner = false) {
+      if (typeof unsubscribeSnapshot === 'function') {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      activeRoomCode = roomCode;
+      isOwnerMode = startAsOwner;
+      manualThemeOverride = null;
+      seenNotificationIds = new Set();
+      isInitialSnapshotLoaded = false;
+
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('room', roomCode);
+        window.history.replaceState({}, '', nextUrl.toString());
+      } catch (e) {}
+
+      const cached = loadLocalRoomBackup(roomCode);
+      if (cached) {
+        state = cached;
+      }
+
+      saveLocalRoomBackup(roomCode, state);
+      applyEffectiveTheme();
+      renderAll();
+      showMainApp();
+      startScheduleTicker();
+      startPresenceHeartbeat();
+
+      if (isCloudReady && currentUser) {
+        const roomRef = getRoomDocRef(roomCode);
+
+        try {
+          const initialSnap = await getDoc(roomRef);
+          if (initialSnap.exists()) {
+            state = sanitizeRoomData(initialSnap.data());
+            saveLocalRoomBackup(roomCode, state);
+            applyEffectiveTheme();
+            renderAll();
+            detectAndAlertNewIncomingNotifications();
+            checkScheduledTaskTimes();
+          }
+        } catch (e) {
+          console.warn('Initial fetch warning:', e);
+        }
+
+        unsubscribeSnapshot = onSnapshot(
+          roomRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              state = sanitizeRoomData(snapshot.data());
+              saveLocalRoomBackup(roomCode, state);
+              renderAll();
+              detectAndAlertNewIncomingNotifications();
+            }
+          },
+          (error) => {
+            console.error('Firestore listener error:', error);
+          }
+        );
+      } else {
+        isInitialSnapshotLoaded = true;
+      }
+    }
+
+    async function saveState() {
+      if (!activeRoomCode) return;
+      (state.notifications || []).forEach(n => seenNotificationIds.add(n.id));
+      saveLocalRoomBackup(activeRoomCode, state);
+      renderAll();
+
+      if (isCloudReady && currentUser) {
+        try {
+          const roomRef = getRoomDocRef(activeRoomCode);
+          await updateDoc(roomRef, { ...state });
+        } catch (err) {
+          try {
+            await setDoc(getRoomDocRef(activeRoomCode), { ...state });
+          } catch (e) {
+            console.error('Failed to sync state to Firestore:', e);
+            showToast('Sync warning: attachment may be too large for cloud 🐾');
+          }
+        }
+      }
+    }
+
+    function leaveSpaceToWelcome() {
+      if (typeof unsubscribeSnapshot === 'function') {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      if (scheduleTickerInterval) {
+        clearInterval(scheduleTickerInterval);
+        scheduleTickerInterval = null;
+      }
+      if (presenceHeartbeatInterval) {
+        clearInterval(presenceHeartbeatInterval);
+        presenceHeartbeatInterval = null;
+      }
+      activeRoomCode = null;
+      isOwnerMode = false;
+      manualThemeOverride = null;
+      document.body.classList.remove('starlight-mode');
+      try {
+        localStorage.removeItem('bunnyPoints_activeRoomCode');
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.delete('room');
+        window.history.replaceState({}, '', nextUrl.toString());
+      } catch (e) {}
+      showWelcomeOverlay();
+    }
+
+    // =========================================================================
+    // ROLE SWITCHING & THEME
+    // =========================================================================
+
+    function handleRoleToggle() {
+      if (isOwnerMode) {
+        isOwnerMode = false;
+        manualThemeOverride = null;
+        applyEffectiveTheme();
+        renderAll();
+        showToast(`Switched back to ${state.userName}'s Bunny Mode 🐰`);
+      } else {
+        document.getElementById('pinUnlockInput').value = '';
+        document.getElementById('pinModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('pinUnlockInput').focus(), 80);
+      }
+    }
+
+    function submitOwnerPin() {
+      const entered = document.getElementById('pinUnlockInput').value.trim();
+      const expected = String(state.ownerPin || '1234');
+      if (entered === expected) {
+        isOwnerMode = true;
+        manualThemeOverride = null;
+        closeModal('pinModal');
+        applyEffectiveTheme();
+        renderAll();
+        showToast(`Hello, ${state.partnerName}! Owner Mode unlocked 👑`);
+      } else {
+        showToast('Incorrect 4-digit PIN 🔐');
+      }
+    }
+
+    function getEffectiveTheme() {
+      if (manualThemeOverride) return manualThemeOverride;
+      return isOwnerMode ? 'starlight' : 'daylight';
+    }
+
+    function applyEffectiveTheme() {
+      const effective = getEffectiveTheme();
+      const isDark = effective === 'starlight';
+      document.body.classList.toggle('starlight-mode', isDark);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+      const label = document.getElementById('themeModeLabel');
+      if (label) {
+        label.textContent = isDark ? 'Starlight Dark Mode' : 'Daylight Pastel';
+      }
+    }
+
+    function toggleTheme() {
+      const current = getEffectiveTheme();
+      manualThemeOverride = current === 'daylight' ? 'starlight' : 'daylight';
+      applyEffectiveTheme();
+      showToast(manualThemeOverride === 'starlight' ? '🌙 Starlight Dark mode' : '☀️ Daylight Pastel mode');
+    }
+
+    function handleGreetingClick() {
+      if (isOwnerMode) {
+        switchTab('settings');
+      } else {
+        handleRoleToggle();
+      }
+    }
+
+    function handleProfileBadgeClick() {
+      switchTab('settings');
+    }
+
+    function copyTextFallback(text, successMsg) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(successMsg);
+      } catch (e) {
+        showToast(`Code: ${activeRoomCode}`);
+      }
+    }
+
+    function copyRoomCode() {
+      if (!activeRoomCode) return;
+      copyTextFallback(activeRoomCode, `Copied Room Code: ${activeRoomCode} 📋`);
+    }
+
+    function copyInviteLink() {
+      if (!activeRoomCode) return;
+      const shareUrl = new URL(window.location.href);
+      shareUrl.searchParams.set('room', activeRoomCode);
+      copyTextFallback(shareUrl.toString(), 'Copied invite link to send to your partner! 🔗');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2600);
+    }
+    function switchTab(tabName) {
+      currentActiveTab = tabName;
+      const views = ['home', 'tasks', 'chat', 'ledger', 'shop', 'settings'];
+      views.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabName);
+
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (navBtn) {
+          if (v === tabName) {
+            navBtn.classList.add('text-[#E07A9E]', 'font-bold');
+            navBtn.classList.remove('opacity-60', 'font-semibold');
+          } else {
+            navBtn.classList.remove('text-[#E07A9E]', 'font-bold');
+            navBtn.classList.add('opacity-60', 'font-semibold');
+          }
+        }
+
+        const sideBtn = document.getElementById(`side-nav-${v}`);
+        if (sideBtn) {
+          if (v === tabName) {
+            sideBtn.classList.add('bg-[#FFD6E5]/55', 'text-[#E07A9E]', 'font-bold');
+            sideBtn.classList.remove('opacity-75', 'font-semibold');
+          } else {
+            sideBtn.classList.remove('bg-[#FFD6E5]/55', 'text-[#E07A9E]', 'font-bold');
+            sideBtn.classList.add('opacity-75', 'font-semibold');
+          }
+        }
+      });
+
+      if (tabName === 'settings') {
+        populateSettingsInputs();
+        updateNotifPermissionLabel();
+      }
+      if (tabName === 'chat') {
+        markChatRead();
+        renderAll();
+        setTimeout(scrollChatToBottom, 50);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function populateSettingsInputs() {
+      document.getElementById('settingsUserNameInput').value = state.userName;
+      document.getElementById('settingsPartnerNameInput').value = state.partnerName;
+      document.getElementById('settingsPartnerRoleInput').value = state.partnerRole;
+      document.getElementById('settingsOwnerPinInput').value = state.ownerPin || '1234';
+    }
+
+    // =========================================================================
+    // TASKS, SCHEDULED TIME & PROOF VERIFICATION SYSTEM
+    // =========================================================================
+
+    function openAddTaskModal() {
+      if (!isOwnerMode) {
+        handleRoleToggle();
+        return;
+      }
+      document.getElementById('taskEmojiInput').value = '💧';
+      document.getElementById('taskTitleInput').value = '';
+      document.getElementById('taskPointsInput').value = 15;
+      document.getElementById('taskPenaltyInput').value = 0;
+      document.getElementById('taskScheduledTimeInput').value = '';
+
+      newTaskRequireProof = false;
+      updateProofSwitchUI();
+      document.getElementById('taskProofHintInput').value = 'Photo / Screenshot';
+
+      newTaskRepeatable = true;
+      updateRepeatableSwitchUI();
+
+      document.getElementById('addTaskModal').classList.remove('hidden');
+    }
+
+    function setScheduledTimePreset(hhmm) {
+      document.getElementById('taskScheduledTimeInput').value = hhmm;
+    }
+
+    function toggleTaskProofSwitch() {
+      newTaskRequireProof = !newTaskRequireProof;
+      updateProofSwitchUI();
+    }
+
+    function updateProofSwitchUI() {
+      const btn = document.getElementById('taskRequireProofToggle');
+      const knob = document.getElementById('taskRequireProofKnob');
+      const hintWrap = document.getElementById('taskProofHintWrapper');
+
+      btn.setAttribute('aria-checked', String(newTaskRequireProof));
+      if (newTaskRequireProof) {
+        btn.classList.remove('bg-[#E5CED7]');
+        btn.classList.add('bg-[#FFACC7]');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+        hintWrap.classList.remove('hidden');
+      } else {
+        btn.classList.add('bg-[#E5CED7]');
+        btn.classList.remove('bg-[#FFACC7]');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+        hintWrap.classList.add('hidden');
+      }
+    }
+
+    function setProofPreset(text) {
+      document.getElementById('taskProofHintInput').value = text;
+    }
+
+    function toggleTaskRepeatableSwitch() {
+      newTaskRepeatable = !newTaskRepeatable;
+      updateRepeatableSwitchUI();
+    }
+
+    function updateRepeatableSwitchUI() {
+      const btn = document.getElementById('taskRepeatableToggle');
+      const knob = document.getElementById('taskRepeatableKnob');
+      btn.setAttribute('aria-checked', String(newTaskRepeatable));
+      if (newTaskRepeatable) {
+        btn.classList.remove('bg-[#E5CED7]');
+        btn.classList.add('bg-[#98D8B5]');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+      } else {
+        btn.classList.add('bg-[#E5CED7]');
+        btn.classList.remove('bg-[#98D8B5]');
+        knob.classList.add('translate-x-0');
+        knob.classList.remove('translate-x-5');
+      }
+    }
+
+    async function submitNewTask() {
+      if (!isOwnerMode) return;
+      const emoji = document.getElementById('taskEmojiInput').value.trim() || '✅';
+      const title = document.getElementById('taskTitleInput').value.trim();
+      const points = parseInt(document.getElementById('taskPointsInput').value, 10);
+      const penalty = Math.max(0, parseInt(document.getElementById('taskPenaltyInput').value, 10) || 0);
+      const scheduledTime = document.getElementById('taskScheduledTimeInput').value.trim() || '';
+      const proofHint = newTaskRequireProof
+        ? (document.getElementById('taskProofHintInput').value.trim() || 'Photo or short video')
+        : '';
+
+      if (!title) {
+        showToast('Enter a task description first! ✅');
+        return;
+      }
+      if (isNaN(points) || points <= 0) {
+        showToast('Set a point reward above 0 🥕');
+        return;
+      }
+
+      const taskId = Date.now();
+      state.tasks.unshift({
+        id: taskId,
+        emoji,
+        title,
+        points,
+        penalty,
+        scheduledTime,
+        requireProof: newTaskRequireProof,
+        proofHint,
+        repeatable: newTaskRepeatable,
+        status: 'todo',
+        proofDataUrl: '',
+        proofMediaType: '',
+        proofNote: '',
+        submittedAt: ''
+      });
+
+      const timeNote = scheduledTime ? ` at ${scheduledTime}` : '';
+      pushSharedNotification(
+        'bunny',
+        '📋',
+        `New Task: ${emoji} ${title}`,
+        `${state.partnerName} added a task${timeNote} (+${points} pts)${newTaskRequireProof ? ` • Proof: ${proofHint}` : ''}`
+      );
+
+      closeModal('addTaskModal');
+      await saveState();
+      await checkScheduledTaskTimes();
+      showToast(`Added task for ${state.userName}! ✨`);
+    }
+
+    async function deleteTask(taskId) {
+      if (!isOwnerMode) {
+        showToast('Only Owner can delete tasks 👑');
+        return;
+      }
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      await saveState();
+      showToast('Task removed 🐾');
+    }
+
+    async function resetTaskToTodo(taskId) {
+      if (!isOwnerMode) return;
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = 'todo';
+      task.proofDataUrl = '';
+      task.proofMediaType = '';
+      task.proofNote = '';
+      task.submittedAt = '';
+      await saveState();
+      await checkScheduledTaskTimes();
+      showToast(`Reset "${task.title}" for ${state.userName}! 🔄`);
+    }
+
+    async function handleBunnyTaskAction(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task || (task.status !== 'todo' && task.status !== 'rejected')) return;
+
+      if (!task.requireProof) {
+        task.status = 'review';
+        task.proofDataUrl = '';
+        task.proofMediaType = '';
+        task.proofNote = '';
+        task.submittedAt = formatNow();
+
+        pushSharedNotification(
+          'owner',
+          '✅',
+          `${state.userName} completed: ${task.emoji} ${task.title}`,
+          `Ready for your review (+${task.points} pts)`
+        );
+
+        await saveState();
+        showToast(`Sent "${task.title}" to ${state.partnerName} for review! ⏳`);
+      } else {
+        openSubmitProofModal(task);
+      }
+    }
+
+    function openSubmitProofModal(task) {
+      activeProofTaskId = task.id;
+      pendingProofDataUrl = '';
+      pendingProofMediaType = '';
+
+      document.getElementById('proofModalTaskTitle').textContent = `${task.emoji} ${task.title}`;
+      document.getElementById('proofModalRequirementHint').textContent = `Required proof: ${task.proofHint || 'Photo or short video'}`;
+      document.getElementById('proofFileInput').value = '';
+      document.getElementById('proofFileLabelText').textContent = 'Tap to choose photo or short video';
+      document.getElementById('proofBunnyNoteInput').value = '';
+      document.getElementById('proofPreviewContainer').classList.add('hidden');
+      document.getElementById('proofImagePreview').classList.add('hidden');
+      document.getElementById('proofVideoPreview').classList.add('hidden');
+
+      document.getElementById('submitProofModal').classList.remove('hidden');
+    }
+
+    function compressImageFile(file, maxWidth = 480, quality = 0.7) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const previewBox = document.getElementById('proofPreviewContainer');
+      const imgEl = document.getElementById('proofImagePreview');
+      const vidEl = document.getElementById('proofVideoPreview');
+      const metaEl = document.getElementById('proofFileMetaText');
+      const labelEl = document.getElementById('proofFileLabelText');
+
+      imgEl.classList.add('hidden');
+      vidEl.classList.add('hidden');
+
+      if (file.type.startsWith('image/')) {
+        try {
+          labelEl.textContent = 'Compressing photo... ✨';
+          const compressedDataUrl = await compressImageFile(file, 480, 0.7);
+          pendingProofDataUrl = compressedDataUrl;
+          pendingProofMediaType = 'image';
+
+          imgEl.src = compressedDataUrl;
+          imgEl.classList.remove('hidden');
+          previewBox.classList.remove('hidden');
+          labelEl.textContent = file.name;
+          metaEl.textContent = '📷 Photo ready to send!';
+        } catch (err) {
+          showToast('Could not read photo—try another image 🐰');
+          labelEl.textContent = 'Tap to choose photo or short video';
+        }
+      } else if (file.type.startsWith('video/')) {
+        const maxVideoBytes = 700 * 1024;
+        if (file.size > maxVideoBytes) {
+          pendingProofDataUrl = '';
+          pendingProofMediaType = '';
+          previewBox.classList.add('hidden');
+          labelEl.textContent = 'Video too large—record a shorter 3–5 sec clip! 🎥';
+          showToast('Video exceeds 700KB cloud limit—keep it to 3–5 seconds! 🎥');
+          return;
+        }
+        try {
+          labelEl.textContent = 'Preparing video clip... 🎥';
+          const videoDataUrl = await readFileAsDataUrl(file);
+          pendingProofDataUrl = videoDataUrl;
+          pendingProofMediaType = 'video';
+
+          vidEl.src = videoDataUrl;
+          vidEl.classList.remove('hidden');
+          previewBox.classList.remove('hidden');
+          labelEl.textContent = file.name;
+          metaEl.textContent = `🎥 Video ready (${Math.round(file.size / 1024)} KB)`;
+        } catch (err) {
+          showToast('Could not load video clip 🐰');
+          labelEl.textContent = 'Tap to choose photo or short video';
+        }
+      } else {
+        showToast('Please select a photo or video file 📷');
+      }
+    }
+
+    async function confirmSubmitProof() {
+      const task = state.tasks.find(t => t.id === activeProofTaskId);
+      if (!task) return;
+
+      if (task.requireProof && !pendingProofDataUrl) {
+        showToast('Please attach a photo or short video first! 📷');
+        return;
+      }
+
+      const note = document.getElementById('proofBunnyNoteInput').value.trim();
+      task.status = 'review';
+      task.proofDataUrl = pendingProofDataUrl;
+      task.proofMediaType = pendingProofMediaType;
+      task.proofNote = note;
+      task.submittedAt = formatNow();
+
+      const mediaTag = pendingProofMediaType === 'video' ? '🎥 video' : (pendingProofMediaType === 'image' ? '📷 photo' : 'completion');
+      pushSharedNotification(
+        'owner',
+        '📷',
+        `${state.userName} finished: ${task.emoji} ${task.title}`,
+        `Attached ${mediaTag} proof for review (+${task.points} pts)`
+      );
+
+      closeModal('submitProofModal');
+      await saveState();
+      showToast(`Proof sent! Waiting for ${state.partnerName} to review ⏳`);
+    }
+
+    function openReviewTaskModal(taskId) {
+      if (!isOwnerMode) {
+        showToast(`Only ${state.partnerName} can approve or reject tasks 👑`);
+        return;
+      }
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      activeReviewTaskId = task.id;
+      document.getElementById('reviewTaskTitle').textContent = `${task.emoji} ${task.title}`;
+      document.getElementById('reviewTaskMeta').textContent = `Worth +${task.points} BunnyPoints • Submitted ${task.submittedAt || 'recently'}`;
+
+      const noteEl = document.getElementById('reviewBunnyNote');
+      if (task.proofNote) {
+        noteEl.textContent = `"${task.proofNote}" — ${state.userName}`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+
+      const imgEl = document.getElementById('reviewImageDisplay');
+      const vidEl = document.getElementById('reviewVideoDisplay');
+      const noMediaEl = document.getElementById('reviewNoMediaNotice');
+      const zoomHintEl = document.getElementById('reviewTapZoomHint');
+
+      imgEl.classList.add('hidden');
+      vidEl.classList.add('hidden');
+      noMediaEl.classList.add('hidden');
+      zoomHintEl.classList.add('hidden');
+
+      if (task.proofDataUrl && task.proofMediaType === 'image') {
+        imgEl.src = task.proofDataUrl;
+        imgEl.classList.remove('hidden');
+        zoomHintEl.classList.remove('hidden');
+      } else if (task.proofDataUrl && task.proofMediaType === 'video') {
+        vidEl.src = task.proofDataUrl;
+        vidEl.classList.remove('hidden');
+      } else {
+        noMediaEl.classList.remove('hidden');
+      }
+
+      document.getElementById('reviewAcceptPointsInput').value = task.points;
+      document.getElementById('reviewRejectPenaltyInput').value = task.penalty || 0;
+      document.getElementById('reviewTaskModal').classList.remove('hidden');
+    }
+
+    function openFullscreenImage(src) {
+      if (!src) return;
+      document.getElementById('fullscreenImageEl').src = src;
+      document.getElementById('fullscreenImageModal').classList.remove('hidden');
+    }
+
+    async function handleOwnerAcceptTask() {
+      if (!isOwnerMode) return;
+      const task = state.tasks.find(t => t.id === activeReviewTaskId);
+      if (!task) return;
+
+      const awarded = Math.max(0, parseInt(document.getElementById('reviewAcceptPointsInput').value, 10) || 0);
+      state.points += awarded;
+      state.activity.unshift({
+        id: Date.now(),
+        type: 'earn',
+        amount: awarded,
+        note: `Completed task: ${task.emoji} ${task.title}`,
+        time: formatNow()
+      });
+
+      task.status = 'approved';
+      task.proofDataUrl = '';
+      task.proofMediaType = '';
+
+      pushSharedNotification(
+        'bunny',
+        '🎉',
+        `Task Approved: +${awarded} BunnyPoints!`,
+        `${state.partnerName} accepted "${task.title}"`
+      );
+
+      closeModal('reviewTaskModal');
+      await saveState();
+      showToast(`Approved! +${awarded} BunnyPoints awarded to ${state.userName} 🎉`);
+    }
+
+    async function handleOwnerRejectTask() {
+      if (!isOwnerMode) return;
+      const task = state.tasks.find(t => t.id === activeReviewTaskId);
+      if (!task) return;
+
+      const penalty = Math.max(0, parseInt(document.getElementById('reviewRejectPenaltyInput').value, 10) || 0);
+      if (penalty > 0) {
+        state.points = Math.max(0, state.points - penalty);
+        state.activity.unshift({
+          id: Date.now(),
+          type: 'spend',
+          amount: -penalty,
+          note: `Task rejected: ${task.emoji} ${task.title}`,
+          time: formatNow()
+        });
+      } else {
+        state.activity.unshift({
+          id: Date.now(),
+          type: 'spend',
+          amount: 0,
+          note: `Task needs redo: ${task.emoji} ${task.title}`,
+          time: formatNow()
+        });
+      }
+
+      task.status = 'rejected';
+      task.proofDataUrl = '';
+      task.proofMediaType = '';
+      task.proofNote = '';
+      task.submittedAt = '';
+
+      pushSharedNotification(
+        'bunny',
+        '🐾',
+        penalty > 0 ? `Task Rejected (-${penalty} pts)` : `Task Needs Redo`,
+        `${state.partnerName} rejected "${task.title}"${penalty > 0 ? ` and deducted ${penalty} pts` : ' — tap to try again'}`
+      );
+
+      closeModal('reviewTaskModal');
+      await saveState();
+      showToast(penalty > 0
+        ? `Rejected (-${penalty} pts). ${state.userName} can redo it 🐾`
+        : `Rejected—${state.userName} can redo the task 🔄`
+      );
+    }
+
+    // =========================================================================
+    // POINTS, REDEEM NOTIFICATIONS & SHOP ACTIONS
+    // =========================================================================
+
+    async function quickAdjustPoints(delta, note) {
+      if (!isOwnerMode) {
+        showToast('Unlock Owner Mode to adjust points 👑');
+        return;
+      }
+      state.points = Math.max(0, state.points + delta);
+      state.activity.unshift({
+        id: Date.now(),
+        type: delta >= 0 ? 'earn' : 'spend',
+        amount: delta,
+        note: note,
+        time: formatNow()
+      });
+
+      pushSharedNotification(
+        'bunny',
+        delta >= 0 ? '🥕' : '💔',
+        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
+        `${note} • New balance: ${state.points} pts`
+      );
+
+      await saveState();
+      showToast(`${delta >= 0 ? '+' : ''}${delta} BunnyPoints! 🥕`);
+    }
+
+    function openPointsModal() {
+      if (!isOwnerMode) {
+        handleRoleToggle();
+        return;
+      }
+      setPointsMode('add');
+      document.getElementById('pointsAmountInput').value = 15;
+      document.getElementById('pointsReasonInput').value = '';
+      document.getElementById('pointsModal').classList.remove('hidden');
+    }
+
+    function setPointsMode(mode) {
+      currentPointsMode = mode;
+      const addBtn = document.getElementById('modeAddBtn');
+      const subBtn = document.getElementById('modeSubBtn');
+      if (mode === 'add') {
+        addBtn.className = 'py-2 rounded-xl bg-[#D4F0E0] text-[#3F6350] font-bold text-xs transition cursor-pointer';
+        subBtn.className = 'py-2 rounded-xl opacity-70 font-bold text-xs transition cursor-pointer';
+      } else {
+        subBtn.className = 'py-2 rounded-xl bg-[#FFD6E5] text-[#5A434B] font-bold text-xs transition cursor-pointer';
+        addBtn.className = 'py-2 rounded-xl opacity-70 font-bold text-xs transition cursor-pointer';
+      }
+    }
+
+    async function submitPointsModal() {
+      if (!isOwnerMode) return;
+      const rawVal = parseInt(document.getElementById('pointsAmountInput').value, 10);
+      if (isNaN(rawVal) || rawVal <= 0) {
+        showToast('Please enter a valid number 🐰');
+        return;
+      }
+      const delta = currentPointsMode === 'add' ? rawVal : -rawVal;
+      const defaultNote = currentPointsMode === 'add' ? 'Earned BunnyPoints 🥕' : 'Points deducted 🐾';
+      const note = document.getElementById('pointsReasonInput').value.trim() || defaultNote;
+
+      state.points = Math.max(0, state.points + delta);
+      state.activity.unshift({
+        id: Date.now(),
+        type: delta >= 0 ? 'earn' : 'spend',
+        amount: delta,
+        note: note,
+        time: formatNow()
+      });
+
+      pushSharedNotification(
+        'bunny',
+        delta >= 0 ? '🥕' : '💔',
+        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
+        `${note} • Balance: ${state.points} pts`
+      );
+
+      closeModal('pointsModal');
+      await saveState();
+      showToast(`${delta >= 0 ? '+' : ''}${delta} pts logged! ✨`);
+    }
+
+    async function redeemReward(rewardId) {
+      if (isOwnerMode) {
+        showToast(`Switch to ${state.userName}'s Bunny Mode to redeem rewards 🐰`);
+        return;
+      }
+
+      const reward = state.rewards.find(r => r.id === rewardId);
+      if (!reward) return;
+
+      if (state.points < reward.cost) {
+        showToast(`Need ${reward.cost - state.points} more BunnyPoints! 🥕`);
+        return;
+      }
+
+      state.points -= reward.cost;
+      state.activity.unshift({
+        id: Date.now(),
+        type: 'spend',
+        amount: -reward.cost,
+        note: `Redeemed: ${reward.emoji} ${reward.title}`,
+        time: formatNow()
+      });
+
+      pushSharedNotification(
+        'owner',
+        '🎁',
+        `${state.userName} redeemed: ${reward.emoji} ${reward.title}`,
+        `Spent ${reward.cost} BunnyPoints • ${state.points} pts remaining`
+      );
+
+      await saveState();
+      showToast(`Redeemed ${reward.title}! 🎉`);
+    }
+    
+    function openAddRewardModal() {
+      if (!isOwnerMode) {
+        handleRoleToggle();
+        return;
+      }
+      document.getElementById('rewardEmojiInput').value = '🍓';
+      document.getElementById('rewardTitleInput').value = '';
+      document.getElementById('rewardCostInput').value = 50;
+      document.getElementById('addRewardModal').classList.remove('hidden');
+    }
+
+    async function submitNewReward() {
+      if (!isOwnerMode) return;
+      const emoji = document.getElementById('rewardEmojiInput').value.trim() || '🎀';
+      const title = document.getElementById('rewardTitleInput').value.trim();
+      const cost = parseInt(document.getElementById('rewardCostInput').value, 10);
+
+      if (!title) {
+        showToast('Give your reward a cute name! 🎀');
+        return;
+      }
+      if (isNaN(cost) || cost <= 0) {
+        showToast('Set a point cost above 0 🥕');
+        return;
+      }
+
+      state.rewards.push({
+        id: Date.now(),
+        emoji,
+        title,
+        cost
+      });
+      closeModal('addRewardModal');
+      await saveState();
+      showToast('Added to Bunny Shop! ✨');
+    }
+
+    async function deleteReward(rewardId) {
+      if (!isOwnerMode) {
+        showToast('Only Owner can remove rewards 👑');
+        return;
+      }
+      state.rewards = state.rewards.filter(r => r.id !== rewardId);
+      await saveState();
+      showToast('Reward removed 🐾');
+    }
+
+    async function saveSettingsFromTab() {
+      if (!isOwnerMode) {
+        showToast('Unlock Owner Mode first 👑');
+        return;
+      }
+      const nextPin = document.getElementById('settingsOwnerPinInput').value.trim();
+      if (!/^\d{4}$/.test(nextPin)) {
+        showToast('Owner PIN must be 4 digits 🔐');
+        return;
+      }
+
+      state.userName = document.getElementById('settingsUserNameInput').value.trim() || 'BunBun';
+      state.partnerName = document.getElementById('settingsPartnerNameInput').value.trim() || 'Owner';
+      state.partnerRole = document.getElementById('settingsPartnerRoleInput').value.trim() || 'Caretaker';
+      state.ownerPin = nextPin;
+      await saveState();
+      showToast('Space settings saved! ✨');
+    }
+
+    async function clearHistory() {
+      if (!isOwnerMode) return;
+      state.activity = [];
+      await saveState();
+      showToast('Activity ledger cleared 🧹');
+    }
+
+    function openConfirmResetModal() {
+      if (!isOwnerMode) return;
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    async function confirmResetApp() {
+      if (!isOwnerMode) return;
+      state = {
+        ...JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA)),
+        userName: state.userName,
+        partnerName: state.partnerName,
+        partnerRole: state.partnerRole,
+        ownerPin: state.ownerPin
+      };
+      closeModal('resetModal');
+      await saveState();
+      switchTab('home');
+      showToast('Points, tasks & shop reset to fresh defaults! 🐰');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function formatNow() {
+      const d = new Date();
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' • ' +
+             d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // =========================================================================
+    // LIVE CHAT, ONLINE PRESENCE & COMPRESSED PROFILE AVATARS
+    // =========================================================================
+
+    let presenceHeartbeatInterval = null;
+    let currentActiveTab = 'home';
+
+    function getReadChatKey() {
+      return `bunnyPoints_readChat_${activeRoomCode || 'default'}_${isOwnerMode ? 'owner' : 'bunny'}`;
+    }
+
+    function getLastReadChatId() {
+      try {
+        return Number(localStorage.getItem(getReadChatKey()) || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function markChatRead() {
+      const msgs = state.messages || [];
+      if (msgs.length === 0) return;
+      const latestId = msgs[msgs.length - 1].id;
+      try {
+        localStorage.setItem(getReadChatKey(), String(latestId));
+      } catch (e) {}
+    }
+
+    async function sendChatMessage() {
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const senderRole = isOwnerMode ? 'owner' : 'bunny';
+      const senderName = isOwnerMode ? state.partnerName : state.userName;
+
+      if (!Array.isArray(state.messages)) state.messages = [];
+      state.messages.push({
+        id: Date.now(),
+        sender: senderRole,
+        senderName,
+        text,
+        time: formatNow()
+      });
+
+      // Keep latest 70 messages so the Firestore document stays tiny (< 25 KB)
+      state.messages = state.messages.slice(-70);
+      state[isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen'] = Date.now();
+
+      input.value = '';
+      markChatRead();
+      await saveState();
+      scrollChatToBottom();
+    }
+
+    async function clearChatHistory() {
+      if (!isOwnerMode) return;
+      state.messages = [];
+      await saveState();
+      showToast('Chat cleared 🧹');
+    }
+
+    function scrollChatToBottom() {
+      const box = document.getElementById('chatMessagesContainer');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+async function sendPresenceHeartbeat(isLeaving = false) {
+      if (!activeRoomCode) return;
+      const field = isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen';
+      const val = isLeaving ? 0 : Date.now();
+      state[field] = val;
+      saveLocalRoomBackup(activeRoomCode, state);
+
+      if (isCloudReady && currentUser) {
+        try {
+          await updateDoc(getRoomDocRef(activeRoomCode), { [field]: val });
+        } catch (e) {}
+      }
+    }
+
+    function startPresenceHeartbeat() {
+      if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
+      sendPresenceHeartbeat(false);
+      presenceHeartbeatInterval = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          sendPresenceHeartbeat(false);
+        }
+        renderAll();
+      }, 20000);
+    }
+
+    function formatPresenceStatus(lastSeenMs) {
+      if (!lastSeenMs) return { online: false, label: 'Offline' };
+      const diffSec = Math.floor((Date.now() - lastSeenMs) / 1000);
+      if (diffSec < 40) return { online: true, label: 'Online now 🟢' };
+      if (diffSec < 3600) return { online: false, label: `Active ${Math.max(1, Math.floor(diffSec / 60))}m ago` };
+      if (diffSec < 86400) return { online: false, label: `Active ${Math.floor(diffSec / 3600)}h ago` };
+      return { online: false, label: 'Offline' };
+    }
+
+    async function handleProfileAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        // 160x160 @ 0.72 quality produces a ~10-15 KB JPEG data URL
+        const compressedAvatar = await compressImageFile(file, 160, 0.72);
+        if (isOwnerMode) {
+          state.ownerAvatar = compressedAvatar;
+        } else {
+          state.bunnyAvatar = compressedAvatar;
+        }
+        await saveState();
+        showToast('Profile photo updated! ✨');
+      } catch (e) {
+        showToast('Could not process image 🐰');
+      }
+      event.target.value = '';
+    }
+
+    async function removeCurrentProfileAvatar() {
+      if (isOwnerMode) {
+        state.ownerAvatar = '';
+      } else {
+        state.bunnyAvatar = '';
+      }
+      await saveState();
+      showToast('Profile photo removed 🐾');
+    }
+
+    // =========================================================================
+    // RENDER UI ELEMENTS
+    // =========================================================================
+
+    function renderAll() {
+      applyTranslations();
+      // 1. Dynamic Top Greeting (Mobile + Desktop)
+      const greetingHtml = isOwnerMode
+        ? `Hello, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">${escapeHtml(state.partnerName)}</span>`
+        : `Hi, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">${escapeHtml(state.userName)}</span>`;
+
+      document.getElementById('greetingContainer').innerHTML = greetingHtml;
+      const desktopGreetingEl = document.getElementById('desktopGreetingContainer');
+      if (desktopGreetingEl) desktopGreetingEl.innerHTML = greetingHtml;
+
+      // 2. Header Role Pill, Notifications Bell & Room Code
+      document.getElementById('headerRoleEmoji').textContent = isOwnerMode ? '👑' : '🐰';
+      document.getElementById('headerRoleText').textContent = isOwnerMode ? 'Owner Mode' : 'Bunny Mode';
+      document.getElementById('headerLockIcon').textContent = isOwnerMode ? '🔓' : '🔒';
+      document.getElementById('headerRoomCodeText').textContent = activeRoomCode || 'BUNNY-0000';
+      document.getElementById('sideRoomCodeText').textContent = activeRoomCode || 'BUNNY-0000';
+      document.getElementById('settingsRoomCodeDisplay').textContent = activeRoomCode || 'BUNNY-0000';
+
+      const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+      const roleAlerts = (state.notifications || []).filter(n => n.target === roleTarget);
+      const readSet = getReadNotifIds();
+      const unreadAlerts = roleAlerts.filter(n => !readSet.has(n.id));
+
+      const alertDot = document.getElementById('headerAlertDot');
+      const bannerEl = document.getElementById('liveAlertBanner');
+      if (roleAlerts.length > 0) {
+        const latest = roleAlerts[0];
+        document.getElementById('liveAlertBannerIcon').textContent = latest.icon || '🔔';
+        document.getElementById('liveAlertBannerTitle').textContent = latest.title;
+        document.getElementById('liveAlertBannerSub').textContent = latest.body;
+        const unreadPill = document.getElementById('liveAlertUnreadPill');
+        if (unreadAlerts.length > 0) {
+          alertDot.classList.remove('hidden');
+          unreadPill.textContent = unreadAlerts.length > 1 ? `${unreadAlerts.length} New` : 'New';
+          unreadPill.className = 'text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B] shrink-0';
+        } else {
+          alertDot.classList.add('hidden');
+          unreadPill.textContent = 'Alerts';
+          unreadPill.className = 'text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full surface-soft opacity-75 shrink-0';
+        }
+        bannerEl.classList.remove('hidden');
+      } else {
+        alertDot.classList.add('hidden');
+        bannerEl.classList.add('hidden');
+      }
+
+      const syncBadge = document.getElementById('settingsSyncStatusBadge');
+      const syncDot = document.getElementById('syncIndicatorDot');
+      const sideSyncDot = document.getElementById('sideSyncDot');
+      if (isCloudReady) {
+        syncBadge.textContent = '☁️ Cloud Synced';
+        syncBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#D4F0E0] text-[#3F6350]';
+        syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white';
+        if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#5EB589]';
+      } else {
+        syncBadge.textContent = '📱 Local Mode';
+        syncBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E6D9FF] text-[#4C3D6B]';
+        syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FFCCA8] border-2 border-white';
+        if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
+      }
+
+      // 3. Hero Card Balance & Role Controls
+      document.getElementById('heroBalanceLabel').firstChild.textContent = isOwnerMode
+        ? `${state.userName}'s BunnyPoints `
+        : 'Your BunnyPoints ';
+      document.getElementById('pointsBalanceDisplay').textContent = state.points;
+      document.getElementById('shopBalanceDisplay').textContent = state.points;
+
+      document.getElementById('homeLogCarrotsBtn').classList.toggle('hidden', !isOwnerMode);
+      const quickControls = document.getElementById('homeQuickAddControls');
+      quickControls.classList.toggle('hidden', !isOwnerMode);
+      quickControls.classList.toggle('flex', isOwnerMode);
+      document.getElementById('homeBunnyHint').classList.toggle('hidden', isOwnerMode);
+
+      // 4. Partner Card & Settings Role Controls
+      document.getElementById('partnerNameDisplay').textContent = state.partnerName;
+      document.getElementById('partnerCardActionBtn').textContent = isOwnerMode ? 'Bunny Mode' : 'Owner Mode';
+
+      document.getElementById('homeAddTaskBtn').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('tasksAddBtn').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('ledgerLogEntryBtn').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('clearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('shopAddRewardBtn').classList.toggle('hidden', !isOwnerMode);
+
+      document.getElementById('tasksTabSubtitle').textContent = isOwnerMode
+        ? `Assign tasks & review ${state.userName}'s proof submissions`
+        : 'Complete tasks & attach proof to earn carrots';
+
+      document.getElementById('settingsRoleTitle').textContent = isOwnerMode
+        ? `Owner Mode Active (${state.partnerName}) 👑`
+        : `Bunny Mode Active (${state.userName}) 🐰`;
+      document.getElementById('settingsRoleSubtitle').textContent = isOwnerMode
+        ? 'Lock to return to Bunny Mode & Daylight Pastel theme'
+        : 'Unlock Owner Mode with your 4-digit PIN';
+      document.getElementById('settingsRoleToggleBtn').textContent = isOwnerMode ? 'Lock Bunny Mode' : 'Unlock Owner';
+      document.getElementById('ownerRoomEditCard').classList.toggle('hidden', !isOwnerMode);
+      document.getElementById('ownerResetCard').classList.toggle('hidden', !isOwnerMode);
+
+      // 5. Tasks Badges & Lists
+      const reviewTasks = state.tasks.filter(t => t.status === 'review');
+      const activeTodoTasks = state.tasks.filter(t => t.status === 'todo' || t.status === 'rejected');
+      const badgeCount = isOwnerMode ? reviewTasks.length : activeTodoTasks.length;
+
+      const navTasksBadge = document.getElementById('navTasksBadge');
+      const sideNavTasksBadge = document.getElementById('sideNavTasksBadge');
+      const homeTasksCountBadge = document.getElementById('homeTasksCountBadge');
+      if (badgeCount > 0) {
+        navTasksBadge.textContent = badgeCount;
+        navTasksBadge.classList.remove('hidden');
+        if (sideNavTasksBadge) {
+          sideNavTasksBadge.textContent = badgeCount;
+          sideNavTasksBadge.classList.remove('hidden');
+        }
+        homeTasksCountBadge.textContent = isOwnerMode ? `${reviewTasks.length} to review` : `${activeTodoTasks.length} to do`;
+        homeTasksCountBadge.classList.remove('hidden');
+      } else {
+        navTasksBadge.classList.add('hidden');
+        if (sideNavTasksBadge) sideNavTasksBadge.classList.add('hidden');
+        homeTasksCountBadge.classList.add('hidden');
+      }
+
+      const reviewBanner = document.getElementById('tasksReviewSummaryBanner');
+      if (reviewTasks.length > 0) {
+        reviewBanner.classList.remove('hidden');
+        document.getElementById('tasksReviewSummaryText').textContent = isOwnerMode
+          ? `${reviewTasks.length} task${reviewTasks.length > 1 ? 's' : ''} awaiting your review!`
+          : `${reviewTasks.length} task${reviewTasks.length > 1 ? 's' : ''} under revision by ${state.partnerName}`;
+      } else {
+        reviewBanner.classList.add('hidden');
+      }
+
+      const orderMap = { review: 0, rejected: 1, todo: 2, approved: 3 };
+      const sortedTasks = [...state.tasks].sort((a, b) => (orderMap[a.status] ?? 9) - (orderMap[b.status] ?? 9));
+
+      const homeTasksEl = document.getElementById('homeTasksPreview');
+      if (sortedTasks.length === 0) {
+        homeTasksEl.innerHTML = `<p class="text-sm opacity-65 py-1">No tasks yet.</p>`;
+      } else {
+        homeTasksEl.innerHTML = sortedTasks.slice(0, 3).map(t => renderTaskCard(t, false)).join('');
+      }
+
+      const fullTasksEl = document.getElementById('fullTasksList');
+      if (sortedTasks.length === 0) {
+        fullTasksEl.innerHTML = `
+          <div class="surface-card rounded-[24px] p-6 text-center space-y-2 md:col-span-2">
+            <div class="text-2xl">✅</div>
+            <p class="text-sm font-bold">No tasks assigned yet</p>
+            <p class="text-xs opacity-70">${isOwnerMode ? 'Tap "+ Add Task" above to create tasks for your bunny!' : `Ask ${escapeHtml(state.partnerName)} to add tasks for you!`}</p>
+          </div>`;
+      } else {
+        fullTasksEl.innerHTML = sortedTasks.map(t => renderTaskCard(t, true)).join('');
+      }
+
+      // 6. Render Home Shop Preview
+      const homeShopEl = document.getElementById('homeShopPreview');
+      if (state.rewards.length === 0) {
+        homeShopEl.innerHTML = `<p class="text-sm opacity-65 py-1">No rewards yet.</p>`;
+      } else {
+        homeShopEl.innerHTML = state.rewards.slice(0, 2).map(r => renderRewardCard(r, false)).join('');
+      }
+
+      // 7. Render Full Shop List
+      const fullShopEl = document.getElementById('fullShopList');
+      if (state.rewards.length === 0) {
+        fullShopEl.innerHTML = `
+          <div class="surface-card rounded-[24px] p-6 text-center space-y-2 lg:col-span-2">
+            <div class="text-2xl">🛍️</div>
+            <p class="text-sm font-bold">No rewards in your shop yet</p>
+            <p class="text-xs opacity-70">${isOwnerMode ? 'Tap "+ Add Reward" above to create custom treats!' : `Ask ${escapeHtml(state.partnerName)} to add rewards to the shop!`}</p>
+          </div>`;
+      } else {
+        fullShopEl.innerHTML = state.rewards.map(r => renderRewardCard(r, isOwnerMode)).join('');
+      }
+
+      // 8. Render Home Latest Activity
+      const homeActEl = document.getElementById('homeActivityList');
+      const homeLedgerLink = document.getElementById('homeClearHistoryBtn');
+      if (state.activity.length === 0) {
+        homeActEl.innerHTML = `<p class="text-sm opacity-65 py-1">No activity yet.</p>`;
+        homeLedgerLink.classList.add('hidden');
+      } else {
+        homeLedgerLink.classList.remove('hidden');
+        homeActEl.innerHTML = state.activity.slice(0, 3).map(item => renderActivityItem(item)).join('');
+      }
+
+      // 9. Render Full Ledger List
+      const fullLedgerEl = document.getElementById('fullLedgerList');
+      const clearWrapper = document.getElementById('clearLedgerWrapper');
+      if (state.activity.length === 0) {
+        const emptyLedgerSubtitle = isOwnerMode
+          ? `Your ${escapeHtml(state.userName)} hasn't earned or redeemed any BunnyPoints yet.`
+          : `Earn or redeem BunnyPoints to see your history here.`;
+        fullLedgerEl.innerHTML = `
+          <div class="surface-card rounded-[24px] p-6 text-center space-y-1.5 md:col-span-2">
+            <div class="text-2xl">🥕</div>
+            <p class="text-sm font-bold">No activity yet</p>
+            <p class="text-xs opacity-70">${emptyLedgerSubtitle}</p>
+          </div>`;
+        clearWrapper.classList.add('hidden');
+      } else {
+        clearWrapper.classList.remove('hidden');
+        fullLedgerEl.innerHTML = state.activity.map(item => renderActivityItem(item)).join('');
+      }
+      // 10. Render Profile Avatars, Online Status & Live Chat
+      const myAvatar = isOwnerMode ? state.ownerAvatar : state.bunnyAvatar;
+      const otherAvatar = isOwnerMode ? state.bunnyAvatar : state.ownerAvatar;
+      const otherName = isOwnerMode ? state.userName : state.partnerName;
+      const otherLastSeen = isOwnerMode ? state.bunnyLastSeen : state.ownerLastSeen;
+      const presence = formatPresenceStatus(otherLastSeen);
+
+      // Header avatar
+      const headerImg = document.getElementById('headerProfileImg');
+      const headerPaw = document.getElementById('headerDefaultPawIcon');
+      if (myAvatar) {
+        headerImg.src = myAvatar;
+        headerImg.classList.remove('hidden');
+        headerPaw.classList.add('hidden');
+      } else {
+        headerImg.classList.add('hidden');
+        headerPaw.classList.remove('hidden');
+      }
+
+      // Settings avatar preview
+      const settingsImg = document.getElementById('settingsAvatarPreviewImg');
+      const settingsEmoji = document.getElementById('settingsAvatarFallbackEmoji');
+      const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+      document.getElementById('settingsAvatarTitle').textContent = isOwnerMode
+        ? `${state.partnerName}'s Profile Photo`
+        : `${state.userName}'s Profile Photo`;
+      if (myAvatar) {
+        settingsImg.src = myAvatar;
+        settingsImg.classList.remove('hidden');
+        settingsEmoji.classList.add('hidden');
+        removeAvatarBtn.classList.remove('hidden');
+      } else {
+        settingsImg.classList.add('hidden');
+        settingsEmoji.classList.remove('hidden');
+        settingsEmoji.textContent = isOwnerMode ? '👑' : '🐰';
+        removeAvatarBtn.classList.add('hidden');
+      }
+
+      // Home partner card avatar + online status
+      const partnerImg = document.getElementById('partnerCardAvatarImg');
+      const partnerPaw = document.getElementById('partnerCardDefaultPaw');
+      if (state.ownerAvatar) {
+        partnerImg.src = state.ownerAvatar;
+        partnerImg.classList.remove('hidden');
+        partnerPaw.classList.add('hidden');
+      } else {
+        partnerImg.classList.add('hidden');
+        partnerPaw.classList.remove('hidden');
+      }
+      const ownerPresence = formatPresenceStatus(state.ownerLastSeen);
+      document.getElementById('partnerPresenceText').textContent = `${state.partnerRole} • ${ownerPresence.label}`;
+      document.getElementById('partnerOnlineDot').className = `absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${
+        ownerPresence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'
+      }`;
+
+      // Chat header + unread badge
+      document.getElementById('chatHeaderPartnerName').textContent = otherName;
+      document.getElementById('chatHeaderPresenceText').textContent = presence.label;
+      document.getElementById('chatHeaderOnlineDot').className = `absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${
+        presence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'
+      }`;
+      const chatHeadImg = document.getElementById('chatHeaderAvatarImg');
+      const chatHeadEmoji = document.getElementById('chatHeaderAvatarEmoji');
+      if (otherAvatar) {
+        chatHeadImg.src = otherAvatar;
+        chatHeadImg.classList.remove('hidden');
+        chatHeadEmoji.classList.add('hidden');
+      } else {
+        chatHeadImg.classList.add('hidden');
+        chatHeadEmoji.classList.remove('hidden');
+        chatHeadEmoji.textContent = isOwnerMode ? '🐰' : '👑';
+      }
+      document.getElementById('clearChatBtn').classList.toggle('hidden', !isOwnerMode);
+
+      const myRole = isOwnerMode ? 'owner' : 'bunny';
+      if (currentActiveTab === 'chat') markChatRead();
+      const lastReadId = getLastReadChatId();
+      const unreadChats = (state.messages || []).filter(m => m.sender !== myRole && m.id > lastReadId).length;
+
+      const navChatBadge = document.getElementById('navChatBadge');
+      const sideNavChatBadge = document.getElementById('sideNavChatBadge');
+      if (unreadChats > 0 && currentActiveTab !== 'chat') {
+        navChatBadge.textContent = unreadChats;
+        navChatBadge.classList.remove('hidden');
+        if (sideNavChatBadge) {
+          sideNavChatBadge.textContent = unreadChats;
+          sideNavChatBadge.classList.remove('hidden');
+        }
+      } else {
+        navChatBadge.classList.add('hidden');
+        if (sideNavChatBadge) sideNavChatBadge.classList.add('hidden');
+      }
+
+      // Render chat messages
+      const chatBox = document.getElementById('chatMessagesContainer');
+      const msgs = state.messages || [];
+      if (msgs.length === 0) {
+        chatBox.innerHTML = `
+          <div class="my-auto text-center space-y-1.5 py-8">
+            <div class="text-3xl">💌</div>
+            <div class="text-sm font-bold">No messages yet</div>
+            <div class="text-xs opacity-70">Say hi to ${escapeHtml(otherName)}!</div>
+          </div>`;
+      } else {
+        const wasNearBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 90;
+        chatBox.innerHTML = msgs.map(m => {
+          const isMe = m.sender === myRole;
+          const avatarUrl = m.sender === 'owner' ? state.ownerAvatar : state.bunnyAvatar;
+          const fallbackEmoji = m.sender === 'owner' ? '👑' : '🐰';
+          const avatarHtml = avatarUrl
+            ? `<img src="${avatarUrl}" class="w-7 h-7 rounded-full object-cover border border-white shrink-0" alt="" />`
+            : `<div class="w-7 h-7 rounded-full bg-[#FFF0F5] border border-[#F9DCE6] flex items-center justify-center text-xs shrink-0">${fallbackEmoji}</div>`;
+
+          return `
+            <div class="flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'}">
+              ${!isMe ? avatarHtml : ''}
+              <div class="max-w-[78%] space-y-0.5">
+                <div class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold leading-snug break-words ${
+                  isMe
+                    ? 'bg-[#FFD6E5] text-[#5A434B] rounded-br-xs'
+                    : 'surface-soft rounded-bl-xs'
+                }">
+                  ${escapeHtml(m.text)}
+                </div>
+                <div class="text-[10px] opacity-60 px-1 ${isMe ? 'text-right' : 'text-left'}">
+                  ${escapeHtml(m.time)}
+                </div>
+              </div>
+              ${isMe ? avatarHtml : ''}
+            </div>`;
+        }).join('');
+        if (wasNearBottom) scrollChatToBottom();
+      }
+    }
+
+    function renderTaskCard(t, showOwnerManageControls) {
+      const timeBadge = t.scheduledTime
+        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFCCA8]/75 text-[#5A434B]">⏰ ${escapeHtml(t.scheduledTime)}</span>`
+        : '';
+
+      const proofBadge = t.requireProof
+        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">📷 ${escapeHtml(t.proofHint || 'Proof required')}</span>`
+        : `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D4F0E0]/80 text-[#3F6350]">✨ No proof needed</span>`;
+
+      const penaltyBadge = (isOwnerMode && t.penalty > 0)
+        ? `<span class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5]/80 text-[#8F4360]">-${t.penalty} pts if rejected</span>`
+        : '';
+
+      const rejectedBadge = (t.status === 'rejected')
+        ? `<span class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#8F4360]">✕ Rejected — Redo</span>`
+        : '';
+
+      let actionHtml = '';
+      if (t.status === 'todo' || t.status === 'rejected') {
+        if (isOwnerMode) {
+          actionHtml = `
+            <span class="px-3 py-1.5 rounded-full surface-soft text-[11px] font-bold opacity-75">
+              ${t.status === 'rejected' ? 'Needs Redo' : `Waiting on ${escapeHtml(state.userName)}`}
+            </span>`;
+        } else {
+          actionHtml = `
+            <button onclick="handleBunnyTaskAction(${t.id})"
+              class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
+                t.requireProof
+                  ? 'bg-[#FFD6E5] text-[#5A434B] shadow-xs'
+                  : 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
+              }">
+              ${t.requireProof ? t('attach_proof_btn') : t('complete_btn')}
+            </button>`;
+        }
+      } else if (t.status === 'review') {
+        if (isOwnerMode) {
+          actionHtml = `
+            <button onclick="openReviewTaskModal(${t.id})"
+              class="px-3.5 py-1.5 rounded-full bg-[#FFCCA8] text-[#5A434B] text-xs font-bold shadow-xs active:scale-95 transition animate-pulse cursor-pointer">
+              ⏳ Review Proof
+            </button>`;
+        } else {
+          actionHtml = `
+            <span class="px-3 py-1.5 rounded-full bg-[#FFCCA8]/65 text-[#5A434B] text-[11px] font-bold">
+              ⏳ Under Revision
+            </span>`;
+        }
+      } else if (t.status === 'approved') {
+        if (isOwnerMode && t.repeatable) {
+          actionHtml = `
+            <button onclick="resetTaskToTodo(${t.id})"
+              class="px-3 py-1.5 rounded-full bg-[#D4F0E0] text-[#3F6350] text-[11px] font-bold active:scale-95 transition cursor-pointer">
+              🔄 Reset Again
+            </button>`;
+        } else {
+          actionHtml = `
+            <span class="px-3 py-1.5 rounded-full bg-[#D4F0E0]/80 text-[#3F6350] text-[11px] font-bold">
+              ✓ Accepted (+${t.points})
+            </span>`;
+        }
+      }
+
+      let ownerInlineProofHtml = '';
+      if (isOwnerMode && t.status === 'review' && t.proofDataUrl) {
+        if (t.proofMediaType === 'image') {
+          ownerInlineProofHtml = `
+            <div onclick="openReviewTaskModal(${t.id})" class="pt-1 cursor-pointer">
+              <img src="${t.proofDataUrl}" class="w-full max-h-40 object-cover rounded-xl border border-[#F9DCE6]" alt="Submitted proof preview" />
+            </div>`;
+        } else if (t.proofMediaType === 'video') {
+          ownerInlineProofHtml = `
+            <div class="pt-1">
+              <video src="${t.proofDataUrl}" class="w-full max-h-40 rounded-xl bg-black" controls playsinline></video>
+            </div>`;
+        }
+      }
+
+      return `
+        <div class="surface-card rounded-[22px] p-3.5 md:p-4 space-y-2.5 ${t.status === 'approved' ? 'opacity-80' : ''}">
+          <div class="flex items-start justify-between gap-2.5">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl bg-[#FFF0F5] border border-[#F9DCE6] flex items-center justify-center text-xl shrink-0 mt-0.5">
+                ${escapeHtml(t.emoji)}
+              </div>
+              <div class="min-w-0 space-y-1">
+                <div class="font-bold text-sm leading-snug ${t.status === 'approved' ? 'line-through opacity-75' : ''}">
+                  ${escapeHtml(t.title)}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-[#E07A9E]">+${t.points} pts</span>
+                  ${timeBadge}
+                  ${proofBadge}
+                  ${penaltyBadge}
+                  ${rejectedBadge}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${actionHtml}
+              ${showOwnerManageControls && isOwnerMode ? `
+                <button onclick="deleteTask(${t.id})" aria-label="Delete task"
+                  class="w-7 h-7 rounded-full surface-soft text-xs opacity-60 hover:opacity-100 flex items-center justify-center cursor-pointer">
+                  ✕
+                </button>` : ''}
+            </div>
+          </div>
+          ${ownerInlineProofHtml}
+        </div>
+      `;
+    }
+
+function renderRewardCard(r, showDelete) {
+      const canAfford = state.points >= r.cost;
+      const actionButtonHtml = isOwnerMode
+        ? `<span class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold opacity-75">${t('bunny_only')}</span>`
+        : `<button onclick="redeemReward(${r.id})"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
+              canAfford
+                ? 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
+                : 'surface-soft opacity-60'
+            }">
+            ${t('redeem_btn')}
+          </button>`;
+
+      return `
+        <div class="surface-card rounded-[22px] p-3.5 md:p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-11 h-11 rounded-2xl bg-[#FFF0F5] border border-[#F9DCE6] flex items-center justify-center text-xl shrink-0">
+              ${escapeHtml(r.emoji)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-sm leading-snug break-words">${escapeHtml(r.title)}</div>
+              <div class="text-xs font-bold text-[#E07A9E] mt-0.5">${r.cost} BunnyPoints</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${actionButtonHtml}
+            ${showDelete ? `
+              <button onclick="deleteReward(${r.id})" aria-label="Delete reward"
+                class="w-7 h-7 rounded-full surface-soft text-xs opacity-60 hover:opacity-100 flex items-center justify-center cursor-pointer">
+                ✕
+              </button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivityItem(item) {
+      const isEarn = item.amount > 0;
+      const isNeutral = item.amount === 0;
+      return `
+        <div class="surface-card rounded-[20px] px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full ${isEarn ? 'bg-[#D4F0E0]' : (isNeutral ? 'bg-[#E6D9FF]' : 'bg-[#FFD6E5]')} flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-[#5A434B]" viewBox="0 0 24 24" fill="currentColor">
+                <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/>
+                <circle cx="6.8" cy="10.8" r="1.7"/>
+                <circle cx="10.1" cy="8.4" r="1.8"/>
+                <circle cx="13.9" cy="8.4" r="1.8"/>
+                <circle cx="17.2" cy="10.8" r="1.7"/>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-xs sm:text-sm leading-snug break-words">${escapeHtml(item.note)}</div>
+              <div class="text-[11px] opacity-65 mt-0.5">${escapeHtml(item.time)}</div>
+            </div>
+          </div>
+          <span class="font-bold text-xs px-2.5 py-1 rounded-full shrink-0 ${
+            isEarn ? 'bg-[#D4F0E0]/70 text-[#3F6350]' : (isNeutral ? 'bg-[#E6D9FF]/80 text-[#4C3D6B]' : 'bg-[#FFD6E5]/70 text-[#8F4360]')
+          }">
+            ${isEarn ? '+' : ''}${item.amount}
+          </span>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    Object.assign(window, {
+      setLanguage,
+      handleWelcomeCreate,
+      handleWelcomeJoin,
+      leaveSpaceToWelcome,
+      handleRoleToggle,
+      submitOwnerPin,
+      toggleTheme,
+      handleGreetingClick,
+      handleProfileBadgeClick,
+      copyRoomCode,
+      copyInviteLink,
+      switchTab,
+      openAddTaskModal,
+      setScheduledTimePreset,
+      toggleTaskProofSwitch,
+      setProofPreset,
+      toggleTaskRepeatableSwitch,
+      submitNewTask,
+      deleteTask,
+      resetTaskToTodo,
+      handleBunnyTaskAction,
+      handleProofFileSelected,
+      confirmSubmitProof,
+      openReviewTaskModal,
+      openFullscreenImage,
+      handleOwnerAcceptTask,
+      handleOwnerRejectTask,
+      quickAdjustPoints,
+      openPointsModal,
+      setPointsMode,
+      submitPointsModal,
+      redeemReward,
+      openAddRewardModal,
+      submitNewReward,
+      deleteReward,
+      saveSettingsFromTab,
+      clearHistory,
+      openConfirmResetModal,
+      confirmResetApp,
+      openAlertsModal,
+      clearAlertsForCurrentRole,
+      requestSystemNotificationPermission,
+      closeModal,
+      sendChatMessage,
+      clearChatHistory,
+      handleProfileAvatarUpload,
+      removeCurrentProfileAvatar,
+    });
+
+      document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        sendPresenceHeartbeat(false);
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      sendPresenceHeartbeat(true);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof getServiceWorkerRegistration === 'function') {
+        getServiceWorkerRegistration();
+      }
+      initApp();
+    });
+    
+  </script>
+</body>
+</html>
