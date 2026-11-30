@@ -629,7 +629,7 @@
         <main id="view-tasks" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl md:text-2xl font-bold">Bunny Tasks ✅</h2>
+              <h2 class="text-xl md:text-2xl font-bold">Bunny Tasks ✿</h2>
               <p id="tasksTabSubtitle" class="text-xs md:text-sm opacity-75">Complete tasks & attach proof to earn carrots</p>
             </div>
             <button id="tasksAddBtn" onclick="openAddTaskModal()"
@@ -682,7 +682,7 @@
               class="flex-1 px-4 py-3 rounded-full surface-card font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             <button type="submit"
               class="px-5 py-3 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer shrink-0">
-              Send 💌
+              Send ❤︎
             </button>
           </form>
         </main>
@@ -715,7 +715,7 @@
         <main id="view-shop" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl md:text-2xl font-bold">Bunny Shop 🎀</h2>
+              <h2 class="text-xl md:text-2xl font-bold">Bunny Shop ݁ ˖Ი𐑼⋆</h2>
               <p class="text-xs md:text-sm opacity-75">Spend BunnyPoints on treats</p>
             </div>
             <button id="shopAddRewardBtn" onclick="openAddRewardModal()"
@@ -738,7 +738,7 @@
         <!-- ==================== TAB 5: SETTINGS VIEW ==================== -->
         <main id="view-settings" class="hidden space-y-5 animate-pop">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold">Bunny Settings ✨</h2>
+            <h2 class="text-xl md:text-2xl font-bold">Bunny Settings ⋆˙⟡</h2>
             <p class="text-xs md:text-sm opacity-75">Shared space, notifications, Owner Mode & theme</p>
           </div>
 
@@ -1002,7 +1002,7 @@
 
       <button onclick="submitPointsModal()"
         class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
-        Confirm Points ✨
+        Confirm Points ⋆˙⟡
       </button>
     </div>
   </div>
@@ -1011,7 +1011,7 @@
   <div id="addRewardModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
     <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">New Shop Reward 🎁</h3>
+        <h3 class="text-lg font-bold">New Shop Reward ˚. ᵎᵎ</h3>
         <button onclick="closeModal('addRewardModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
       </div>
 
@@ -1045,7 +1045,7 @@
   <div id="addTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
     <div class="surface-card w-full max-w-sm sm:max-w-md rounded-[28px] p-6 space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">New Bunny Task ✅</h3>
+        <h3 class="text-lg font-bold">New Bunny Task .☘︎ ݁˖</h3>
         <button onclick="closeModal('addTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
       </div>
 
@@ -1070,7 +1070,7 @@
         </div>
         <div>
           <label class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected</label>
-          <input id="taskPenaltyInput" type="number" min="0" value="0"
+          <input id="taskPenaltyInput" type="number" min="0" value="-5"
             class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1088,7 +1088,7 @@
         <div class="flex items-center justify-between">
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🍽️ 13:00 Lunch</button>
-            <button type="button" onclick="setScheduledTimePreset('21:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">💊 21:00 Meds</button>
+            <button type="button" onclick="setScheduledTimePreset('21:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🛌 22:00 Bedtime</button>
           </div>
           <button type="button" onclick="setScheduledTimePreset('')" class="text-[10px] font-bold opacity-70 underline cursor-pointer">Clear time</button>
         </div>
@@ -1378,13 +1378,13 @@
         },
         {
           id: 103,
-          emoji: '💊',
-          title: 'Take evening meds',
+          emoji: '🛌',
+          title: 'Bedtime',
           points: 15,
           penalty: 10,
-          scheduledTime: '21:00',
+          scheduledTime: '22:00',
           requireProof: true,
-          proofHint: '5 sec video',
+          proofHint: 'Photo',
           repeatable: true,
           status: 'todo',
           proofDataUrl: '',
@@ -1395,7 +1395,7 @@
       ],
       rewards: [
         { id: 1, emoji: '🐰', title: 'Head Pats & Cuddles', cost: 25 },
-        { id: 2, emoji: '🧋', title: 'Sweet Treat', cost: 75 },
+        { id: 2, emoji: '🍰', title: 'Sweet Treat', cost: 75 },
         { id: 3, emoji: '🎬', title: 'Cozy Movie Night Pick', cost: 120 }
       ],
       activity: [],
