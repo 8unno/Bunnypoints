@@ -836,28 +836,6 @@
               <!-- Right Column: Profile Photo + Owner-Only Room Edit & Reset -->
             <div class="space-y-4">
               <!-- Profile Picture Card (Works for whichever role is active!) -->
-              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5 min-w-0">
-                  <div class="w-14 h-14 rounded-full bg-[#FFD6E5] border-2 border-white shadow-xs flex items-center justify-center overflow-hidden shrink-0">
-                    <img id="settingsAvatarPreviewImg" class="hidden w-full h-full object-cover" alt="Your avatar" />
-                    <span id="settingsAvatarFallbackEmoji" class="text-2xl">🐰</span>
-                  </div>
-                  <div class="min-w-0">
-                    <div id="settingsAvatarTitle" class="font-bold text-sm md:text-base truncate">Bunny Profile Photo</div>
-                    <div class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <label for="profileAvatarFileInput"
-                    class="px-3.5 py-2 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-xs cursor-pointer active:scale-95 transition">
-                    📷 Upload
-                  </label>
-                  <button id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
-                    class="hidden px-2.5 py-2 rounded-full surface-soft text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">
-                    ✕
-                  </button>
-                  <input id="profileAvatarFileInput" type="file" accept="image/*" onchange="handleProfileAvatarUpload(event)" class="hidden" />
-                </div>
               </div>
               
               <!-- Owner-Only Room Edit Card -->
