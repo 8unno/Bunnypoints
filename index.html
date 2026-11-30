@@ -833,8 +833,33 @@
               </div>
             </div>
 
-            <!-- Right Column: Owner-Only Room Edit & Reset -->
+              <!-- Right Column: Profile Photo + Owner-Only Room Edit & Reset -->
             <div class="space-y-4">
+              <!-- Profile Picture Card (Works for whichever role is active!) -->
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-14 h-14 rounded-full bg-[#FFD6E5] border-2 border-white shadow-xs flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="settingsAvatarPreviewImg" class="hidden w-full h-full object-cover" alt="Your avatar" />
+                    <span id="settingsAvatarFallbackEmoji" class="text-2xl">🐰</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div id="settingsAvatarTitle" class="font-bold text-sm md:text-base truncate">Bunny Profile Photo</div>
+                    <div class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label for="profileAvatarFileInput"
+                    class="px-3.5 py-2 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-xs cursor-pointer active:scale-95 transition">
+                    📷 Upload
+                  </label>
+                  <button id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
+                    class="hidden px-2.5 py-2 rounded-full surface-soft text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer">
+                    ✕
+                  </button>
+                  <input id="profileAvatarFileInput" type="file" accept="image/*" onchange="handleProfileAvatarUpload(event)" class="hidden" />
+                </div>
+              </div>
+              
               <!-- Owner-Only Room Edit Card -->
               <div id="ownerRoomEditCard" class="hidden surface-card rounded-[24px] p-5 space-y-4">
                 <div class="flex items-center justify-between">
@@ -2672,6 +2697,11 @@
     }
 
     async function redeemReward(rewardId) {
+      if (isOwnerMode) {
+        showToast(`Switch to ${state.userName}'s Bunny Mode to redeem rewards 🐰`);
+        return;
+      }
+
       const reward = state.rewards.find(r => r.id === rewardId);
       if (!reward) return;
 
@@ -2699,7 +2729,7 @@
       await saveState();
       showToast(`Redeemed ${reward.title}! 🎉`);
     }
-
+    
     function openAddRewardModal() {
       if (!isOwnerMode) {
         handleRoleToggle();
@@ -2870,14 +2900,18 @@
       if (box) box.scrollTop = box.scrollHeight;
     }
 
-    async function sendPresenceHeartbeat(isLeaving = false) {
-      if (!activeRoomCode || !isCloudReady || !currentUser) return;
+async function sendPresenceHeartbeat(isLeaving = false) {
+      if (!activeRoomCode) return;
       const field = isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen';
       const val = isLeaving ? 0 : Date.now();
       state[field] = val;
-      try {
-        await updateDoc(getRoomDocRef(activeRoomCode), { [field]: val });
-      } catch (e) {}
+      saveLocalRoomBackup(activeRoomCode, state);
+
+      if (isCloudReady && currentUser) {
+        try {
+          await updateDoc(getRoomDocRef(activeRoomCode), { [field]: val });
+        } catch (e) {}
+      }
     }
 
     function startPresenceHeartbeat() {
@@ -2887,13 +2921,14 @@
         if (document.visibilityState === 'visible') {
           sendPresenceHeartbeat(false);
         }
-      }, 45000);
+        renderAll();
+      }, 20000);
     }
 
     function formatPresenceStatus(lastSeenMs) {
       if (!lastSeenMs) return { online: false, label: 'Offline' };
       const diffSec = Math.floor((Date.now() - lastSeenMs) / 1000);
-      if (diffSec < 95) return { online: true, label: 'Online now 🟢' };
+      if (diffSec < 40) return { online: true, label: 'Online now 🟢' };
       if (diffSec < 3600) return { online: false, label: `Active ${Math.max(1, Math.floor(diffSec / 60))}m ago` };
       if (diffSec < 86400) return { online: false, label: `Active ${Math.floor(diffSec / 3600)}h ago` };
       return { online: false, label: 'Offline' };
@@ -3383,8 +3418,19 @@
       `;
     }
 
-    function renderRewardCard(r, showDelete) {
+function renderRewardCard(r, showDelete) {
       const canAfford = state.points >= r.cost;
+      const actionButtonHtml = isOwnerMode
+        ? `<span class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold opacity-75">Bunny only</span>`
+        : `<button onclick="redeemReward(${r.id})"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
+              canAfford
+                ? 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
+                : 'surface-soft opacity-60'
+            }">
+            Redeem
+          </button>`;
+
       return `
         <div class="surface-card rounded-[22px] p-3.5 md:p-4 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -3397,14 +3443,7 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="redeemReward(${r.id})"
-              class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
-                canAfford
-                  ? 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
-                  : 'surface-soft opacity-60'
-              }">
-              Redeem
-            </button>
+            ${actionButtonHtml}
             ${showDelete ? `
               <button onclick="deleteReward(${r.id})" aria-label="Delete reward"
                 class="w-7 h-7 rounded-full surface-soft text-xs opacity-60 hover:opacity-100 flex items-center justify-center cursor-pointer">
