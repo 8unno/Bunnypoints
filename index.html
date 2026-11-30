@@ -191,28 +191,10 @@
           </svg>
         </div>
         <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints ✨</h1>
-        <p data-i18n="welcome_subtitle" class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for couples</p>
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full surface-soft text-[11px] font-bold">
-            <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
-            <span id="welcomeSyncLabel">Connecting...</span>
-          </div>
-          <div class="relative inline-flex items-center">
-            <select id="welcomeLangSelect" onchange="setLanguage(this.value)" aria-label="Language"
-              class="appearance-none pl-3.5 pr-7 py-1.5 rounded-full surface-card text-[11px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFACC7]">
-              <option value="en">English</option>
-              <option value="es">Español</option>
-              <option value="pt">Português</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="it">Italiano</option>
-              <option value="ja">日本語</option>
-              <option value="ko">한국어</option>
-            </select>
-            <svg class="w-3.5 h-3.5 pointer-events-none absolute right-2.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
+        <p class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for couples</p>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-soft text-[11px] font-bold">
+          <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
+          <span id="welcomeSyncLabel">Connecting...</span>
         </div>
       </div>
 
@@ -222,17 +204,17 @@
         <div class="surface-card rounded-[28px] p-5 md:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <h2 data-i18n="join_title" class="font-bold text-base md:text-lg">Join Existing Space 🐰</h2>
-              <span data-i18n="join_badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">Partner</span>
+              <h2 class="font-bold text-base md:text-lg">Join Existing Space 🐰</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">Partner</span>
             </div>
-            <p data-i18n="join_desc" class="text-xs md:text-sm opacity-75 leading-relaxed">
+            <p class="text-xs md:text-sm opacity-75 leading-relaxed">
               Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.
             </p>
           </div>
           <div class="flex gap-2 pt-2">
             <input id="welcomeJoinCodeInput" type="text" placeholder="BUNNY-1234"
               class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
-            <button data-i18n="join_btn" onclick="handleWelcomeJoin()"
+            <button onclick="handleWelcomeJoin()"
               class="px-5 py-2.5 rounded-2xl bg-[#E6D9FF] hover:bg-[#dac8ff] text-[#4C3D6B] font-bold text-sm shrink-0 active:scale-95 transition cursor-pointer">
               Join
             </button>
@@ -242,30 +224,30 @@
         <!-- Option 2: Create a New Bunny Space -->
         <div class="surface-card rounded-[28px] p-5 md:p-6 space-y-3.5">
           <div class="flex items-center justify-between">
-            <h2 data-i18n="create_title" class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
-            <span data-i18n="create_badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B]">New</span>
+            <h2 class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B]">New</span>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label data-i18n="bunny_name_label" class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
+              <label class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
               <input id="welcomeBunnyNameInput" type="text" value="BunBun" placeholder="BunBun"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
             <div>
-              <label data-i18n="owner_title_label" class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
+              <label class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
               <input id="welcomeOwnerTitleInput" type="text" value="Owner" placeholder="Owner"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
           </div>
 
           <div>
-            <label data-i18n="owner_pin_label" class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN (protects tasks & points)</label>
+            <label class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN (protects tasks & points)</label>
             <input id="welcomeOwnerPinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="1234"
               class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
           </div>
 
-          <button data-i18n="create_btn" onclick="handleWelcomeCreate()"
+          <button onclick="handleWelcomeCreate()"
             class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
             Create Space & Get Room Code ✨
           </button>
@@ -299,7 +281,7 @@
               <path d="M3 10.5L12 3l9 7.5"/>
               <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
             </svg>
-            <span data-i18n="nav_home">Home</span>
+            <span>Home</span>
           </button>
 
           <button onclick="switchTab('tasks')" id="side-nav-tasks"
@@ -309,7 +291,7 @@
                 <path d="M9 11l3 3L22 4"/>
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
               </svg>
-              <span data-i18n="nav_tasks">Tasks</span>
+              <span>Tasks</span>
             </div>
             <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
               0
@@ -322,7 +304,7 @@
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>
-              <span data-i18n="nav_chat">Bunny Chat</span>
+              <span>Bunny Chat</span>
             </div>
             <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
               0
@@ -334,7 +316,7 @@
             <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
             </svg>
-            <span data-i18n="nav_ledger">Carrot Ledger</span>
+            <span>Carrot Ledger</span>
           </button>
 
           <button onclick="switchTab('shop')" id="side-nav-shop"
@@ -346,7 +328,7 @@
               <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
               <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
             </svg>
-            <span data-i18n="nav_shop">Bunny Shop</span>
+            <span>Bunny Shop</span>
           </button>
 
           <button onclick="switchTab('settings')" id="side-nav-settings"
@@ -355,7 +337,7 @@
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
-            <span data-i18n="nav_settings">Settings</span>
+            <span>Settings</span>
           </button>
         </nav>
 
@@ -548,7 +530,7 @@
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <h2 class="text-lg font-bold flex items-center gap-1.5">
-                      <span data-i18n="nav_tasks">Tasks</span>
+                      <span>Tasks</span>
                       <span id="homeTasksCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFCCA8] text-[#5A434B]">0</span>
                     </h2>
                     <button id="homeAddTaskBtn" onclick="openAddTaskModal()"
@@ -592,7 +574,7 @@
               <section>
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-lg font-bold flex items-center gap-1.5">
-                    <span data-i18n="home_activity_heading">Latest activity</span>
+                    <span>Latest activity</span>
                     <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#D4F0E0] text-[#456B56]">recent</span>
                   </h2>
                   <button id="homeClearHistoryBtn" onclick="switchTab('ledger')" class="text-xs font-bold text-[#8E737D] hover:underline hidden cursor-pointer">
@@ -607,7 +589,7 @@
 
               <!-- Your Partner Card Section -->
               <section>
-                <h2 data-i18n="home_partner_heading" class="text-lg font-bold mb-3">Your partner</h2>
+                <h2 class="text-lg font-bold mb-3">Your partner</h2>
                 <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-3.5 min-w-0">
                     <div class="relative w-12 h-12 rounded-full bg-[#E6D9FF] flex items-center justify-center shrink-0">
@@ -647,7 +629,7 @@
         <main id="view-tasks" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 data-i18n="tasks_page_title" class="text-xl md:text-2xl font-bold">Bunny Tasks ✅</h2>
+              <h2 class="text-xl md:text-2xl font-bold">Bunny Tasks ✅</h2>
               <p id="tasksTabSubtitle" class="text-xs md:text-sm opacity-75">Complete tasks & attach proof to earn carrots</p>
             </div>
             <button id="tasksAddBtn" onclick="openAddTaskModal()"
@@ -696,10 +678,10 @@
 
           <!-- Message Input Bar -->
           <form onsubmit="event.preventDefault(); sendChatMessage();" class="flex items-center gap-2">
-            <input id="chatMessageInput" data-i18n-placeholder="chat_placeholder" type="text" maxlength="400" placeholder="Write a cute message..."
+            <input id="chatMessageInput" type="text" maxlength="400" placeholder="Write a cute message..."
               class="flex-1 px-4 py-3 rounded-full surface-card font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             <button type="submit"
-              data-i18n="chat_send" class="px-5 py-3 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer shrink-0">
+              class="px-5 py-3 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer shrink-0">
               Send 💌
             </button>
           </form>
@@ -709,8 +691,8 @@
         <main id="view-ledger" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 data-i18n="ledger_page_title" class="text-xl md:text-2xl font-bold">Carrot Ledger 🥕</h2>
-              <p data-i18n="ledger_page_sub" class="text-xs md:text-sm opacity-75">Every hop, treat & reward logged</p>
+              <h2 class="text-xl md:text-2xl font-bold">Carrot Ledger 🥕</h2>
+              <p class="text-xs md:text-sm opacity-75">Every hop, treat & reward logged</p>
             </div>
             <button id="ledgerLogEntryBtn" onclick="openPointsModal()"
               class="hidden bg-[#FFD6E5] text-[#5A434B] font-bold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-sm active:scale-95 transition cursor-pointer shrink-0">
@@ -733,8 +715,8 @@
         <main id="view-shop" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 data-i18n="shop_page_title" class="text-xl md:text-2xl font-bold">Bunny Shop 🎀</h2>
-              <p data-i18n="shop_page_sub" class="text-xs md:text-sm opacity-75">Spend BunnyPoints on treats</p>
+              <h2 class="text-xl md:text-2xl font-bold">Bunny Shop 🎀</h2>
+              <p class="text-xs md:text-sm opacity-75">Spend BunnyPoints on treats</p>
             </div>
             <button id="shopAddRewardBtn" onclick="openAddRewardModal()"
               class="hidden bg-[#D4F0E0] text-[#3F6350] font-bold text-xs md:text-sm px-4 py-2.5 rounded-full shadow-sm active:scale-95 transition cursor-pointer shrink-0">
@@ -744,7 +726,7 @@
 
           <!-- Current Balance Pill -->
           <div class="surface-soft rounded-2xl px-4 py-3.5 flex items-center justify-between max-w-md">
-            <span data-i18n="shop_avail_balance" class="text-xs md:text-sm font-bold opacity-80">Available Balance</span>
+            <span class="text-xs md:text-sm font-bold opacity-80">Available Balance</span>
             <span class="font-bold text-base md:text-lg text-[#E07A9E]"><span id="shopBalanceDisplay">0</span> pts 🥕</span>
           </div>
 
@@ -756,8 +738,8 @@
         <!-- ==================== TAB 5: SETTINGS VIEW ==================== -->
         <main id="view-settings" class="hidden space-y-5 animate-pop">
           <div>
-            <h2 data-i18n="settings_page_title" class="text-xl md:text-2xl font-bold">Bunny Settings ✨</h2>
-            <p data-i18n="settings_page_sub" class="text-xs md:text-sm opacity-75">Shared space, notifications, Owner Mode & theme</p>
+            <h2 class="text-xl md:text-2xl font-bold">Bunny Settings ✨</h2>
+            <p class="text-xs md:text-sm opacity-75">Shared space, notifications, Owner Mode & theme</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
@@ -817,37 +799,13 @@
               <!-- Theme Switch Card -->
               <div class="surface-card rounded-[24px] p-4 flex items-center justify-between">
                 <div>
-                  <div data-i18n="settings_theme_title" class="font-bold text-sm">Pastel Theme Mode</div>
+                  <div class="font-bold text-sm">Pastel Theme Mode</div>
                   <div id="themeModeLabel" class="text-xs opacity-70">Daylight Pastel</div>
                 </div>
-                <button data-i18n="settings_theme_btn" onclick="toggleTheme()"
+                <button onclick="toggleTheme()"
                   class="px-4 py-2 rounded-full bg-[#E6D9FF] text-[#4C3D6B] font-bold text-xs active:scale-95 transition cursor-pointer">
                   Switch Theme
                 </button>
-              </div>
-
-              <!-- Language Switch Card -->
-              <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-3">
-                <div>
-                  <div data-i18n="settings_lang_title" class="font-bold text-sm">Language</div>
-                  <div data-i18n="settings_lang_sub" class="text-xs opacity-70">Choose your display language</div>
-                </div>
-                <div class="relative inline-flex items-center shrink-0">
-                  <select id="settingsLangSelect" onchange="setLanguage(this.value)" aria-label="Language"
-                    class="appearance-none pl-4 pr-8 py-2 rounded-full bg-[#FFD6E5] text-[#5A434B] font-bold text-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFACC7]">
-                    <option value="en">English</option>
-                    <option value="es">Español</option>
-                    <option value="pt">Português</option>
-                    <option value="fr">Français</option>
-                    <option value="de">Deutsch</option>
-                    <option value="it">Italiano</option>
-                    <option value="ja">日本語</option>
-                    <option value="ko">한국어</option>
-                  </select>
-                  <svg class="w-3.5 h-3.5 pointer-events-none absolute right-2.5 text-[#5A434B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </div>
               </div>
             </div>
 
@@ -944,7 +902,7 @@
           <path d="M3 10.5L12 3l9 7.5"/>
           <path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/>
         </svg>
-        <span data-i18n="nav_home" class="text-[10px]">Home</span>
+        <span class="text-[10px]">Home</span>
       </button>
 
       <!-- Tasks Tab -->
@@ -959,7 +917,7 @@
             0
           </span>
         </div>
-        <span data-i18n="nav_tasks" class="text-[10px]">Tasks</span>
+        <span class="text-[10px]">Tasks</span>
       </button>
 
       <!-- Chat Tab -->
@@ -973,7 +931,7 @@
             0
           </span>
         </div>
-        <span data-i18n="nav_chat_short" class="text-[10px]">Chat</span>
+        <span class="text-[10px]">Chat</span>
       </button>
 
       <!-- Ledger Tab -->
@@ -982,7 +940,7 @@
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
         </svg>
-        <span data-i18n="nav_ledger_short" class="text-[10px]">Ledger</span>
+        <span class="text-[10px]">Ledger</span>
       </button>
 
       <!-- Shop Tab -->
@@ -995,7 +953,7 @@
           <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
           <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
         </svg>
-        <span data-i18n="nav_shop_short" class="text-[10px]">Shop</span>
+        <span class="text-[10px]">Shop</span>
       </button>
 
       <!-- Settings Tab -->
@@ -1005,7 +963,7 @@
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
-        <span data-i18n="nav_settings" class="text-[10px]">Settings</span>
+        <span class="text-[10px]">Settings</span>
       </button>
     </div>
   </nav>
@@ -1376,436 +1334,6 @@
       !STANDALONE_FIREBASE_CONFIG.projectId.startsWith('YOUR_')
     ) {
       firebaseConfig = STANDALONE_FIREBASE_CONFIG;
-    }
-
-
-    // =========================================================================
-    // MULTI-LANGUAGE SUPPORT (NO FLAGS)
-    // =========================================================================
-    const TRANSLATIONS = {
-      en: {
-        welcome_subtitle: 'Shared rewards, tasks & carrot tracker for couples',
-        sync_connecting: 'Connecting...',
-        sync_ready: 'Real-Time Cloud Sync Ready',
-        sync_local: 'Local Device Mode',
-        join_title: 'Join Existing Space 🐰',
-        join_badge: 'Partner',
-        join_desc: 'Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.',
-        join_btn: 'Join',
-        create_title: 'Create a New Space 🥕',
-        create_badge: 'New',
-        bunny_name_label: 'Bunny Name',
-        owner_title_label: 'Owner Title',
-        owner_pin_label: '4-Digit Owner PIN (protects tasks & points)',
-        create_btn: 'Create Space & Get Room Code ✨',
-        nav_home: 'Home',
-        nav_tasks: 'Tasks',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Carrot Ledger',
-        nav_ledger_short: 'Ledger',
-        nav_shop: 'Bunny Shop',
-        nav_shop_short: 'Shop',
-        nav_settings: 'Settings',
-        home_activity_heading: 'Latest activity',
-        home_partner_heading: 'Your partner',
-        tasks_page_title: 'Bunny Tasks ✅',
-        ledger_page_title: 'Carrot Ledger 🥕',
-        ledger_page_sub: 'Every hop, treat & reward logged',
-        shop_page_title: 'Bunny Shop 🎀',
-        shop_page_sub: 'Spend BunnyPoints on treats',
-        shop_avail_balance: 'Available Balance',
-        settings_page_title: 'Bunny Settings ✨',
-        settings_page_sub: 'Shared space, notifications, Owner Mode & theme',
-        settings_theme_title: 'Pastel Theme Mode',
-        settings_theme_btn: 'Switch Theme',
-        settings_lang_title: 'Language',
-        settings_lang_sub: 'Choose your display language',
-        chat_placeholder: 'Write a cute message...',
-        chat_send: 'Send 💌',
-        redeem_btn: 'Redeem',
-        bunny_only: 'Bunny only',
-        complete_btn: '✓ Complete',
-        attach_proof_btn: '📷 Attach Proof',
-        under_revision: '${t('under_revision')}',
-        review_proof_btn: '${t('review_proof_btn')}',
-        reset_again_btn: '${t('reset_again_btn')}'
-      },
-      es: {
-        welcome_subtitle: 'Recompensas compartidas, tareas y zanahorias para parejas',
-        sync_connecting: 'Conectando...',
-        sync_ready: 'Sincronización en la nube lista',
-        sync_local: 'Modo dispositivo local',
-        join_title: 'Unirse a un Espacio 🐰',
-        join_badge: 'Pareja',
-        join_desc: 'Ingresa el Código de Sala compartido por tu pareja para conectarse en tiempo real desde celular, tablet o PC.',
-        join_btn: 'Unirse',
-        create_title: 'Crear un Nuevo Espacio 🥕',
-        create_badge: 'Nuevo',
-        bunny_name_label: 'Nombre de Bunny',
-        owner_title_label: 'Título de Owner',
-        owner_pin_label: 'PIN de 4 dígitos de Owner (protege tareas y puntos)',
-        create_btn: 'Crear Espacio y Obtener Código ✨',
-        nav_home: 'Inicio',
-        nav_tasks: 'Tareas',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Historial',
-        nav_ledger_short: 'Historial',
-        nav_shop: 'Tienda',
-        nav_shop_short: 'Tienda',
-        nav_settings: 'Ajustes',
-        home_activity_heading: 'Actividad reciente',
-        home_partner_heading: 'Tu pareja',
-        tasks_page_title: 'Tareas de Bunny ✅',
-        ledger_page_title: 'Historial de Zanahorias 🥕',
-        ledger_page_sub: 'Cada salto, premio y recompensa registrada',
-        shop_page_title: 'Tienda Bunny 🎀',
-        shop_page_sub: 'Canjea BunnyPoints por premios',
-        shop_avail_balance: 'Saldo disponible',
-        settings_page_title: 'Ajustes de Bunny ✨',
-        settings_page_sub: 'Espacio compartido, notificaciones, Modo Owner y tema',
-        settings_theme_title: 'Modo de Tema Pastel',
-        settings_theme_btn: 'Cambiar Tema',
-        settings_lang_title: 'Idioma',
-        settings_lang_sub: 'Elige tu idioma de pantalla',
-        chat_placeholder: 'Escribe un mensaje lindo...',
-        chat_send: 'Enviar 💌',
-        redeem_btn: 'Canjear',
-        bunny_only: 'Solo Bunny',
-        complete_btn: '✓ Completar',
-        attach_proof_btn: '📷 Subir Prueba',
-        under_revision: '⏳ En Revisión',
-        review_proof_btn: '⏳ Revisar Prueba',
-        reset_again_btn: '🔄 Reiniciar'
-      },
-      pt: {
-        welcome_subtitle: 'Recompensas compartilhadas, tarefas e cenouras para casais',
-        sync_connecting: 'Conectando...',
-        sync_ready: 'Sincronização na nuvem pronta',
-        sync_local: 'Modo dispositivo local',
-        join_title: 'Entrar em um Espaço 🐰',
-        join_badge: 'Parceiro',
-        join_desc: 'Digite o Código da Sala compartilhado pelo seu par para conectar em tempo real no celular, tablet ou PC.',
-        join_btn: 'Entrar',
-        create_title: 'Criar um Novo Espaço 🥕',
-        create_badge: 'Novo',
-        bunny_name_label: 'Nome do Bunny',
-        owner_title_label: 'Título do Owner',
-        owner_pin_label: 'PIN de 4 dígitos do Owner (protege tarefas e pontos)',
-        create_btn: 'Criar Espaço e Gerar Código ✨',
-        nav_home: 'Início',
-        nav_tasks: 'Tarefas',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Extrato',
-        nav_ledger_short: 'Extrato',
-        nav_shop: 'Loja',
-        nav_shop_short: 'Loja',
-        nav_settings: 'Ajustes',
-        home_activity_heading: 'Atividade recente',
-        home_partner_heading: 'Seu par',
-        tasks_page_title: 'Tarefas do Bunny ✅',
-        ledger_page_title: 'Extrato de Cenouras 🥕',
-        ledger_page_sub: 'Cada conquista e recompensa registrada',
-        shop_page_title: 'Loja Bunny 🎀',
-        shop_page_sub: 'Troque BunnyPoints por mimos',
-        shop_avail_balance: 'Saldo disponível',
-        settings_page_title: 'Ajustes Bunny ✨',
-        settings_page_sub: 'Espaço compartilhado, notificações, Modo Owner e tema',
-        settings_theme_title: 'Modo de Tema Pastel',
-        settings_theme_btn: 'Trocar Tema',
-        settings_lang_title: 'Idioma',
-        settings_lang_sub: 'Escolha o idioma de exibição',
-        chat_placeholder: 'Escreva uma mensagem fofa...',
-        chat_send: 'Enviar 💌',
-        redeem_btn: 'Resgatar',
-        bunny_only: 'Só Bunny',
-        complete_btn: '✓ Concluir',
-        attach_proof_btn: '📷 Enviar Prova',
-        under_revision: '⏳ Em Revisão',
-        review_proof_btn: '⏳ Revisar Prova',
-        reset_again_btn: '🔄 Reiniciar'
-      },
-      fr: {
-        welcome_subtitle: 'Récompenses partagées, tâches et carottes pour couples',
-        sync_connecting: 'Connexion...',
-        sync_ready: 'Synchronisation cloud prête',
-        sync_local: 'Mode appareil local',
-        join_title: 'Rejoindre un Espace 🐰',
-        join_badge: 'Partenaire',
-        join_desc: 'Entrez le code partagé par votre partenaire pour vous connecter en temps réel sur téléphone, tablette ou PC.',
-        join_btn: 'Rejoindre',
-        create_title: 'Créer un Nouvel Espace 🥕',
-        create_badge: 'Nouveau',
-        bunny_name_label: 'Nom du Bunny',
-        owner_title_label: 'Titre du Owner',
-        owner_pin_label: 'Code PIN à 4 chiffres (protège tâches et points)',
-        create_btn: 'Créer l’Espace et Obtenir le Code ✨',
-        nav_home: 'Accueil',
-        nav_tasks: 'Tâches',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Carnet',
-        nav_ledger_short: 'Carnet',
-        nav_shop: 'Boutique',
-        nav_shop_short: 'Boutique',
-        nav_settings: 'Réglages',
-        home_activity_heading: 'Activité récente',
-        home_partner_heading: 'Votre partenaire',
-        tasks_page_title: 'Tâches Bunny ✅',
-        ledger_page_title: 'Carnet de Carottes 🥕',
-        ledger_page_sub: 'Chaque bond, douceur et récompense noté',
-        shop_page_title: 'Boutique Bunny 🎀',
-        shop_page_sub: 'Dépensez vos BunnyPoints en douceurs',
-        shop_avail_balance: 'Solde disponible',
-        settings_page_title: 'Réglages Bunny ✨',
-        settings_page_sub: 'Espace partagé, notifications, Mode Owner et thème',
-        settings_theme_title: 'Thème Pastel',
-        settings_theme_btn: 'Changer le thème',
-        settings_lang_title: 'Langue',
-        settings_lang_sub: 'Choisissez la langue d’affichage',
-        chat_placeholder: 'Écrivez un message mignon...',
-        chat_send: 'Envoyer 💌',
-        redeem_btn: 'Échanger',
-        bunny_only: 'Bunny uniquement',
-        complete_btn: '✓ Terminer',
-        attach_proof_btn: '📷 Joindre Preuve',
-        under_revision: '⏳ En révision',
-        review_proof_btn: '⏳ Vérifier',
-        reset_again_btn: '🔄 Réinitialiser'
-      },
-      de: {
-        welcome_subtitle: 'Geteilte Belohnungen, Aufgaben & Karotten-Tracker für Paare',
-        sync_connecting: 'Verbinden...',
-        sync_ready: 'Echtzeit-Cloud-Sync bereit',
-        sync_local: 'Lokaler Gerätemodus',
-        join_title: 'Einem Raum beitreten 🐰',
-        join_badge: 'Partner',
-        join_desc: 'Gib den Raumcode deines Partners ein, um euch in Echtzeit auf Handy, Tablet oder PC zu verbinden.',
-        join_btn: 'Beitreten',
-        create_title: 'Neuen Raum erstellen 🥕',
-        create_badge: 'Neu',
-        bunny_name_label: 'Bunny-Name',
-        owner_title_label: 'Owner-Titel',
-        owner_pin_label: '4-stellige Owner-PIN (schützt Aufgaben & Punkte)',
-        create_btn: 'Raum erstellen & Code erhalten ✨',
-        nav_home: 'Start',
-        nav_tasks: 'Aufgaben',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Verlauf',
-        nav_ledger_short: 'Verlauf',
-        nav_shop: 'Shop',
-        nav_shop_short: 'Shop',
-        nav_settings: 'Einstellungen',
-        home_activity_heading: 'Letzte Aktivitäten',
-        home_partner_heading: 'Dein Partner',
-        tasks_page_title: 'Bunny Aufgaben ✅',
-        ledger_page_title: 'Karotten-Verlauf 🥕',
-        ledger_page_sub: 'Jeder Erfolg und jede Belohnung erfasst',
-        shop_page_title: 'Bunny Shop 🎀',
-        shop_page_sub: 'Tausche BunnyPoints gegen Belohnungen',
-        shop_avail_balance: 'Verfügbares Guthaben',
-        settings_page_title: 'Bunny Einstellungen ✨',
-        settings_page_sub: 'Geteilter Raum, Benachrichtigungen, Owner-Modus & Design',
-        settings_theme_title: 'Pastell-Designmodus',
-        settings_theme_btn: 'Design wechseln',
-        settings_lang_title: 'Sprache',
-        settings_lang_sub: 'Anzeigesprache auswählen',
-        chat_placeholder: 'Schreibe eine süße Nachricht...',
-        chat_send: 'Senden 💌',
-        redeem_btn: 'Einlösen',
-        bunny_only: 'Nur Bunny',
-        complete_btn: '✓ Erledigt',
-        attach_proof_btn: '📷 Nachweis anhängen',
-        under_revision: '⏳ In Prüfung',
-        review_proof_btn: '⏳ Prüfen',
-        reset_again_btn: '🔄 Zurücksetzen'
-      },
-      it: {
-        welcome_subtitle: 'Ricompense condivise, attività e carote per coppie',
-        sync_connecting: 'Connessione...',
-        sync_ready: 'Sincronizzazione cloud pronta',
-        sync_local: 'Modalità dispositivo locale',
-        join_title: 'Unisciti a uno Spazio 🐰',
-        join_badge: 'Partner',
-        join_desc: 'Inserisci il Codice Stanza condiviso dal tuo partner per collegarvi in tempo reale su telefono, tablet o PC.',
-        join_btn: 'Entra',
-        create_title: 'Crea un Nuovo Spazio 🥕',
-        create_badge: 'Nuovo',
-        bunny_name_label: 'Nome Bunny',
-        owner_title_label: 'Titolo Owner',
-        owner_pin_label: 'PIN Owner a 4 cifre (protegge attività e punti)',
-        create_btn: 'Crea Spazio e Ottieni Codice ✨',
-        nav_home: 'Home',
-        nav_tasks: 'Attività',
-        nav_chat: 'Bunny Chat',
-        nav_chat_short: 'Chat',
-        nav_ledger: 'Registro',
-        nav_ledger_short: 'Registro',
-        nav_shop: 'Negozio',
-        nav_shop_short: 'Negozio',
-        nav_settings: 'Impostazioni',
-        home_activity_heading: 'Attività recente',
-        home_partner_heading: 'Il tuo partner',
-        tasks_page_title: 'Attività Bunny ✅',
-        ledger_page_title: 'Registro Carote 🥕',
-        ledger_page_sub: 'Ogni salto e premio registrato',
-        shop_page_title: 'Negozio Bunny 🎀',
-        shop_page_sub: 'Usa i BunnyPoints per i premi',
-        shop_avail_balance: 'Saldo disponibile',
-        settings_page_title: 'Impostazioni Bunny ✨',
-        settings_page_sub: 'Spazio condiviso, notifiche, Modalità Owner e tema',
-        settings_theme_title: 'Tema Pastello',
-        settings_theme_btn: 'Cambia tema',
-        settings_lang_title: 'Lingua',
-        settings_lang_sub: 'Scegli la lingua di visualizzazione',
-        chat_placeholder: 'Scrivi un messaggio dolce...',
-        chat_send: 'Invia 💌',
-        redeem_btn: 'Riscatta',
-        bunny_only: 'Solo Bunny',
-        complete_btn: '✓ Completa',
-        attach_proof_btn: '📷 Allega Prova',
-        under_revision: '⏳ In revisione',
-        review_proof_btn: '⏳ Controlla',
-        reset_again_btn: '🔄 Ripristina'
-      },
-      ja: {
-        welcome_subtitle: 'カップルのための共有ごほうび＆タスク管理',
-        sync_connecting: '接続中...',
-        sync_ready: 'リアルタイム同期の準備完了',
-        sync_local: 'ローカルデバイスモード',
-        join_title: '既存のスペースに参加 🐰',
-        join_badge: 'パートナー',
-        join_desc: 'パートナーから共有されたルームコードを入力して、スマホやPCでリアルタイムに接続します。',
-        join_btn: '参加',
-        create_title: '新しいスペースを作成 🥕',
-        create_badge: '新規',
-        bunny_name_label: 'バニーの名前',
-        owner_title_label: 'オーナーの呼び名',
-        owner_pin_label: '4桁のオーナーPIN（タスクとポイントを保護）',
-        create_btn: 'スペースを作成してコードを取得 ✨',
-        nav_home: 'ホーム',
-        nav_tasks: 'タスク',
-        nav_chat: 'チャット',
-        nav_chat_short: 'チャット',
-        nav_ledger: '履歴',
-        nav_ledger_short: '履歴',
-        nav_shop: 'ショップ',
-        nav_shop_short: 'ショップ',
-        nav_settings: '設定',
-        home_activity_heading: '最近のアクティビティ',
-        home_partner_heading: 'パートナー',
-        tasks_page_title: 'バニータスク ✅',
-        ledger_page_title: 'キャロット履歴 🥕',
-        ledger_page_sub: '獲得と交換のすべての記録',
-        shop_page_title: 'バニーショップ 🎀',
-        shop_page_sub: 'BunnyPointsをごほうびと交換',
-        shop_avail_balance: '利用可能残高',
-        settings_page_title: 'バニー設定 ✨',
-        settings_page_sub: '共有スペース、通知、オーナーモード、テーマ',
-        settings_theme_title: 'パステルテーマ',
-        settings_theme_btn: 'テーマ切替',
-        settings_lang_title: '言語',
-        settings_lang_sub: '表示言語を選択',
-        chat_placeholder: 'かわいいメッセージを入力...',
-        chat_send: '送信 💌',
-        redeem_btn: '交換する',
-        bunny_only: 'バニー専用',
-        complete_btn: '✓ 完了',
-        attach_proof_btn: '📷 証拠を添付',
-        under_revision: '⏳ 確認待ち',
-        review_proof_btn: '⏳ 確認する',
-        reset_again_btn: '🔄 リセット'
-      },
-      ko: {
-        welcome_subtitle: '커플을 위한 공유 보상, 할 일 & 당근 트래커',
-        sync_connecting: '연결 중...',
-        sync_ready: '실시간 클라우드 동기화 준비됨',
-        sync_local: '로컬 기기 모드',
-        join_title: '기존 스페이스 참여 🐰',
-        join_badge: '파트너',
-        join_desc: '파트너가 공유한 방 코드를 입력해 휴대폰, 태블릿, PC에서 실시간으로 연결하세요.',
-        join_btn: '참여',
-        create_title: '새 스페이스 만들기 🥕',
-        create_badge: '신규',
-        bunny_name_label: '버니 이름',
-        owner_title_label: '오너 호칭',
-        owner_pin_label: '4자리 오너 PIN (할 일 및 포인트 보호)',
-        create_btn: '스페이스 만들고 코드 받기 ✨',
-        nav_home: '홈',
-        nav_tasks: '할 일',
-        nav_chat: '버니 챗',
-        nav_chat_short: '채팅',
-        nav_ledger: '내역',
-        nav_ledger_short: '내역',
-        nav_shop: '상점',
-        nav_shop_short: '상점',
-        nav_settings: '설정',
-        home_activity_heading: '최근 활동',
-        home_partner_heading: '내 파트너',
-        tasks_page_title: '버니 할 일 ✅',
-        ledger_page_title: '당근 내역 🥕',
-        ledger_page_sub: '모든 적립과 사용 기록',
-        shop_page_title: '버니 상점 🎀',
-        shop_page_sub: 'BunnyPoints로 보상 교환하기',
-        shop_avail_balance: '사용 가능 포인트',
-        settings_page_title: '버니 설정 ✨',
-        settings_page_sub: '공유 스페이스, 알림, 오너 모드 및 테마',
-        settings_theme_title: '파스텔 테마 모드',
-        settings_theme_btn: '테마 전환',
-        settings_lang_title: '언어',
-        settings_lang_sub: '표시 언어를 선택하세요',
-        chat_placeholder: '귀여운 메시지를 입력하세요...',
-        chat_send: '보내기 💌',
-        redeem_btn: '교환',
-        bunny_only: '버니 전용',
-        complete_btn: '✓ 완료',
-        attach_proof_btn: '📷 인증 첨부',
-        under_revision: '⏳ 검토 중',
-        review_proof_btn: '⏳ 검토하기',
-        reset_again_btn: '🔄 초기화'
-      }
-    };
-
-    let currentLang = localStorage.getItem('bunnyPoints_lang') || 'en';
-    if (!TRANSLATIONS[currentLang]) currentLang = 'en';
-
-    function t(key) {
-      return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
-    }
-
-    function applyTranslations() {
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (key && TRANSLATIONS[currentLang]?.[key]) {
-          el.textContent = TRANSLATIONS[currentLang][key];
-        }
-      });
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (key && TRANSLATIONS[currentLang]?.[key]) {
-          el.setAttribute('placeholder', TRANSLATIONS[currentLang][key]);
-        }
-      });
-      const wSel = document.getElementById('welcomeLangSelect');
-      if (wSel) wSel.value = currentLang;
-      const sSel = document.getElementById('settingsLangSelect');
-      if (sSel) sSel.value = currentLang;
-    }
-
-    function setLanguage(lang) {
-      if (!TRANSLATIONS[lang]) return;
-      currentLang = lang;
-      try {
-        localStorage.setItem('bunnyPoints_lang', lang);
-      } catch (e) {}
-      applyTranslations();
-      if (activeRoomCode) {
-        renderAll();
-      }
     }
 
     // Default Space Data Structure
@@ -2216,7 +1744,6 @@
     async function initApp() {
       const dot = document.getElementById('welcomeSyncDot');
       const label = document.getElementById('welcomeSyncLabel');
-      applyTranslations();
       updateNotifPermissionLabel();
       getServiceWorkerRegistration();
 
@@ -2236,16 +1763,16 @@
 
           isCloudReady = Boolean(currentUser && db);
           dot.className = 'w-2 h-2 rounded-full bg-[#5EB589]';
-          label.textContent = t('sync_ready');
+          label.textContent = 'Real-Time Cloud Sync Ready';
         } catch (err) {
           console.warn('Firebase auth/init warning:', err);
           isCloudReady = false;
           dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
-          label.textContent = t('sync_local');
+          label.textContent = 'Local Device Mode (Add Firebase Config to Sync)';
         }
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
-        label.textContent = t('sync_local');
+        label.textContent = 'Local Device Mode (Paste Firebase Config to Sync)';
       }
 
       const params = new URLSearchParams(window.location.search);
@@ -3417,7 +2944,6 @@ async function sendPresenceHeartbeat(isLeaving = false) {
     // =========================================================================
 
     function renderAll() {
-      applyTranslations();
       // 1. Dynamic Top Greeting (Mobile + Desktop)
       const greetingHtml = isOwnerMode
         ? `Hello, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">${escapeHtml(state.partnerName)}</span>`
@@ -3787,7 +3313,7 @@ async function sendPresenceHeartbeat(isLeaving = false) {
                   ? 'bg-[#FFD6E5] text-[#5A434B] shadow-xs'
                   : 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
               }">
-              ${t.requireProof ? t('attach_proof_btn') : t('complete_btn')}
+              ${t.requireProof ? '📷 Attach Proof' : '✓ Complete'}
             </button>`;
         }
       } else if (t.status === 'review') {
@@ -3871,14 +3397,14 @@ async function sendPresenceHeartbeat(isLeaving = false) {
 function renderRewardCard(r, showDelete) {
       const canAfford = state.points >= r.cost;
       const actionButtonHtml = isOwnerMode
-        ? `<span class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold opacity-75">${t('bunny_only')}</span>`
+        ? `<span class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold opacity-75">Bunny only</span>`
         : `<button onclick="redeemReward(${r.id})"
             class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer ${
               canAfford
                 ? 'bg-[#D4F0E0] text-[#3F6350] shadow-xs'
                 : 'surface-soft opacity-60'
             }">
-            ${t('redeem_btn')}
+            Redeem
           </button>`;
 
       return `
@@ -3942,7 +3468,6 @@ function renderRewardCard(r, showDelete) {
     }
 
     Object.assign(window, {
-      setLanguage,
       handleWelcomeCreate,
       handleWelcomeJoin,
       leaveSpaceToWelcome,
