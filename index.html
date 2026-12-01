@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFF0F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BunnyPoints" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>BunnyPoints ✨ Cute Rewards Tracker</title>
   <!-- Google Fonts: Quicksand for soft, rounded bubbly typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,7 +218,7 @@
             </p>
           </div>
           <div class="flex gap-2 pt-2">
-            <input id="welcomeJoinCodeInput" type="text" placeholder="BUNNY-1234"
+            <input autocomplete="off" id="welcomeJoinCodeInput" type="text" placeholder="BUNNY-1234"
               class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             <button onclick="handleWelcomeJoin()"
               class="px-5 py-2.5 rounded-2xl bg-[#E6D9FF] hover:bg-[#dac8ff] text-[#4C3D6B] font-bold text-sm shrink-0 active:scale-95 transition cursor-pointer">
@@ -231,19 +237,19 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
-              <input id="welcomeBunnyNameInput" type="text" value="BunBun" placeholder="BunBun"
+              <input autocomplete="off" id="welcomeBunnyNameInput" type="text" value="BunBun" placeholder="BunBun"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
             <div>
               <label class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
-              <input id="welcomeOwnerTitleInput" type="text" value="Owner" placeholder="Owner"
+              <input autocomplete="off" id="welcomeOwnerTitleInput" type="text" value="Owner" placeholder="Owner"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN (protects tasks & points)</label>
-            <input id="welcomeOwnerPinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="1234"
+            <input autocomplete="one-time-code" id="welcomeOwnerPinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="1234"
               class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
           </div>
 
@@ -677,8 +683,8 @@
           </div>
 
           <!-- Message Input Bar -->
-          <form onsubmit="event.preventDefault(); sendChatMessage();" class="flex items-center gap-2">
-            <input id="chatMessageInput" type="text" maxlength="400" placeholder="Write a cute message..."
+          <form autocomplete="off" onsubmit="event.preventDefault(); sendChatMessage();" class="flex items-center gap-2">
+            <input autocomplete="off" id="chatMessageInput" type="text" maxlength="400" placeholder="Write a cute message..."
               class="flex-1 px-4 py-3 rounded-full surface-card font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             <button type="submit"
               class="px-5 py-3 rounded-full bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-95 transition cursor-pointer shrink-0">
@@ -758,6 +764,49 @@
                   </button>
                 </div>
                 <p class="text-[11px] md:text-xs opacity-70">Sends live alerts when tasks are completed, scheduled task times arrive (in each person's local time!), rewards are redeemed, or points change.</p>
+              </div>
+
+              <!-- Push Notification Preferences (Role-Specific: Bunny or Owner) -->
+              <div class="surface-card rounded-[24px] p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div id="pushNotifCardTitle" class="font-bold text-sm md:text-base">Push Notifications 🔔</div>
+                    <div id="pushNotifCardSubtitle" class="text-xs opacity-70">Choose which updates reach this device</div>
+                  </div>
+                  <button type="button" id="pushNotifToggleBtn" role="switch" aria-checked="false" onclick="toggleRolePushNotifications()"
+                    class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+                    <span id="pushNotifToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
+                  </button>
+                </div>
+                <div id="pushNotifConfigBody" class="space-y-3 pt-1 border-t border-[#F9DCE6]/60">
+                  <p class="text-[11px] opacity-75 leading-relaxed">Push alerts are sent to devices subscribed to this role, even when BunnyPoints is closed. Enable system alerts above on every phone or browser you want to receive them on.</p>
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-bold opacity-80">Notify this device when:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                      <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="pushPrefTasks" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
+                        <span id="pushPrefTasksLabel" class="font-semibold text-[11px]">Tasks completed / reviewed</span>
+                      </label>
+                      <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="pushPrefAddedTasks" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
+                        <span class="font-semibold text-[11px]">New tasks added</span>
+                      </label>
+                      <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="pushPrefPoints" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
+                        <span class="font-semibold text-[11px]">Rewards & penalties (+/- pts)</span>
+                      </label>
+                      <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="pushPrefRedeems" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
+                        <span class="font-semibold text-[11px]">Bunny shop redeems</span>
+                      </label>
+                      <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer sm:col-span-2">
+                        <input type="checkbox" id="pushPrefChat" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
+                        <span class="font-semibold text-[11px]">New Bunny Chat messages</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="text-[10px] opacity-65 leading-relaxed">Each device must enable notifications separately. On iPhone/iPad, add the site to the Home Screen first (iOS/iPadOS 16.4+).</div>
+                </div>
               </div>
 
               <!-- Shared Room Invite Card -->
@@ -845,25 +894,25 @@
 
                 <div>
                   <label class="block text-xs font-bold mb-1.5 opacity-80">Bunny Name</label>
-                  <input id="settingsUserNameInput" type="text" placeholder="e.g. BunBun"
+                  <input autocomplete="off" id="settingsUserNameInput" type="text" placeholder="e.g. BunBun"
                     class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold mb-1.5 opacity-80">Owner Title (Greeting Name)</label>
-                  <input id="settingsPartnerNameInput" type="text" placeholder="e.g. Owner"
+                  <input autocomplete="off" id="settingsPartnerNameInput" type="text" placeholder="e.g. Owner"
                     class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold mb-1.5 opacity-80">Owner Subtitle</label>
-                  <input id="settingsPartnerRoleInput" type="text" placeholder="e.g. Caretaker"
+                  <input autocomplete="off" id="settingsPartnerRoleInput" type="text" placeholder="e.g. Caretaker"
                     class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
                 </div>
 
                 <div>
                   <label class="block text-xs font-bold mb-1.5 opacity-80">4-Digit Owner PIN</label>
-                  <input id="settingsOwnerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="1234"
+                  <input autocomplete="one-time-code" id="settingsOwnerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="1234"
                     class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
                 </div>
 
@@ -990,13 +1039,13 @@
 
       <div>
         <label class="block text-xs font-bold mb-1 opacity-80">Amount</label>
-        <input id="pointsAmountInput" type="number" min="1" value="15"
+        <input autocomplete="off" id="pointsAmountInput" type="number" min="1" value="15"
           class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
       </div>
 
       <div>
         <label class="block text-xs font-bold mb-1 opacity-80">Note / Reason</label>
-        <input id="pointsReasonInput" type="text" placeholder="e.g. Finished chores, Extra cute today!"
+        <input autocomplete="off" id="pointsReasonInput" type="text" placeholder="e.g. Finished chores, Extra cute today!"
           class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
       </div>
 
@@ -1018,19 +1067,19 @@
       <div class="grid grid-cols-4 gap-2">
         <div class="col-span-1">
           <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
-          <input id="rewardEmojiInput" type="text" value="🍓" maxlength="2"
+          <input autocomplete="off" id="rewardEmojiInput" type="text" value="🍓" maxlength="2"
             class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
         </div>
         <div class="col-span-3">
           <label class="block text-xs font-bold mb-1 opacity-80">Reward Title</label>
-          <input id="rewardTitleInput" type="text" placeholder="e.g. Strawberry Matcha"
+          <input autocomplete="off" id="rewardTitleInput" type="text" placeholder="e.g. Strawberry Matcha"
             class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold mb-1 opacity-80">Cost (BunnyPoints)</label>
-        <input id="rewardCostInput" type="number" min="1" value="50"
+        <input autocomplete="off" id="rewardCostInput" type="number" min="1" value="50"
           class="w-full px-4 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
       </div>
 
@@ -1052,12 +1101,12 @@
       <div class="grid grid-cols-4 gap-2">
         <div class="col-span-1">
           <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
-          <input id="taskEmojiInput" type="text" value="💧" maxlength="2"
+          <input autocomplete="off" id="taskEmojiInput" type="text" value="💧" maxlength="2"
             class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
         </div>
         <div class="col-span-3">
           <label class="block text-xs font-bold mb-1 opacity-80">Task Description</label>
-          <input id="taskTitleInput" type="text" placeholder="e.g. Lunch or Take evening meds"
+          <input autocomplete="off" id="taskTitleInput" type="text" placeholder="e.g. Lunch or Take evening meds"
             class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1065,12 +1114,12 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-xs font-bold mb-1 opacity-80">Reward (+ pts)</label>
-          <input id="taskPointsInput" type="number" min="1" value="15"
+          <input autocomplete="off" id="taskPointsInput" type="number" min="1" value="15"
             class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
         <div>
           <label class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected</label>
-          <input id="taskPenaltyInput" type="number" min="0" value="-5"
+          <input autocomplete="off" id="taskPenaltyInput" type="number" min="0" value="-5"
             class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1082,7 +1131,7 @@
             <div class="text-xs font-bold">Scheduled Time (Optional) ⏰</div>
             <div class="text-[11px] opacity-70">Notifies bunny at that clock time in their local time zone</div>
           </div>
-          <input id="taskScheduledTimeInput" type="time"
+          <input autocomplete="off" id="taskScheduledTimeInput" type="time"
             class="px-2.5 py-1.5 rounded-xl bg-white/85 text-[#5A434B] font-bold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFACC7] shrink-0" />
         </div>
         <div class="flex items-center justify-between">
@@ -1114,7 +1163,7 @@
             <button type="button" onclick="setProofPreset('Photo / Screenshot')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">📷 Photo / Screenshot</button>
             <button type="button" onclick="setProofPreset('5 sec video')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🎥 5 sec video</button>
           </div>
-          <input id="taskProofHintInput" type="text" placeholder="e.g. Photo / Screenshot or 5 sec video"
+          <input autocomplete="off" id="taskProofHintInput" type="text" placeholder="e.g. Photo / Screenshot or 5 sec video"
             class="w-full px-3.5 py-2 rounded-xl bg-white/85 text-[#5A434B] font-semibold text-xs focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1172,7 +1221,7 @@
 
       <div>
         <label class="block text-xs font-bold mb-1 opacity-80">Optional Note for Owner</label>
-        <input id="proofBunnyNoteInput" type="text" placeholder="e.g. All done! 🐰💧"
+        <input autocomplete="off" id="proofBunnyNoteInput" type="text" placeholder="e.g. All done! 🐰💧"
           class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
       </div>
 
@@ -1212,12 +1261,12 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label class="block text-[11px] font-bold mb-1 opacity-80">Accept Reward (+ pts)</label>
-          <input id="reviewAcceptPointsInput" type="number" min="0" value="15"
+          <input autocomplete="off" id="reviewAcceptPointsInput" type="number" min="0" value="15"
             class="w-full px-3 py-2 rounded-xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#98D8B5]" />
         </div>
         <div>
           <label class="block text-[11px] font-bold mb-1 opacity-80">Reject Penalty (- pts)</label>
-          <input id="reviewRejectPenaltyInput" type="number" min="0" value="0"
+          <input autocomplete="off" id="reviewRejectPenaltyInput" type="number" min="0" value="0"
             class="w-full px-3 py-2 rounded-xl surface-soft font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1253,7 +1302,7 @@
 
       <div>
         <label class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN</label>
-        <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+        <input autocomplete="one-time-code" id="pinUnlockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
           class="w-full px-4 py-3 rounded-2xl surface-soft font-bold text-center text-lg tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
       </div>
 
@@ -1307,7 +1356,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
     // FIREBASE CONFIGURATION
@@ -1319,6 +1368,12 @@
       storageBucket: "bunny-points-sa.firebasestorage.app",
       messagingSenderId: "901252887296",
       appId: "1:901252887296:web:67582e9abf2d9b7f1439e5"
+    };
+
+    // Configure these two values after deploying the Cloudflare Worker.
+    const PUSH_CONFIG = {
+      workerUrl: 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev',
+      vapidPublicKey: 'YOUR_VAPID_PUBLIC_KEY'
     };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
@@ -1404,7 +1459,9 @@
       ownerAvatar: '',
       bunnyLastSeen: 0,
       ownerLastSeen: 0,
-      messages: []
+      messages: [],
+      bunnyPushPrefs: { enabled: false, tasks: true, addedTasks: true, points: true, redeems: true, chat: true },
+      ownerPushPrefs: { enabled: false, tasks: true, addedTasks: true, points: true, redeems: true, chat: true }
     };
 
     let db = null;
@@ -1454,6 +1511,29 @@
       } catch (e) {}
     }
 
+    function saveSavedRoleForRoom(roomCode, ownerFlag) {
+      if (!roomCode) return;
+      try {
+        localStorage.setItem(`bunnyPoints_role_${roomCode}`, ownerFlag ? 'owner' : 'bunny');
+      } catch (e) {}
+    }
+
+    function getSavedRoleForRoom(roomCode) {
+      if (!roomCode) return null;
+      try {
+        return localStorage.getItem(`bunnyPoints_role_${roomCode}`);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedRoleForRoom(roomCode) {
+      if (!roomCode) return;
+      try {
+        localStorage.removeItem(`bunnyPoints_role_${roomCode}`);
+      } catch (e) {}
+    }
+
     function loadLocalRoomBackup(roomCode) {
       try {
         const raw = localStorage.getItem(`bunnyPoints_space_${roomCode}`);
@@ -1466,14 +1546,17 @@
 
     function sanitizeRoomData(raw) {
       const parsed = raw || {};
+      const { bunnyEmailPrefs, ownerEmailPrefs, emailJsConfig, ...cleanParsed } = parsed;
       return {
         ...DEFAULT_ROOM_DATA,
-        ...parsed,
+        ...cleanParsed,
         tasks: Array.isArray(parsed.tasks) ? parsed.tasks : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.tasks)),
         rewards: Array.isArray(parsed.rewards) ? parsed.rewards : JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA.rewards)),
         activity: Array.isArray(parsed.activity) ? parsed.activity : [],
         notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
-        messages: Array.isArray(parsed.messages) ? parsed.messages : []
+        messages: Array.isArray(parsed.messages) ? parsed.messages : [],
+        bunnyPushPrefs: { ...DEFAULT_ROOM_DATA.bunnyPushPrefs, ...(parsed.bunnyPushPrefs || {}) },
+        ownerPushPrefs: { ...DEFAULT_ROOM_DATA.ownerPushPrefs, ...(parsed.ownerPushPrefs || {}) }
       };
     }
 
@@ -1521,40 +1604,158 @@
       state.notifications = state.notifications.slice(0, 40);
       return true;
     }
+
+    // =========================================================================
+    // PUSH NOTIFICATIONS (BUNNY & OWNER)
+    // =========================================================================
+
+    function getRolePushPrefsKey(role = null) {
+      const r = role || (isOwnerMode ? 'owner' : 'bunny');
+      return r === 'owner' ? 'ownerPushPrefs' : 'bunnyPushPrefs';
+    }
+
+    function renderPushNotificationSettings() {
+      const roleKey = getRolePushPrefsKey();
+      const prefs = state[roleKey] || { enabled: false, tasks: true, addedTasks: true, points: true, redeems: true, chat: true };
+      const roleLabel = isOwnerMode ? `${state.partnerName} (Owner)` : `${state.userName} (Bunny)`;
+      const titleEl = document.getElementById('pushNotifCardTitle');
+      if (!titleEl) return;
+      document.getElementById('pushNotifCardTitle').textContent = `Push Notifications (${roleLabel}) 🔔`;
+      document.getElementById('pushNotifCardSubtitle').textContent = prefs.enabled
+        ? 'Push alerts enabled for this role on subscribed devices'
+        : 'Off — enable to receive push alerts on this role';
+      const toggleBtn = document.getElementById('pushNotifToggleBtn');
+      const toggleKnob = document.getElementById('pushNotifToggleKnob');
+      toggleBtn.setAttribute('aria-checked', String(Boolean(prefs.enabled)));
+      toggleBtn.classList.toggle('bg-[#98D8B5]', Boolean(prefs.enabled));
+      toggleBtn.classList.toggle('bg-[#E5CED7]', !prefs.enabled);
+      toggleKnob.classList.toggle('translate-x-5', Boolean(prefs.enabled));
+      toggleKnob.classList.toggle('translate-x-0', !prefs.enabled);
+      document.getElementById('pushPrefTasks').checked = prefs.tasks !== false;
+      document.getElementById('pushPrefAddedTasks').checked = prefs.addedTasks !== false;
+      document.getElementById('pushPrefPoints').checked = prefs.points !== false;
+      document.getElementById('pushPrefRedeems').checked = prefs.redeems !== false;
+      document.getElementById('pushPrefChat').checked = prefs.chat !== false;
+      document.getElementById('pushPrefTasksLabel').textContent = isOwnerMode
+        ? 'Tasks completed by Bunny'
+        : 'Tasks approved / rejected';
+    }
+
+    async function toggleRolePushNotifications() {
+      const roleKey = getRolePushPrefsKey();
+      const current = state[roleKey] || {};
+      state[roleKey] = { ...current, enabled: !current.enabled };
+      renderPushNotificationSettings();
+      await saveState();
+      showToast(state[roleKey].enabled ? 'Push alerts enabled for this role 🔔' : 'Push alerts paused for this role');
+    }
+
+    async function saveRolePushPreferences(silent = false) {
+      const roleKey = getRolePushPrefsKey();
+      const current = state[roleKey] || { enabled: false };
+      state[roleKey] = {
+        ...current,
+        tasks: document.getElementById('pushPrefTasks').checked,
+        addedTasks: document.getElementById('pushPrefAddedTasks').checked,
+        points: document.getElementById('pushPrefPoints').checked,
+        redeems: document.getElementById('pushPrefRedeems').checked,
+        chat: document.getElementById('pushPrefChat').checked
+      };
+      await saveState();
+      if (!silent) showToast('Push preferences saved 🔔');
+    }
+
+    function pushEndpointUrl(path) {
+      return `${String(PUSH_CONFIG.workerUrl || '').replace(/\/$/, '')}${path}`;
+    }
+
+    function isPushConfigured() {
+      return /^https:\/\//.test(PUSH_CONFIG.workerUrl) &&
+        !PUSH_CONFIG.workerUrl.includes('YOUR-WORKER') &&
+        PUSH_CONFIG.vapidPublicKey && !PUSH_CONFIG.vapidPublicKey.includes('YOUR_VAPID');
+    }
+
+    function base64UrlToUint8Array(value) {
+      const padding = '='.repeat((4 - value.length % 4) % 4);
+      const base64 = (value + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = atob(base64);
+      return Uint8Array.from(raw, c => c.charCodeAt(0));
+    }
+
+    async function callPushWorker(path, payload) {
+      if (!isPushConfigured()) throw new Error('Push service is not configured yet. Follow the setup guide.');
+      if (!currentUser) throw new Error('Connect to your BunnyPoints room first.');
+      const token = await currentUser.getIdToken();
+      const response = await fetch(pushEndpointUrl(path), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Push service error (${response.status})`);
+      return result;
+    }
+
+    async function subscribeCurrentDeviceToPush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        throw new Error('This browser does not support Web Push.');
+      }
+      if (!activeRoomCode || !currentUser) throw new Error('Join a BunnyPoints room before enabling push.');
+      if (!isPushConfigured()) throw new Error('Add your Cloudflare Worker URL and VAPID public key in PUSH_CONFIG first.');
+      const registration = await getServiceWorkerRegistration();
+      if (!registration) throw new Error('Could not register sw.js. Make sure it is uploaded beside index.html.');
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: base64UrlToUint8Array(PUSH_CONFIG.vapidPublicKey)
+        });
+      }
+      await callPushWorker('/subscribe', {
+        roomCode: activeRoomCode,
+        role: isOwnerMode ? 'owner' : 'bunny',
+        appId,
+        subscription: subscription.toJSON()
+      });
+      return subscription;
+    }
+
+    async function dispatchRolePushNotification(targetRole, category, subject, messageBody) {
+      const prefs = state[getRolePushPrefsKey(targetRole)];
+      const preferenceKey = category === 'scheduled' ? 'tasks' : category;
+      if (!prefs || !prefs.enabled || (preferenceKey && prefs[preferenceKey] === false)) return false;
+      if (!activeRoomCode || !currentUser || !isPushConfigured()) return false;
+      try {
+        await callPushWorker('/notify', {
+          roomCode: activeRoomCode,
+          targetRole,
+          senderRole: isOwnerMode ? 'owner' : 'bunny',
+          appId,
+          category: category || 'general',
+          title: subject,
+          body: messageBody
+        });
+        return true;
+      } catch (err) {
+        console.warn('Push notification delivery failed:', err);
+        return false;
+      }
+    }
+
     let swRegistrationPromise = null;
 
     function getServiceWorkerRegistration() {
       if (!('serviceWorker' in navigator)) return Promise.resolve(null);
       if (swRegistrationPromise) return swRegistrationPromise;
-
-      const swCode = `
-        self.addEventListener('notificationclick', (event) => {
-          event.notification.close();
-          event.waitUntil(
-            clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-              for (const client of clientList) {
-                if ('focus' in client) return client.focus();
-              }
-              if (clients.openWindow) return clients.openWindow(self.registration.scope);
-            })
-          );
-        });
-      `;
-
-      const blob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(blob);
-
-      swRegistrationPromise = navigator.serviceWorker
-        .register(swUrl)
-        .then((reg) => {
-          URL.revokeObjectURL(swUrl);
-          return navigator.serviceWorker.ready.then(() => reg);
-        })
+      const swUrl = new URL('./sw.js', window.location.href);
+      const swScope = new URL('./', window.location.href);
+      swRegistrationPromise = navigator.serviceWorker.register(swUrl, { scope: swScope })
+        .then(() => navigator.serviceWorker.ready)
         .catch((err) => {
           console.warn('Service Worker registration failed:', err);
+          swRegistrationPromise = null;
           return null;
         });
-
       return swRegistrationPromise;
     }
     async function triggerDeviceNotification(title, body) {
@@ -1597,32 +1798,31 @@
       if (freshOnes.length > 0) {
         const newest = freshOnes[0];
         showToast(`${newest.icon} ${newest.title}`);
-        triggerDeviceNotification(newest.title, newest.body);
+        // The Cloudflare Web Push service sends the system notification, including while this page is closed.
       }
     }
 
     async function requestSystemNotificationPermission() {
       if (!('Notification' in window)) {
-        showToast('In-app alerts are active! 🔔');
-        updateNotifPermissionLabel();
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        showToast('System notifications already enabled! 🔔');
+        showToast('This browser does not support system notifications.');
         updateNotifPermissionLabel();
         return;
       }
       try {
-        const perm = await Notification.requestPermission();
+        const permission = Notification.permission === 'granted'
+          ? 'granted'
+          : await Notification.requestPermission();
         updateNotifPermissionLabel();
-        if (perm === 'granted') {
-          showToast('Notifications enabled! 🔔✨');
-          triggerDeviceNotification('BunnyPoints Alerts On 🐰', 'You will get notified for tasks, rewards & points.');
-        } else {
-          showToast('In-app banner alerts will still show! 🔔');
+        if (permission !== 'granted') {
+          showToast('Allow notifications in your browser settings to receive push alerts.');
+          return;
         }
-      } catch (e) {
-        updateNotifPermissionLabel();
+        await subscribeCurrentDeviceToPush();
+        await triggerDeviceNotification('BunnyPoints Push Ready 🐰', 'This device is subscribed to BunnyPoints push alerts.');
+        showToast('This device is subscribed to push alerts! 🔔✨');
+      } catch (err) {
+        console.warn('Push setup failed:', err);
+        showToast(err.message || 'Could not enable push alerts ⚠️');
       }
     }
 
@@ -1632,11 +1832,11 @@
       if (!('Notification' in window)) {
         el.textContent = 'In-app banner alerts active';
       } else if (Notification.permission === 'granted') {
-        el.textContent = 'Browser & in-app alerts enabled 🔔';
+        el.textContent = 'System notifications allowed 🔔';
       } else if (Notification.permission === 'denied') {
         el.textContent = 'Browser blocked — using in-app alerts';
       } else {
-        el.textContent = 'Tap Enable Alerts for phone/browser popups';
+        el.textContent = 'Tap Enable Alerts to subscribe this device';
       }
     }
 
@@ -1722,7 +1922,10 @@
             `Scheduled for ${task.scheduledTime} (your local time) • +${task.points} BunnyPoints`,
             eventKey
           );
-          if (created) addedAny = true;
+          if (created) {
+            addedAny = true;
+            dispatchRolePushNotification('bunny', 'scheduled', `Time for: ${task.emoji} ${task.title}`, `Scheduled for ${task.scheduledTime} (your local time) • +${task.points} BunnyPoints`);
+          }
         }
       }
 
@@ -1780,9 +1983,11 @@
       const savedRoom = normalizeRoomCode(localStorage.getItem('bunnyPoints_activeRoomCode'));
 
       if (urlRoom) {
-        await connectToRoom(urlRoom, false);
+        const savedRole = getSavedRoleForRoom(urlRoom);
+        await connectToRoom(urlRoom, savedRole === 'owner');
       } else if (savedRoom) {
-        await connectToRoom(savedRoom, false);
+        const savedRole = getSavedRoleForRoom(savedRoom);
+        await connectToRoom(savedRoom, savedRole === 'owner');
       } else {
         showWelcomeOverlay();
       }
@@ -1816,6 +2021,7 @@
         userName: bunnyName,
         partnerName: ownerTitle,
         ownerPin: rawPin,
+        ownerUid: currentUser ? currentUser.uid : '',
         createdAt: Date.now()
       };
 
@@ -1876,6 +2082,7 @@
 
       activeRoomCode = roomCode;
       isOwnerMode = startAsOwner;
+      saveSavedRoleForRoom(roomCode, isOwnerMode);
       manualThemeOverride = null;
       seenNotificationIds = new Set();
       isInitialSnapshotLoaded = false;
@@ -1905,6 +2112,10 @@
           const initialSnap = await getDoc(roomRef);
           if (initialSnap.exists()) {
             state = sanitizeRoomData(initialSnap.data());
+            if (!getSavedRoleForRoom(roomCode) && currentUser && state.ownerUid && state.ownerUid === currentUser.uid) {
+              isOwnerMode = true;
+              saveSavedRoleForRoom(roomCode, true);
+            }
             saveLocalRoomBackup(roomCode, state);
             applyEffectiveTheme();
             renderAll();
@@ -1943,7 +2154,12 @@
       if (isCloudReady && currentUser) {
         try {
           const roomRef = getRoomDocRef(activeRoomCode);
-          await updateDoc(roomRef, { ...state });
+          await updateDoc(roomRef, {
+            ...state,
+            bunnyEmailPrefs: deleteField(),
+            ownerEmailPrefs: deleteField(),
+            emailJsConfig: deleteField()
+          });
         } catch (err) {
           try {
             await setDoc(getRoomDocRef(activeRoomCode), { ...state });
@@ -1968,6 +2184,7 @@
         clearInterval(presenceHeartbeatInterval);
         presenceHeartbeatInterval = null;
       }
+      clearSavedRoleForRoom(activeRoomCode);
       activeRoomCode = null;
       isOwnerMode = false;
       manualThemeOverride = null;
@@ -1988,6 +2205,7 @@
     function handleRoleToggle() {
       if (isOwnerMode) {
         isOwnerMode = false;
+        saveSavedRoleForRoom(activeRoomCode, false);
         manualThemeOverride = null;
         applyEffectiveTheme();
         renderAll();
@@ -2004,6 +2222,11 @@
       const expected = String(state.ownerPin || '1234');
       if (entered === expected) {
         isOwnerMode = true;
+        saveSavedRoleForRoom(activeRoomCode, true);
+        if (currentUser && !state.ownerUid) {
+          state.ownerUid = currentUser.uid;
+          saveState();
+        }
         manualThemeOverride = null;
         closeModal('pinModal');
         applyEffectiveTheme();
@@ -2138,6 +2361,7 @@
       document.getElementById('settingsPartnerNameInput').value = state.partnerName;
       document.getElementById('settingsPartnerRoleInput').value = state.partnerRole;
       document.getElementById('settingsOwnerPinInput').value = state.ownerPin || '1234';
+      renderPushNotificationSettings();
     }
 
     // =========================================================================
@@ -2260,12 +2484,14 @@
       });
 
       const timeNote = scheduledTime ? ` at ${scheduledTime}` : '';
+      const addedTaskBody = `${state.partnerName} added a task${timeNote} (+${points} pts)${newTaskRequireProof ? ` • Proof: ${proofHint}` : ''}`;
       pushSharedNotification(
         'bunny',
         '📋',
         `New Task: ${emoji} ${title}`,
-        `${state.partnerName} added a task${timeNote} (+${points} pts)${newTaskRequireProof ? ` • Proof: ${proofHint}` : ''}`
+        addedTaskBody
       );
+      dispatchRolePushNotification('bunny', 'addedTasks', `New Task: ${emoji} ${title}`, addedTaskBody);
 
       closeModal('addTaskModal');
       await saveState();
@@ -2308,12 +2534,14 @@
         task.proofNote = '';
         task.submittedAt = formatNow();
 
+        const doneNoProofBody = `${state.userName} completed "${task.title}" — ready for your review (+${task.points} pts)`;
         pushSharedNotification(
           'owner',
           '✅',
           `${state.userName} completed: ${task.emoji} ${task.title}`,
           `Ready for your review (+${task.points} pts)`
         );
+        dispatchRolePushNotification('owner', 'tasks', `${state.userName} completed: ${task.emoji} ${task.title}`, doneNoProofBody);
 
         await saveState();
         showToast(`Sent "${task.title}" to ${state.partnerName} for review! ⏳`);
@@ -2446,12 +2674,14 @@
       task.submittedAt = formatNow();
 
       const mediaTag = pendingProofMediaType === 'video' ? '🎥 video' : (pendingProofMediaType === 'image' ? '📷 photo' : 'completion');
+      const doneProofBody = `${state.userName} finished "${task.title}" and attached ${mediaTag} proof for review (+${task.points} pts)${note ? ` • Note: "${note}"` : ''}`;
       pushSharedNotification(
         'owner',
         '📷',
         `${state.userName} finished: ${task.emoji} ${task.title}`,
         `Attached ${mediaTag} proof for review (+${task.points} pts)`
       );
+      dispatchRolePushNotification('owner', 'tasks', `${state.userName} finished: ${task.emoji} ${task.title}`, doneProofBody);
 
       closeModal('submitProofModal');
       await saveState();
@@ -2529,12 +2759,14 @@
       task.proofDataUrl = '';
       task.proofMediaType = '';
 
+      const acceptBody = `${state.partnerName} accepted "${task.title}" and rewarded +${awarded} BunnyPoints! New balance: ${state.points} pts.`;
       pushSharedNotification(
         'bunny',
         '🎉',
         `Task Approved: +${awarded} BunnyPoints!`,
         `${state.partnerName} accepted "${task.title}"`
       );
+      dispatchRolePushNotification('bunny', 'tasks', `Task Approved: +${awarded} BunnyPoints!`, acceptBody);
 
       closeModal('reviewTaskModal');
       await saveState();
@@ -2572,12 +2804,15 @@
       task.proofNote = '';
       task.submittedAt = '';
 
+      const rejectTitle = penalty > 0 ? `Task Rejected (-${penalty} pts)` : `Task Needs Redo`;
+      const rejectBody = `${state.partnerName} rejected "${task.title}"${penalty > 0 ? ` and penalized -${penalty} pts (Balance: ${state.points} pts)` : ' — tap to try again'}`;
       pushSharedNotification(
         'bunny',
         '🐾',
-        penalty > 0 ? `Task Rejected (-${penalty} pts)` : `Task Needs Redo`,
-        `${state.partnerName} rejected "${task.title}"${penalty > 0 ? ` and deducted ${penalty} pts` : ' — tap to try again'}`
+        rejectTitle,
+        rejectBody
       );
+      dispatchRolePushNotification('bunny', 'tasks', rejectTitle, rejectBody);
 
       closeModal('reviewTaskModal');
       await saveState();
@@ -2605,12 +2840,15 @@
         time: formatNow()
       });
 
+      const quickTitle = delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`;
+      const quickBody = `${note} • New balance: ${state.points} pts`;
       pushSharedNotification(
         'bunny',
         delta >= 0 ? '🥕' : '💔',
-        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
-        `${note} • New balance: ${state.points} pts`
+        quickTitle,
+        quickBody
       );
+      dispatchRolePushNotification('bunny', 'points', quickTitle, quickBody);
 
       await saveState();
       showToast(`${delta >= 0 ? '+' : ''}${delta} BunnyPoints! 🥕`);
@@ -2660,12 +2898,15 @@
         time: formatNow()
       });
 
+      const modalPtsTitle = delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`;
+      const modalPtsBody = `${note} • Balance: ${state.points} pts`;
       pushSharedNotification(
         'bunny',
         delta >= 0 ? '🥕' : '💔',
-        delta >= 0 ? `+${delta} BunnyPoints from ${state.partnerName}!` : `${delta} BunnyPoints from ${state.partnerName}`,
-        `${note} • Balance: ${state.points} pts`
+        modalPtsTitle,
+        modalPtsBody
       );
+      dispatchRolePushNotification('bunny', 'points', modalPtsTitle, modalPtsBody);
 
       closeModal('pointsModal');
       await saveState();
@@ -2695,12 +2936,15 @@
         time: formatNow()
       });
 
+      const redeemTitle = `${state.userName} redeemed: ${reward.emoji} ${reward.title}`;
+      const redeemBody = `Spent ${reward.cost} BunnyPoints • ${state.points} pts remaining`;
       pushSharedNotification(
         'owner',
         '🎁',
-        `${state.userName} redeemed: ${reward.emoji} ${reward.title}`,
-        `Spent ${reward.cost} BunnyPoints • ${state.points} pts remaining`
+        redeemTitle,
+        redeemBody
       );
+      dispatchRolePushNotification('owner', 'redeems', redeemTitle, redeemBody);
 
       await saveState();
       showToast(`Redeemed ${reward.title}! 🎉`);
@@ -2857,6 +3101,14 @@
       // Keep latest 70 messages so the Firestore document stays tiny (< 25 KB)
       state.messages = state.messages.slice(-70);
       state[isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen'] = Date.now();
+
+      const recipientRole = isOwnerMode ? 'bunny' : 'owner';
+      dispatchRolePushNotification(
+        recipientRole,
+        'chat',
+        `New message from ${senderName} 💬`,
+        `${senderName}: "${text}"`
+      );
 
       input.value = '';
       markChatRead();
@@ -3040,6 +3292,7 @@ async function sendPresenceHeartbeat(isLeaving = false) {
       document.getElementById('settingsRoleToggleBtn').textContent = isOwnerMode ? 'Lock Bunny Mode' : 'Unlock Owner';
       document.getElementById('ownerRoomEditCard').classList.toggle('hidden', !isOwnerMode);
       document.getElementById('ownerResetCard').classList.toggle('hidden', !isOwnerMode);
+      renderPushNotificationSettings();
 
       // 5. Tasks Badges & Lists
       const reviewTasks = state.tasks.filter(t => t.status === 'review');
@@ -3514,6 +3767,8 @@ function renderRewardCard(r, showDelete) {
       clearChatHistory,
       handleProfileAvatarUpload,
       removeCurrentProfileAvatar,
+      toggleRolePushNotifications,
+      saveRolePushPreferences,
     });
 
       document.addEventListener('visibilitychange', () => {
@@ -3527,6 +3782,10 @@ function renderRewardCard(r, showDelete) {
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('form').forEach(f => f.setAttribute('autocomplete', 'off'));
+      document.querySelectorAll('input:not([type="file"])').forEach(inp => {
+        inp.setAttribute('autocomplete', inp.type === 'password' ? 'one-time-code' : 'off');
+      });
       if (typeof getServiceWorkerRegistration === 'function') {
         getServiceWorkerRegistration();
       }
