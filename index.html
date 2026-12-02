@@ -77,8 +77,8 @@
       --accent-primary: #FFD6E5;
       --accent-primary-hover: #FFC2D8;
       --accent-primary-text: #5A434B;
-      --accent-secondary: #D4F0E0;
-      --accent-secondary-text: #3F6350;
+      --accent-secondary: #FCE4EC;
+      --accent-secondary-text: #7A3B52;
       --accent-highlight: #E07A9E;
       --hero-grad-start: #FFD6E5;
       --hero-grad-end: #FFB8D2;
@@ -100,8 +100,8 @@
       --accent-primary: #D982A6;
       --accent-primary-hover: #E392B4;
       --accent-primary-text: #FFFFFF;
-      --accent-secondary: #3D5E52;
-      --accent-secondary-text: #D4F0E0;
+      --accent-secondary: #4D354B;
+      --accent-secondary-text: #FAD4E4;
       --accent-highlight: #F6B2CC;
       --hero-grad-start: #D982A6;
       --hero-grad-end: #B5658B;
@@ -111,7 +111,7 @@
       --shadow-soft: 0 10px 28px -5px rgba(15, 10, 22, 0.45);
     }
 
-    /* Tema 2 - Neutro / Sin género: Salvia y Lavanda suave (Día) */
+    /* Tema 2 - Neutro / Sin género: Salvia suave (Día) */
     body[data-palette="neutral"][data-mode="light"] {
       --bg-main: #F7FAF8;
       --bg-surface: #FFFFFF;
@@ -123,8 +123,8 @@
       --accent-primary: #CBE4D6;
       --accent-primary-hover: #B8DAC7;
       --accent-primary-text: #2F453D;
-      --accent-secondary: #E3DCF7;
-      --accent-secondary-text: #473E66;
+      --accent-secondary: #DCEEE5;
+      --accent-secondary-text: #2F4F43;
       --accent-highlight: #588B76;
       --hero-grad-start: #CBE4D6;
       --hero-grad-end: #B2D4C5;
@@ -134,7 +134,7 @@
       --shadow-soft: 0 10px 25px -5px rgba(88, 139, 118, 0.15);
     }
 
-    /* Tema 2 - Neutro / Sin género: Bosque suave y Lavanda (Noche) */
+    /* Tema 2 - Neutro / Sin género: Bosque suave (Noche) */
     body[data-palette="neutral"][data-mode="dark"] {
       --bg-main: #1F2625;
       --bg-surface: #283230;
@@ -146,8 +146,8 @@
       --accent-primary: #6FA38E;
       --accent-primary-hover: #7EB39E;
       --accent-primary-text: #FFFFFF;
-      --accent-secondary: #484263;
-      --accent-secondary-text: #E2DCFA;
+      --accent-secondary: #384D47;
+      --accent-secondary-text: #CFE8DF;
       --accent-highlight: #9ED4BE;
       --hero-grad-start: #5B8C78;
       --hero-grad-end: #477060;
@@ -249,6 +249,14 @@
     .themed-secondary-btn {
       background-color: var(--accent-secondary);
       color: var(--accent-secondary-text);
+    }
+
+    .themed-toggle-off {
+      background-color: var(--border-soft);
+    }
+
+    .themed-toggle-on {
+      background-color: var(--accent-highlight);
     }
 
     .themed-highlight-text {
@@ -353,7 +361,7 @@
           </svg>
         </div>
         <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints Ი⑅𐑼</h1>
-        <p class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for dynamics</p>
+        <p id="welcomeSubtitleText" class="text-xs md:text-sm opacity-75">Tasks &amp; rewards for dynamics</p>        
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-soft text-[11px] font-bold">
           <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
           <span id="welcomeSyncLabel">Connecting...</span>
@@ -450,7 +458,7 @@
               </svg>
               <span>Tasks</span>
             </div>
-            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
+            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-accent-btn text-[11px] font-bold flex items-center justify-center">
               0
             </span>
           </button>
@@ -463,7 +471,7 @@
               </svg>
               <span>Chat</span>
             </div>
-            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
+            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-accent-btn text-[11px] font-bold flex items-center justify-center">
               0
             </span>
           </button>
@@ -498,7 +506,7 @@
           </button>
         </nav>
 
-        <div class="pt-2 border-t border-[#F9DCE6]/40 space-y-2.5">
+        <div class="pt-2 border-t border-[var(--border-soft)] space-y-2.5">
           <div class="surface-soft rounded-2xl p-3 space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-bold opacity-75">
               <span>Active Space</span>
@@ -549,7 +557,7 @@
               <button type="button" onclick="openAlertsModal()" aria-label="Notifications"
                 class="w-10 h-10 md:w-11 md:h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative cursor-pointer">
                 <span class="text-base">🔔</span>
-                <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#FF7AA2] border border-white"></span>
+                <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[var(--accent-highlight)] border border-white"></span>
               </button>
 
               <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
@@ -562,7 +570,7 @@
                   <circle cx="13.9" cy="8.4" r="1.8"/>
                   <circle cx="17.2" cy="10.8" r="1.7"/>
                 </svg>
-                <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#D4F0E0] border-2 border-white"></span>
+                <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white"></span>
               </button>
             </div>
           </div>
@@ -586,7 +594,7 @@
 
         <!-- Aviso rapido arriba -->
         <div id="liveAlertBanner" onclick="openAlertsModal()"
-          class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[#FF8FB1] animate-pop">
+          class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[var(--accent-highlight)] animate-pop">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="liveAlertBannerIcon" class="text-base shrink-0">🔔</span>
             <div class="truncate">
@@ -666,7 +674,7 @@
                   <div class="flex items-center gap-2">
                     <h2 class="text-lg font-bold flex items-center gap-1.5">
                       <span>Tasks</span>
-                      <span id="homeTasksCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFCCA8] text-[#5A434B]">0</span>
+                      <span id="homeTasksCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full themed-accent-btn">0</span>
                     </h2>
                     <button type="button" id="homeAddTaskBtn" onclick="openAddTaskModal()"
                       class="hidden themed-secondary-btn text-[11px] font-bold px-2.5 py-1 rounded-full active:scale-95 transition cursor-pointer">
@@ -768,7 +776,7 @@
               <span class="text-base">⏳</span>
               <span id="tasksReviewSummaryText" class="text-xs md:text-sm font-bold">1 task waiting for review</span>
             </div>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFCCA8] text-[#5A434B]">Under Revision</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full themed-accent-btn">Under Revision</span>
           </div>
 
           <div id="fullTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -922,11 +930,11 @@
                     <div id="pushNotifCardSubtitle" class="text-xs opacity-70">Choose which updates reach this device</div>
                   </div>
                   <button type="button" id="pushNotifToggleBtn" role="switch" aria-checked="false" onclick="toggleRolePushNotifications()"
-                    class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+                    class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
                     <span id="pushNotifToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
                   </button>
                 </div>
-                <div id="pushNotifConfigBody" class="space-y-3 pt-1 border-t border-[#F9DCE6]/40">
+                <div id="pushNotifConfigBody" class="space-y-3 pt-1 border-t border-[var(--border-soft)]">
                   <p class="text-[11px] opacity-75 leading-relaxed">Push alerts are sent to devices subscribed to this role, even when BunnyPoints is closed. Enable system alerts above on every phone or browser you want to receive them on.</p>
                   <div class="space-y-1.5">
                     <div class="text-[11px] font-bold opacity-80">Notify this device when:</div>
@@ -1101,7 +1109,7 @@
             <path d="M9 11l3 3L22 4"/>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
           </svg>
-          <span id="navTasksBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
+          <span id="navTasksBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full themed-accent-btn text-[9px] font-bold flex items-center justify-center shadow-xs">
             0
           </span>
         </div>
@@ -1114,7 +1122,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
-          <span id="navChatBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
+          <span id="navChatBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full themed-accent-btn text-[9px] font-bold flex items-center justify-center shadow-xs">
             0
           </span>
         </div>
@@ -1243,14 +1251,14 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-xs font-bold mb-1 opacity-80">Reward (+ pts)</label>
+      <div class="grid grid-cols-2 gap-2.5 items-stretch">
+        <div class="flex flex-col justify-between">
+          <label class="block text-xs font-bold mb-1 opacity-80 leading-snug">Reward (+ pts)</label>
           <input autocomplete="off" id="taskPointsInput" type="number" min="1" value="15"
             class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-bold text-sm focus:outline-none" />
         </div>
-        <div>
-          <label class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected (pts)</label>
+        <div class="flex flex-col justify-between">
+          <label class="block text-xs font-bold mb-1 opacity-80 leading-snug">Penalty if Rejected (pts)</label>
           <input autocomplete="off" id="taskPenaltyInput" type="number" min="0" value="5"
             class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-bold text-sm focus:outline-none" />
         </div>
@@ -1281,12 +1289,12 @@
             <div class="text-[11px] opacity-70">Bunny must attach photo or short video</div>
           </div>
           <button type="button" id="taskRequireProofToggle" role="switch" aria-checked="false" onclick="toggleTaskProofSwitch()"
-            class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+            class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
             <span id="taskRequireProofKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
           </button>
         </div>
 
-        <div id="taskProofHintWrapper" class="hidden pt-1 border-t border-[#F9DCE6]/40 space-y-2">
+        <div id="taskProofHintWrapper" class="hidden pt-1 border-t border-[var(--border-soft)] space-y-2">
           <label class="block text-[11px] font-bold opacity-80">What proof is needed?</label>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="setProofPreset('Photo / Screenshot')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">📷 Photo / Screenshot</button>
@@ -1303,7 +1311,7 @@
           <div class="text-[11px] opacity-70">Easily reset task after approval</div>
         </div>
         <button type="button" id="taskRepeatableToggle" role="switch" aria-checked="true" onclick="toggleTaskRepeatableSwitch()"
-          class="w-12 h-7 rounded-full bg-[#98D8B5] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+          class="w-12 h-7 rounded-full themed-toggle-on p-1 transition-colors flex items-center shrink-0 cursor-pointer">
           <span id="taskRepeatableKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-5"></span>
         </button>
       </div>
