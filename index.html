@@ -9,12 +9,12 @@
   <meta name="apple-mobile-web-app-title" content="BunnyPoints" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>BunnyPoints ✨ Cute Rewards Tracker</title>
-  <!-- Google Fonts: Quicksand for soft, rounded bubbly typography -->
+  <title>BunnyPoints Ი⑅𐑼 Cute Rewards Tracker</title>
+  <!-- Google Fonts: Quicksand para una tipografia regordeta -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS para hacwrlo lindo y rapidin -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -65,7 +65,7 @@
     }
   </script>
   <style>
-    /* Custom Theme Variables for Daylight Pastel & Starlight Pastel (Dark) Modes */
+    /* Temas variables para modo dia (Daylight Pastel) y noche (Starlight Pastel)  */
     :root {
       --bg-main: #FFF9FB;
       --bg-surface: #FFFFFF;
@@ -139,7 +139,7 @@
       box-shadow: var(--shadow-soft);
     }
 
-    /* Subtle custom scrollbar */
+    /* Barra sutil de scroll */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -152,22 +152,22 @@
 </head>
 <body class="min-h-screen pb-28 md:pb-12 select-none relative">
 
-  <!-- Subtle Floating Background Decorations (Stars, Carrots, Paw Prints) -->
+  <!-- Deco flotante de fondo (estrellas, zanganoria, huellitas) -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-55">
-    <!-- Top Right Floating Star -->
+    <!-- Estrella superior der -->
     <svg class="absolute top-14 right-6 md:right-16 w-6 h-6 md:w-8 md:h-8 text-[#FFCCA8] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
     </svg>
-    <!-- Top Left Star (visible on wider screens) -->
+    <!-- Estrella superior izq (visible en pantallas mas grandes q celus -->
     <svg class="hidden md:block absolute top-24 left-12 w-7 h-7 text-[#FFD6E5] animate-float-delayed" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
     </svg>
-    <!-- Mid Left Floating Carrot -->
+    <!-- Zanahoria en el medio izq -->
     <svg class="absolute top-1/3 left-3 md:left-10 w-7 h-7 md:w-9 md:h-9 text-[#FFCCA8] animate-float-delayed opacity-70" viewBox="0 0 24 24" fill="none">
       <path d="M16.5 7.5C18.5 9.5 19.5 13 12 19.5C5.5 13 6.5 9.5 8.5 7.5C10.5 5.5 14.5 5.5 16.5 7.5Z" fill="#FFCCA8"/>
       <path d="M12 6C12 6 10.5 2.5 8 3M12 6C12 6 12 2 12 1.5M12 6C12 6 13.5 2.5 16 3" stroke="#98D8B5" stroke-width="2" stroke-linecap="round"/>
     </svg>
-    <!-- Bottom Right Faint Paw Print -->
+    <!-- Huellita inferior derecha -->
     <svg class="absolute bottom-28 right-5 md:right-14 w-10 h-10 md:w-14 md:h-14 text-[#FFD6E5] opacity-60 rotate-12" viewBox="0 0 24 24" fill="currentColor">
       <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
       <circle cx="6.8" cy="10.5" r="1.8"/>
@@ -175,16 +175,16 @@
       <circle cx="13.8" cy="8.2" r="1.9"/>
       <circle cx="17.2" cy="10.5" r="1.8"/>
     </svg>
-    <!-- Bottom Left Small Star -->
+    <!-- Estrella inferior izq -->
     <svg class="absolute bottom-40 left-5 md:left-16 w-5 h-5 md:w-7 md:h-7 text-[#E6D9FF] animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
     </svg>
   </div>
 
-  <!-- ==================== WELCOME / SPACE SELECTION OVERLAY ==================== -->
+  <!-- BIENVENIDA / SELECCION DE ESPACIO -->
   <div id="welcomeOverlay" class="fixed inset-0 z-40 overflow-y-auto px-5 py-8 md:py-12 flex items-center justify-center" style="background-color: var(--bg-main);">
     <div class="w-full max-w-md md:max-w-3xl space-y-6 relative z-10 animate-pop my-auto">
-      <!-- Cute Bunny Ears Header -->
+      <!-- Header de orejas de conejito -->
       <div class="text-center space-y-2">
         <div class="flex justify-center gap-3 -mb-2">
           <svg class="w-11 h-14 md:w-14 md:h-16 -rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
@@ -196,21 +196,21 @@
             <path d="M30 70C21 70 17 50 20 28C21.5 16 25.5 12 30 12C34.5 12 38.5 16 40 28C43 50 39 70 30 70Z" fill="#FFA6C5"/>
           </svg>
         </div>
-        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints ✨</h1>
-        <p class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for couples</p>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints Ი⑅𐑼</h1>
+        <p class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for dynamics</p>
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-soft text-[11px] font-bold">
           <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
           <span id="welcomeSyncLabel">Connecting...</span>
         </div>
       </div>
 
-      <!-- Responsive 1-col on mobile, 2-col side-by-side on tablet/desktop -->
+      <!-- 1col Funcional en celu, 2col lado a lado en tablet/pc/pantalla grande -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-        <!-- Option 1: Join Existing Space -->
+        <!-- Opcion 1: entrar a un espacio existente -->
         <div class="surface-card rounded-[28px] p-5 md:p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
-              <h2 class="font-bold text-base md:text-lg">Join Existing Space 🐰</h2>
+              <h2 class="font-bold text-base md:text-lg">Join Existing Space ഒ·˚</h2>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E6D9FF] text-[#4C3D6B]">Partner</span>
             </div>
             <p class="text-xs md:text-sm opacity-75 leading-relaxed">
@@ -227,7 +227,7 @@
           </div>
         </div>
 
-        <!-- Option 2: Create a New Bunny Space -->
+        <!-- Opcion 2: Crear un espacio nuevo -->
         <div class="surface-card rounded-[28px] p-5 md:p-6 space-y-3.5">
           <div class="flex items-center justify-between">
             <h2 class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
@@ -237,12 +237,12 @@
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
-              <input autocomplete="off" id="welcomeBunnyNameInput" type="text" value="BunBun" placeholder="BunBun"
+              <input autocomplete="off" id="welcomeBunnyNameInput" type="text" value="" placeholder="BunBun"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
             <div>
               <label class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
-              <input autocomplete="off" id="welcomeOwnerTitleInput" type="text" value="Owner" placeholder="Owner"
+              <input autocomplete="off" id="welcomeOwnerTitleInput" type="text" value="" placeholder="Owner"
                 class="w-full px-3.5 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
             </div>
           </div>
@@ -255,18 +255,18 @@
 
           <button onclick="handleWelcomeCreate()"
             class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
-            Create Space & Get Room Code ✨
+            Create Space & Get Room Code 𑣲ᢉ𐭩
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MAIN RESPONSIVE APP SHELL ==================== -->
+  <!--  MAIN RESPONSIVE APP SHELL -->
   <div id="mainAppContainer" class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 relative z-10 hidden">
     <div class="md:flex md:items-start md:gap-6 lg:gap-8">
 
-      <!-- DESKTOP / TABLET LEFT SIDEBAR RAIL (Hidden on Mobile) -->
+      <!-- Compu / Tablet sidebar izq (Escondida en celu) -->
       <aside class="hidden md:flex md:flex-col md:w-56 lg:w-64 shrink-0 sticky top-8 side-rail rounded-[28px] p-4 space-y-5">
         <!-- Brand Header in Sidebar -->
         <div class="flex items-center gap-3 px-2 pt-1">
@@ -274,12 +274,12 @@
             🐰
           </div>
           <div class="min-w-0">
-            <div class="font-bold text-base leading-tight truncate">BunnyPoints ✨</div>
+            <div class="font-bold text-base leading-tight truncate">BunnyPoints Ი⑅𐑼</div>
             <div class="text-[11px] opacity-70 truncate">Rewards & Tasks</div>
           </div>
         </div>
 
-        <!-- Vertical Navigation Links -->
+        <!-- Links de navegacion verticales -->
         <nav class="space-y-1.5">
           <button onclick="switchTab('home')" id="side-nav-home"
             class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFD6E5]/55 text-[#E07A9E] font-bold text-sm transition cursor-pointer">
@@ -310,7 +310,7 @@
               <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>
-              <span>Bunny Chat</span>
+              <span>Chat</span>
             </div>
             <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
               0
@@ -334,7 +334,7 @@
               <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
               <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
             </svg>
-            <span>Bunny Shop</span>
+            <span>Owner's Shop</span>
           </button>
 
           <button onclick="switchTab('settings')" id="side-nav-settings"
@@ -347,7 +347,7 @@
           </button>
         </nav>
 
-        <!-- Quick Space Info Card inside Sidebar -->
+        <!-- Info corta del espacio en la sidebar -->
         <div class="pt-2 border-t border-[#F9DCE6]/70 space-y-2.5">
           <div class="surface-soft rounded-2xl p-3 space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-bold opacity-75">
@@ -362,12 +362,12 @@
         </div>
       </aside>
 
-      <!-- MAIN CONTENT COLUMN -->
+      <!-- Columna de contenido principal -->
       <div class="flex-1 min-w-0">
 
         <!-- Top Header Bar -->
         <header class="flex items-center justify-between gap-2 mb-4 md:mb-6">
-          <!-- Left side on Desktop: Dynamic Greeting directly in top bar -->
+          <!-- Lado izq en compu: Saludo dinsmico directsmente en la barra de arriba -->
           <div class="hidden md:flex items-center gap-3 min-w-0">
             <h1 onclick="handleGreetingClick()" class="text-2xl lg:text-3xl font-bold tracking-tight cursor-pointer flex items-center gap-2 group truncate">
               <span id="desktopGreetingContainer">Hi, <span class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">BunBun</span></span>
@@ -377,24 +377,24 @@
             </h1>
           </div>
 
-          <!-- Right/Full Action Cluster -->
+          <!-- Der/Full Action Cluster -->
           <div class="flex items-center justify-between md:justify-end gap-2.5 w-full md:w-auto">
-            <!-- Theme Toggle Button (Daylight / Starlight Pastel) -->
+            <!-- Boton de tema (Daylight / Starlight Pastel) -->
             <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Pastel Theme"
               class="w-11 h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform shrink-0 cursor-pointer">
-              <!-- Moon Icon (shown in Daylight mode) -->
+              <!-- Icono de luna (se ve en Daylight mode) -->
               <svg id="moonIcon" class="w-5 h-5 text-[#E07A9E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
                 <path d="M19 3v4M21 5h-4" stroke="#FFCCA8"/>
               </svg>
-              <!-- Sun Icon (shown in Starlight mode) -->
+              <!-- Icono de sol (se ve en Starlight mode) -->
               <svg id="sunIcon" class="w-5 h-5 text-[#FFCCA8] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="4"/>
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
               </svg>
             </button>
 
-            <!-- Role Lock / Switch Pill (Bunny Mode vs Owner Mode) -->
+            <!-- Bloqueador de roles / espacio de cambio (Bunny Mode vs Owner Mode) -->
             <button id="headerRoleBtn" onclick="handleRoleToggle()"
               class="px-3.5 md:px-4 py-2 rounded-full surface-card text-xs md:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition-transform cursor-pointer">
               <span id="headerRoleEmoji">🐰</span>
@@ -402,7 +402,7 @@
               <span id="headerLockIcon" class="opacity-70 text-[11px]">🔒</span>
             </button>
 
-            <!-- Notifications Bell + Profile / Paw Print Badge -->
+            <!-- Canpana de notificacion + Perfil / Huellita -->
             <div class="flex items-center gap-1.5 md:gap-2 shrink-0">
               <button onclick="openAlertsModal()" aria-label="Notifications"
                 class="w-10 h-10 md:w-11 md:h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative cursor-pointer">
@@ -426,7 +426,7 @@
           </div>
         </header>
 
-        <!-- Mobile-Only Greeting & Active Room Code Row -->
+        <!-- Celu-Only: Saludo y Linea de espacio activo -->
         <div class="flex md:hidden items-center justify-between gap-2 mb-3">
           <h1 onclick="handleGreetingClick()" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-1.5 group truncate">
             <span id="greetingContainer">Hi, <span id="userNameDisplay" class="underline decoration-[#FFACC7] decoration-wavy decoration-2 underline-offset-4">BunBun</span></span>
@@ -442,7 +442,7 @@
           </button>
         </div>
 
-        <!-- Live In-App Notification Banner (Clickable to open Alerts Center) -->
+        <!-- Live In-App Noti Banner (Se apreta para ver el centro de aleetas tmb) -->
         <div id="liveAlertBanner" onclick="openAlertsModal()"
           class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[#FF8FB1] animate-pop">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -455,7 +455,7 @@
           <span id="liveAlertUnreadPill" class="text-[10px] md:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B] shrink-0">New</span>
         </div>
 
-        <!-- ==================== TAB 1: HOME VIEW ==================== -->
+        <!--  Placa 1: HOME -->
         <main id="view-home" class="animate-pop">
           <!-- Responsive Dashboard Grid: 1 col on mobile, 12-col split on lg+ screens -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -519,13 +519,13 @@
                       </button>
                       <button onclick="quickAdjustPoints(25, 'Extra sweet bunny! ✨')"
                         class="bg-white/75 hover:bg-white text-[#5A434B] text-xs font-bold px-3 py-1.5 rounded-full active:scale-90 transition cursor-pointer">
-                        +25
+                        +20
                       </button>
                     </div>
 
                     <!-- Bunny Mode Redeem Hint -->
                     <div id="homeBunnyHint" class="bg-white/70 text-[#5A434B] text-[11px] md:text-xs font-bold px-3 py-1 rounded-full">
-                      Complete tasks & redeem treats 🎀
+                      Complete tasks & redeem treats ₊˚⊹ᰔ
                     </div>
                   </div>
                 </div>
@@ -664,7 +664,7 @@
             <div class="flex items-center gap-3 min-w-0">
               <div class="relative w-11 h-11 rounded-full bg-[#FFD6E5] flex items-center justify-center shrink-0">
                 <img id="chatHeaderAvatarImg" class="hidden w-full h-full object-cover rounded-full border-2 border-white" alt="Partner" />
-                <span id="chatHeaderAvatarEmoji" class="text-lg">👑</span>
+                <span id="chatHeaderAvatarEmoji" class="text-lg">♕</span>
                 <span id="chatHeaderOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#B59CA5] border-2 border-white"></span>
               </div>
               <div class="truncate">
@@ -721,7 +721,7 @@
         <main id="view-shop" class="hidden space-y-4 animate-pop">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h2 class="text-xl md:text-2xl font-bold">Bunny Shop ݁ ˖Ი𐑼⋆</h2>
+              <h2 class="text-xl md:text-2xl font-bold">Owner's Shop ݁ ˖Ი𐑼⋆</h2>
               <p class="text-xs md:text-sm opacity-75">Spend BunnyPoints on treats</p>
             </div>
             <button id="shopAddRewardBtn" onclick="openAddRewardModal()"
@@ -744,7 +744,7 @@
         <!-- ==================== TAB 5: SETTINGS VIEW ==================== -->
         <main id="view-settings" class="hidden space-y-5 animate-pop">
           <div>
-            <h2 class="text-xl md:text-2xl font-bold">Bunny Settings ⋆˙⟡</h2>
+            <h2 class="text-xl md:text-2xl font-bold">Settings ⋆˙⟡</h2>
             <p class="text-xs md:text-sm opacity-75">Shared space, notifications, Owner Mode & theme</p>
           </div>
 
@@ -797,11 +797,11 @@
                       </label>
                       <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer">
                         <input type="checkbox" id="pushPrefRedeems" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
-                        <span class="font-semibold text-[11px]">Bunny shop redeems</span>
+                        <span class="font-semibold text-[11px]">Shop redeems</span>
                       </label>
                       <label class="flex items-center gap-2 surface-soft px-3 py-2 rounded-xl cursor-pointer sm:col-span-2">
                         <input type="checkbox" id="pushPrefChat" onchange="saveRolePushPreferences(true)" class="accent-[#E07A9E] rounded" checked />
-                        <span class="font-semibold text-[11px]">New Bunny Chat messages</span>
+                        <span class="font-semibold text-[11px]">New Chat messages</span>
                       </label>
                     </div>
                   </div>
@@ -888,7 +888,7 @@
               <!-- Owner-Only Room Edit Card -->
               <div id="ownerRoomEditCard" class="hidden surface-card rounded-[24px] p-5 space-y-4">
                 <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-sm md:text-base">Owner Controls & Names 👑</h3>
+                  <h3 class="font-bold text-sm md:text-base">Owner Controls & Names ♕</h3>
                   <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#5A434B]">Owner Only</span>
                 </div>
 
@@ -1085,7 +1085,7 @@
 
       <button onclick="submitNewReward()"
         class="w-full py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
-        Add to Bunny Shop 🐰
+        Add to the Shop
       </button>
     </div>
   </div>
@@ -1101,12 +1101,12 @@
       <div class="grid grid-cols-4 gap-2">
         <div class="col-span-1">
           <label class="block text-xs font-bold mb-1 opacity-80">Icon</label>
-          <input autocomplete="off" id="taskEmojiInput" type="text" value="💧" maxlength="2"
+          <input autocomplete="off" id="taskEmojiInput" type="text" value="🖌️" maxlength="2"
             class="w-full px-2 py-2.5 text-center rounded-2xl surface-soft font-bold text-base focus:outline-none" />
         </div>
         <div class="col-span-3">
           <label class="block text-xs font-bold mb-1 opacity-80">Task Description</label>
-          <input autocomplete="off" id="taskTitleInput" type="text" placeholder="e.g. Lunch or Take evening meds"
+          <input autocomplete="off" id="taskTitleInput" type="text" placeholder="e.g. Lunch or Paint a bit"
             class="w-full px-4 py-2.5 rounded-2xl surface-soft font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#FFACC7]" />
         </div>
       </div>
@@ -1137,7 +1137,7 @@
         <div class="flex items-center justify-between">
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🍽️ 13:00 Lunch</button>
-            <button type="button" onclick="setScheduledTimePreset('21:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🛌 22:00 Bedtime</button>
+            <button type="button" onclick="setScheduledTimePreset('22:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🛌 22:00 Bedtime</button>
           </div>
           <button type="button" onclick="setScheduledTimePreset('')" class="text-[10px] font-bold opacity-70 underline cursor-pointer">Clear time</button>
         </div>
@@ -1182,7 +1182,7 @@
 
       <button onclick="submitNewTask()"
         class="w-full py-3 rounded-2xl bg-[#D4F0E0] hover:bg-[#c3ebd4] text-[#3F6350] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
-        Add Task for Bunny 🐰
+        Add Task for Bunny .✦ ݁˖
       </button>
     </div>
   </div>
@@ -1236,7 +1236,7 @@
   <div id="reviewTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
     <div class="surface-card w-full max-w-sm sm:max-w-lg rounded-[28px] p-6 space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-bold">Review Task Submission 👑</h3>
+        <h3 class="text-lg font-bold">Review Task Submission ♕</h3>
         <button onclick="closeModal('reviewTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
       </div>
 
@@ -1308,7 +1308,7 @@
 
       <button onclick="submitOwnerPin()"
         class="w-full py-3 rounded-2xl bg-[#FFD6E5] hover:bg-[#FFC2D8] text-[#5A434B] font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
-        Enter Owner Mode 👑
+        Enter Owner Mode ♕
       </button>
     </div>
   </div>
@@ -1358,9 +1358,7 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, deleteField } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
     // FIREBASE CONFIGURATION
-    // =========================================================================
     const STANDALONE_FIREBASE_CONFIG = {
       apiKey: "AIzaSyAnJEIH-IftnFGJ8nQVtQl-HXrH-V0waxw",
       authDomain: "bunny-points-sa.firebaseapp.com",
@@ -1370,7 +1368,6 @@
       appId: "1:901252887296:web:67582e9abf2d9b7f1439e5"
     };
 
-    // Configure these two values after deploying the Cloudflare Worker.
     const PUSH_CONFIG = {
       workerUrl: 'https://bunnypoints-push.bunnypoints.workers.dev',
       vapidPublicKey: 'BCGgUKMDu7v0fQgzffd_0mfFz-GAicH5hr3JCHRdHwXeuZpvvSZLLy01SrU2Ov4tdULROHLLVxVCWRIlYuD7UTY'
@@ -1832,7 +1829,7 @@
       if (!('Notification' in window)) {
         el.textContent = 'In-app banner alerts active';
       } else if (Notification.permission === 'granted') {
-        el.textContent = 'System notifications allowed 🔔';
+        el.textContent = 'System notifications allowed';
       } else if (Notification.permission === 'denied') {
         el.textContent = 'Browser blocked — using in-app alerts';
       } else {
@@ -2071,7 +2068,7 @@
       }
 
       await connectToRoom(code, false);
-      showToast(`Joined ${code} as ${state.userName}! 🐰`);
+      showToast(`Joined ${code} as ${state.userName}!`);
     }
 
     async function connectToRoom(roomCode, startAsOwner = false) {
@@ -2325,7 +2322,46 @@
         if (navBtn) {
           if (v === tabName) {
             navBtn.classList.add('text-[#E07A9E]', 'font-bold');
-            navBtn.classList.remove('opacity-60', 'font-semibold');
+            na code! 🐰`);
+            return;
+          }
+          state = sanitizeRoomData(snap.data());
+          saveLocalRoomBackup(code, state);
+        } catch (err) {
+          console.error('Error checking room:', err);
+          showToast('Error connecting to space 🐾');
+          return;
+        }
+      } else {
+        const local = loadLocalRoomBackup(code);
+        if (!local) {
+          showToast(`Space "${code}" not found locally 🐰`);
+          return;
+        }
+        state = local;
+      }
+
+      await connectToRoom(code, false);
+      showToast(`Joined ${code} as ${state.userName}!`);
+    }
+
+    async function connectToRoom(roomCode, startAsOwner = false) {
+      if (typeof unsubscribeSnapshot === 'function') {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      activeRoomCode = roomCode;
+      isOwnerMode = startAsOwner;
+      saveSavedRoleForRoom(roomCode, isOwnerMode);
+      manualThemeOverride = null;
+      seenNotificationIds = new Set();
+      isInitialSnapshotLoaded = false;
+
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('room', roomCode);
+        window.history.replaceState({}, 'vBtn.classList.remove('opacity-60', 'font-semibold');
           } else {
             navBtn.classList.remove('text-[#E07A9E]', 'font-bold');
             navBtn.classList.add('opacity-60', 'font-semibold');
@@ -2828,7 +2864,7 @@
 
     async function quickAdjustPoints(delta, note) {
       if (!isOwnerMode) {
-        showToast('Unlock Owner Mode to adjust points 👑');
+        showToast('Unlock Owner Mode to adjust points ♕');
         return;
       }
       state.points = Math.max(0, state.points + delta);
@@ -2984,12 +3020,12 @@
       });
       closeModal('addRewardModal');
       await saveState();
-      showToast('Added to Bunny Shop! ✨');
+      showToast('Added to Owner's Shop! ✨');
     }
 
     async function deleteReward(rewardId) {
       if (!isOwnerMode) {
-        showToast('Only Owner can remove rewards 👑');
+        showToast('Only Owner can remove rewards ♕');
         return;
       }
       state.rewards = state.rewards.filter(r => r.id !== rewardId);
@@ -2999,7 +3035,7 @@
 
     async function saveSettingsFromTab() {
       if (!isOwnerMode) {
-        showToast('Unlock Owner Mode first 👑');
+        showToast('Unlock Owner Mode first ♕');
         return;
       }
       const nextPin = document.getElementById('settingsOwnerPinInput').value.trim();
