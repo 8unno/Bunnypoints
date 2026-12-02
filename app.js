@@ -292,7 +292,7 @@ function setSwitchUi(btnId, knobId, activeClass, enabled) {
   if (!btn || !knob) return;
   btn.setAttribute('aria-checked', String(Boolean(enabled)));
   btn.classList.toggle(activeClass, Boolean(enabled));
-  btn.classList.toggle('themed-switch-off', !enabled);
+  btn.classList.toggle('bg-[#E5CED7]', !enabled);
   knob.classList.toggle('translate-x-5', Boolean(enabled));
   knob.classList.toggle('translate-x-0', !enabled);
 }
@@ -694,11 +694,11 @@ async function initApp() {
     } catch (err) {
       console.warn('Aviso al iniciar Firebase:', err);
       isCloudReady = false;
-      dot.className = 'w-2 h-2 rounded-full themed-highlight-bg';
+      dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
       label.textContent = 'Local Device Mode (Add Firebase Config to Sync)';
     }
   } else {
-    dot.className = 'w-2 h-2 rounded-full themed-highlight-bg';
+    dot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
     label.textContent = 'Local Device Mode (Paste Firebase Config to Sync)';
   }
 
@@ -870,62 +870,7 @@ const UI_TRANSLATIONS = {
   '🛌 22:00 Bedtime': '🛌 22:00 Hora de dormir',
   '📷 Photo / Screenshot': '📷 Foto / captura de pantalla',
   '🎥 5 sec video': '🎥 Video de 5 segundos',
-  '🌸 Pastel Pink': '🌸 Rosa Pastel',
-  '🌿 Neutral Sage': '🌿 Salvia Neutro',
-  '☁️ Soft Slate': '☁️ Azul Pizarra Suave',
-  'Argentina — Buenos Aires': 'Argentina — Buenos Aires',
-  'United States — New York': 'Estados Unidos — Nueva York',
-  'United States — Los Angeles': 'Estados Unidos — Los Ángeles',
-  'United Kingdom — London': 'Reino Unido — Londres',
-  'Spain — Madrid': 'España — Madrid',
-  'France — Paris': 'Francia — París',
-  'Japan — Tokyo': 'Japón — Tokio',
-  'Australia — Sydney': 'Australia — Sídney',
-  'Example': 'Ejemplo',
-  'Sample': 'Muestra',
-  'Bunny only': 'Solo Bunny',
-  'Redeem': 'Canjear',
-  '✨ No proof needed': '✨ Sin prueba requerida',
-  '✕ Rejected — Redo': '✕ Rechazada — Rehacer',
-  '📷 Attach Proof': '📷 Adjuntar prueba',
-  '✓ Complete': '✓ Completar',
-  '⏳ Review Proof': '⏳ Revisar prueba',
-  '⏳ Under Revision': '⏳ En revisión',
-  '🔄 Reset Again': '🔄 Reiniciar tarea',
-  'Needs Redo': 'Debe rehacerse',
-  'No tasks yet.': 'Todavía no hay tareas.',
-  'No rewards yet.': 'Todavía no hay recompensas.',
-  'No activity yet.': 'Todavía no hay actividad.',
-  'No tasks assigned yet': 'Todavía no hay tareas asignadas',
-  'No rewards in your shop yet': 'Todavía no hay recompensas en tu tienda',
-  'No notifications yet': 'Todavía no hay notificaciones',
-  'Alerts': 'Avisos',
-  'New': 'Nuevo',
-  '☁️ Cloud Synced': '☁️ Sincronizado en la nube',
-  '📱 Local Mode': '📱 Modo local',
-  'Real-Time Cloud Sync Ready': 'Sincronización en tiempo real lista',
-  'Local Device Mode (Add Firebase Config to Sync)': 'Modo local (agregá configuración de Firebase para sincronizar)',
-  'Local Device Mode (Paste Firebase Config to Sync)': 'Modo local (pegá configuración de Firebase para sincronizar)',
-  'In-app banner alerts active': 'Avisos dentro de la app activos',
-  'System notifications allowed': 'Notificaciones del sistema permitidas',
-  'Browser blocked — using in-app alerts': 'Bloqueadas en el navegador — usando avisos internos',
-  'Tap Enable Alerts to subscribe this device': 'Tocá Activar avisos para suscribir este dispositivo',
-  'Off — enable to receive push alerts on this role': 'Desactivadas — activalas para recibir alertas en este rol',
-  'Push alerts enabled for this role on subscribed devices': 'Alertas push activadas para este rol en dispositivos suscritos',
-  'Tasks completed by Bunny': 'Tareas completadas por Bunny',
-  'Tasks approved / rejected': 'Tareas aprobadas o rechazadas',
-  'Unlock Bunny Mode': 'Volver a Modo Bunny',
-  'Lock Bunny Mode': 'Bloquear / Volver a Modo Bunny',
-  'Lock to return to Bunny Mode & Day theme': 'Volvé al modo Bunny y tema claro',
-  'Tap to choose photo or short video': 'Tocá para elegir foto o video corto',
-  'Compressing photo... ✨': 'Comprimiendo foto... ✨',
-  '📷 Photo ready to send!': '📷 ¡Foto lista para enviar!',
-  'Preparing video clip... 🎥': 'Preparando video corto... 🎥',
-  'Video too large—record a shorter 3–5 sec clip! 🎥': 'Video muy pesado — grabá un clip más corto de 3–5 s 🎥',
-  'Push alerts are sent to devices subscribed to this role, even when BunnyPoints is closed. Enable system alerts above on every phone or browser you want to receive them on.': 'Las alertas push se envían a los dispositivos suscritos a este rol, incluso con BunnyPoints cerrado. Activá los avisos del sistema arriba en cada celular o navegador donde quieras recibirlas.',
-  'Each device must enable notifications separately. On iPhone/iPad, add the site to the Home Screen first (iOS/iPadOS 16.4+).': 'Cada dispositivo debe activar las notificaciones por separado. En iPhone o iPad, agregá primero la página a la pantalla de inicio (iOS/iPadOS 16.4+).',
-  'Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.': 'Ingresá el código de sala que compartió tu pareja para conectarte en tiempo real desde celular, tablet o PC.',
-  'Sends live alerts when tasks are completed, scheduled task times arrive (in each person's local time!), rewards are redeemed, or points change.': 'Envía avisos en vivo cuando se completan tareas, llega la hora programada (en la hora local de cada uno), se canjean recompensas o cambian los puntos.'
+  'Example': 'Ejemplo'
 };
 
 const originalTextNodes = new WeakMap();
@@ -1216,7 +1161,6 @@ function setThemePalette(palette) {
   currentPalette = allowed.includes(palette) ? palette : 'blush';
   try { localStorage.setItem('bunnyPoints_palette', currentPalette); } catch (e) {}
   applyEffectiveTheme();
-  translatePage();
 }
 
 function getEffectiveMode() {
@@ -1228,12 +1172,6 @@ function applyEffectiveTheme() {
   const isDark = mode === 'dark';
   document.body.setAttribute('data-palette', currentPalette);
   document.body.setAttribute('data-mode', mode);
-
-  const metaTheme = document.getElementById('metaThemeColor');
-  if (metaTheme) {
-    const bgMain = getComputedStyle(document.body).getPropertyValue('--bg-main').trim();
-    if (bgMain) metaTheme.setAttribute('content', bgMain);
-  }
 
   const welcomeSelect = document.getElementById('welcomePaletteSelect');
   const settingsSelect = document.getElementById('settingsPaletteSelect');
@@ -1354,7 +1292,6 @@ function populateSettingsInputs() {
   document.getElementById('settingsPartnerRoleInput').value = state.partnerRole;
   document.getElementById('settingsOwnerPinInput').value = state.ownerPin || '1234';
   renderPushNotificationSettings();
-  translatePage();
 }
 
 // Tareas y pruebas
@@ -1389,7 +1326,7 @@ function toggleTaskProofSwitch() {
 }
 
 function updateProofSwitchUI() {
-  setSwitchUi('taskRequireProofToggle', 'taskRequireProofKnob', 'themed-switch-on', newTaskRequireProof);
+  setSwitchUi('taskRequireProofToggle', 'taskRequireProofKnob', 'bg-[#FFACC7]', newTaskRequireProof);
   document.getElementById('taskProofHintWrapper').classList.toggle('hidden', !newTaskRequireProof);
 }
 
@@ -2185,7 +2122,7 @@ function renderAll() {
     syncBadge.textContent = '📱 Local Mode';
     syncBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E6D9FF] text-[#4C3D6B]';
     syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FFCCA8] border-2 border-white';
-    if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full themed-highlight-bg';
+    if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
   }
 
   document.getElementById('heroBalanceLabel').firstChild.textContent = isOwnerMode
@@ -2451,7 +2388,7 @@ function renderTaskCard(t, showOwnerManageControls) {
     : '';
 
   const rejectedBadge = (t.status === 'rejected')
-    ? `<span class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full themed-accent-btn">✕ Rejected — Redo</span>`
+    ? `<span class="inline-flex items-center text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFD6E5] text-[#8F4360]">✕ Rejected — Redo</span>`
     : '';
 
   let actionHtml = '';
@@ -2491,7 +2428,7 @@ function renderTaskCard(t, showOwnerManageControls) {
   if (isOwnerMode && t.status === 'review' && t.proofDataUrl) {
     ownerInlineProofHtml = t.proofMediaType === 'video'
       ? `<div class="pt-1"><video src="${t.proofDataUrl}" class="w-full max-h-40 rounded-xl bg-black" controls playsinline></video></div>`
-      : `<div onclick="openReviewTaskModal(${t.id})" class="pt-1 cursor-pointer"><img src="${t.proofDataUrl}" class="w-full max-h-40 object-cover rounded-xl border themed-border-soft" alt="Submitted proof preview" /></div>`;
+      : `<div onclick="openReviewTaskModal(${t.id})" class="pt-1 cursor-pointer"><img src="${t.proofDataUrl}" class="w-full max-h-40 object-cover rounded-xl border border-[#F9DCE6]" alt="Submitted proof preview" /></div>`;
   }
 
   // Si es un ejemplo, se ve más clarito y suave (como placeholder)

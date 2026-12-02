@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta id="metaThemeColor" name="theme-color" content="#FFF0F5" />
+  <meta name="theme-color" content="#FFF0F5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="BunnyPoints" />
@@ -159,25 +159,25 @@
 
     /* Tema 3 - Masculino Suave: Azul Pizarra y Gris Niebla (Día) */
     body[data-palette="softboy"][data-mode="light"] {
-      --bg-main: #F3F6FA;
+      --bg-main: #F4F6F9;
       --bg-surface: #FFFFFF;
-      --bg-surface-soft: #E8EEF5;
+      --bg-surface-soft: #E8EDF3;
       --bg-nav: rgba(255, 255, 255, 0.93);
-      --border-soft: #CBD6E4;
-      --text-main: #2E3B49;
-      --text-sub: #5B6B7D;
-      --accent-primary: #BBD2EC;
-      --accent-primary-hover: #A6C2E3;
-      --accent-primary-text: #243342;
-      --accent-secondary: #D4E4EC;
-      --accent-secondary-text: #2B4552;
-      --accent-highlight: #46729E;
-      --hero-grad-start: #BBD2EC;
-      --hero-grad-end: #9DBCE0;
-      --hero-text: #22303F;
-      --ear-outer: #BBD2EC;
-      --ear-inner: #8FB2D8;
-      --shadow-soft: 0 10px 25px -5px rgba(70, 114, 158, 0.16);
+      --border-soft: #D3DCE6;
+      --text-main: #34404E;
+      --text-sub: #617082;
+      --accent-primary: #C8D9EC;
+      --accent-primary-hover: #B5CBE4;
+      --accent-primary-text: #2B3948;
+      --accent-secondary: #DCE4EC;
+      --accent-secondary-text: #384656;
+      --accent-highlight: #4E76A1;
+      --hero-grad-start: #C8D9EC;
+      --hero-grad-end: #AEC6E0;
+      --hero-text: #283544;
+      --ear-outer: #C8D9EC;
+      --ear-inner: #98B6D6;
+      --shadow-soft: 0 10px 25px -5px rgba(78, 118, 161, 0.15);
     }
 
     /* Tema 3 - Masculino Suave: Gris Grafito Suave y Azul Noche (Noche) */
@@ -253,27 +253,6 @@
 
     .themed-highlight-text {
       color: var(--accent-highlight);
-    }
-
-    .themed-highlight-bg {
-      background-color: var(--accent-highlight);
-      color: #FFFFFF;
-    }
-
-    .themed-border-soft {
-      border-color: var(--border-soft);
-    }
-
-    .themed-banner-accent {
-      border-left: 4px solid var(--accent-highlight);
-    }
-
-    .themed-switch-off {
-      background-color: var(--border-soft);
-    }
-
-    .themed-switch-on {
-      background-color: var(--accent-highlight);
     }
 
     .hero-card {
@@ -376,7 +355,7 @@
         <h1 class="text-2xl md:text-3xl font-bold tracking-tight">BunnyPoints Ი⑅𐑼</h1>
         <p class="text-xs md:text-sm opacity-75">Shared rewards, tasks & carrot tracker for dynamics</p>
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-soft text-[11px] font-bold">
-          <span id="welcomeSyncDot" class="w-2 h-2 rounded-full themed-highlight-bg"></span>
+          <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
           <span id="welcomeSyncLabel">Connecting...</span>
         </div>
       </div>
@@ -471,7 +450,7 @@
               </svg>
               <span>Tasks</span>
             </div>
-            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-highlight-bg text-[11px] font-bold flex items-center justify-center">
+            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
               0
             </span>
           </button>
@@ -484,7 +463,7 @@
               </svg>
               <span>Chat</span>
             </div>
-            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-highlight-bg text-[11px] font-bold flex items-center justify-center">
+            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF8FB1] text-white text-[11px] font-bold flex items-center justify-center">
               0
             </span>
           </button>
@@ -519,7 +498,7 @@
           </button>
         </nav>
 
-        <div class="pt-2 border-t themed-border-soft space-y-2.5">
+        <div class="pt-2 border-t border-[#F9DCE6]/40 space-y-2.5">
           <div class="surface-soft rounded-2xl p-3 space-y-1.5">
             <div class="flex items-center justify-between text-[11px] font-bold opacity-75">
               <span>Active Space</span>
@@ -570,7 +549,7 @@
               <button type="button" onclick="openAlertsModal()" aria-label="Notifications"
                 class="w-10 h-10 md:w-11 md:h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative cursor-pointer">
                 <span class="text-base">🔔</span>
-                <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full themed-highlight-bg border border-white"></span>
+                <span id="headerAlertDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#FF7AA2] border border-white"></span>
               </button>
 
               <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
@@ -607,7 +586,7 @@
 
         <!-- Aviso rapido arriba -->
         <div id="liveAlertBanner" onclick="openAlertsModal()"
-          class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer themed-banner-accent animate-pop">
+          class="hidden mb-5 surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer border-l-4 border-l-[#FF8FB1] animate-pop">
           <div class="flex items-center gap-2.5 min-w-0">
             <span id="liveAlertBannerIcon" class="text-base shrink-0">🔔</span>
             <div class="truncate">
@@ -943,11 +922,11 @@
                     <div id="pushNotifCardSubtitle" class="text-xs opacity-70">Choose which updates reach this device</div>
                   </div>
                   <button type="button" id="pushNotifToggleBtn" role="switch" aria-checked="false" onclick="toggleRolePushNotifications()"
-                    class="w-12 h-7 rounded-full themed-switch-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+                    class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
                     <span id="pushNotifToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
                   </button>
                 </div>
-                <div id="pushNotifConfigBody" class="space-y-3 pt-1 border-t themed-border-soft">
+                <div id="pushNotifConfigBody" class="space-y-3 pt-1 border-t border-[#F9DCE6]/40">
                   <p class="text-[11px] opacity-75 leading-relaxed">Push alerts are sent to devices subscribed to this role, even when BunnyPoints is closed. Enable system alerts above on every phone or browser you want to receive them on.</p>
                   <div class="space-y-1.5">
                     <div class="text-[11px] font-bold opacity-80">Notify this device when:</div>
@@ -1122,7 +1101,7 @@
             <path d="M9 11l3 3L22 4"/>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
           </svg>
-          <span id="navTasksBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full themed-highlight-bg text-[9px] font-bold flex items-center justify-center shadow-xs">
+          <span id="navTasksBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
             0
           </span>
         </div>
@@ -1135,7 +1114,7 @@
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
-          <span id="navChatBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full themed-highlight-bg text-[9px] font-bold flex items-center justify-center shadow-xs">
+          <span id="navChatBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF8FB1] text-white text-[9px] font-bold flex items-center justify-center shadow-xs">
             0
           </span>
         </div>
@@ -1284,12 +1263,12 @@
             <div class="text-[11px] opacity-70">Notifies bunny at that clock time in their local time zone</div>
           </div>
           <input autocomplete="off" id="taskScheduledTimeInput" type="time"
-            class="px-2.5 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none shrink-0" />
+            class="px-2.5 py-1.5 rounded-xl bg-white/85 text-[#5A434B] font-bold text-xs focus:outline-none shrink-0" />
         </div>
         <div class="flex items-center justify-between">
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2.5 py-1 rounded-full surface-card text-[10px] font-bold cursor-pointer">🍽️ 13:00 Lunch</button>
-            <button type="button" onclick="setScheduledTimePreset('22:00')" class="px-2.5 py-1 rounded-full surface-card text-[10px] font-bold cursor-pointer">🛌 22:00 Bedtime</button>
+            <button type="button" onclick="setScheduledTimePreset('13:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🍽️ 13:00 Lunch</button>
+            <button type="button" onclick="setScheduledTimePreset('22:00')" class="px-2 py-0.5 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🛌 22:00 Bedtime</button>
           </div>
           <button type="button" onclick="setScheduledTimePreset('')" class="text-[10px] font-bold opacity-70 underline cursor-pointer">Clear time</button>
         </div>
@@ -1302,19 +1281,19 @@
             <div class="text-[11px] opacity-70">Bunny must attach photo or short video</div>
           </div>
           <button type="button" id="taskRequireProofToggle" role="switch" aria-checked="false" onclick="toggleTaskProofSwitch()"
-            class="w-12 h-7 rounded-full themed-switch-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+            class="w-12 h-7 rounded-full bg-[#E5CED7] p-1 transition-colors flex items-center shrink-0 cursor-pointer">
             <span id="taskRequireProofKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform translate-x-0"></span>
           </button>
         </div>
 
-        <div id="taskProofHintWrapper" class="hidden pt-1 border-t themed-border-soft space-y-2">
+        <div id="taskProofHintWrapper" class="hidden pt-1 border-t border-[#F9DCE6]/40 space-y-2">
           <label class="block text-[11px] font-bold opacity-80">What proof is needed?</label>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="setProofPreset('Photo / Screenshot')" class="px-2.5 py-1 rounded-full surface-card text-[10px] font-bold cursor-pointer">📷 Photo / Screenshot</button>
-            <button type="button" onclick="setProofPreset('5 sec video')" class="px-2.5 py-1 rounded-full surface-card text-[10px] font-bold cursor-pointer">🎥 5 sec video</button>
+            <button type="button" onclick="setProofPreset('Photo / Screenshot')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">📷 Photo / Screenshot</button>
+            <button type="button" onclick="setProofPreset('5 sec video')" class="px-2.5 py-1 rounded-full bg-white/80 text-[#5A434B] text-[10px] font-bold cursor-pointer">🎥 5 sec video</button>
           </div>
           <input autocomplete="off" id="taskProofHintInput" type="text" placeholder="e.g. Photo / Screenshot or 5 sec video"
-            class="w-full px-3.5 py-2 rounded-xl themed-input font-semibold text-xs focus:outline-none" />
+            class="w-full px-3.5 py-2 rounded-xl bg-white/85 text-[#5A434B] font-semibold text-xs focus:outline-none" />
         </div>
       </div>
 
