@@ -616,6 +616,949 @@
   <!-- Capa global de círculos asimétricos y adornos flotantes dentro de la habitación -->
   <div id="roomAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
     <div class="asym-circle w-64 h-60 md:w-96 md:h-88 -top-16 -left-16" style="background: var(--circle-1);"></div>
-    <div class="asym-circle asym-circle-alt w-72 h-68 md:w-[26rem] md:h-[24rem] top-1/3 -right-24" style="background: var(--circle-2);">
-    
-    </div
+    <div class="asym-circle asym-circle-alt w-72 h-68 md:w-[26rem] md:h-[24rem] top-1/3 -right-24" style="background: var(--circle-2);"></div>
+    <div class="asym-circle w-56 h-52 md:w-80 md:h-76 -bottom-14 left-6 md:left-24" style="background: var(--circle-3);"></div>
+
+    <svg class="absolute top-14 right-6 md:right-16 w-6 h-6 md:w-8 md:h-8 text-[#FFCCA8] opacity-65 animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.8 8.8L22 9.5L16.5 14.2L18.2 21.3L12 17.5L5.8 21.3L7.5 14.2L2 9.5L9.2 8.8L12 2Z"/>
+    </svg>
+    <div id="bgFloatingTreatIcon" class="absolute top-1/3 left-3 md:left-10 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-2xl md:text-3xl animate-float-delayed opacity-75 select-none">
+      🥕
+    </div>
+    <svg class="absolute bottom-28 right-5 md:right-14 w-10 h-10 md:w-14 md:h-14 themed-highlight-text opacity-25 rotate-12" viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
+      <circle cx="6.8" cy="10.5" r="1.8"/>
+      <circle cx="10.2" cy="8.2" r="1.9"/>
+      <circle cx="13.8" cy="8.2" r="1.9"/>
+      <circle cx="17.2" cy="10.5" r="1.8"/>
+    </svg>
+  </div>
+
+  <!-- Pantalla inicial (Welcome Page) con círculos asimétricos propios -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-40 overflow-y-auto px-5 py-8 md:py-12 flex items-center justify-center" style="background-color: var(--bg-main);">
+    <div id="welcomeAsymmetricCircles" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+      <div class="asym-circle w-72 h-68 md:w-[28rem] md:h-[26rem] -top-20 -right-20" style="background: var(--circle-1);"></div>
+      <div class="asym-circle asym-circle-alt w-64 h-60 md:w-96 md:h-88 bottom-8 -left-20" style="background: var(--circle-2);"></div>
+      <div class="asym-circle w-44 h-40 md:w-64 md:h-60 top-1/2 right-10 opacity-75" style="background: var(--circle-3);"></div>
+    </div>
+
+    <div class="w-full max-w-md md:max-w-3xl space-y-6 relative z-10 animate-pop my-auto">
+      <div class="text-center space-y-2">
+        <div class="flex items-center justify-center gap-3 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold">
+            <span data-i18n="language">Language</span>
+            <select id="welcomeLanguageSelect" onchange="setLanguage(this.value)" class="rounded-xl px-2.5 py-1 themed-input font-bold text-xs">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold">
+            <span data-i18n="theme">Theme</span>
+            <select id="welcomePaletteSelect" onchange="setThemePalette(this.value)" class="rounded-xl px-2.5 py-1 themed-input font-bold text-xs"></select>
+          </label>
+        </div>
+
+        <div id="welcomeEarsRow" class="flex justify-center gap-3 -mb-2 pt-2"></div>
+
+        <!-- Selector deslizable con rodillo estable y menú flotante absoluto -->
+        <div class="relative inline-flex flex-col items-center select-none">
+          <div
+            id="animalWheelContainer"
+            onpointerdown="handleAnimalWheelPointerDown(event)"
+            onpointermove="handleAnimalWheelPointerMove(event)"
+            onpointerup="handleAnimalWheelPointerUp(event)"
+            onpointercancel="handleAnimalWheelPointerUp(event)"
+            onwheel="handleAnimalWheelScroll(event)"
+            title="Drag up/down or scroll to spin animal"
+            class="cursor-grab active:cursor-grabbing touch-none px-4 py-1.5 rounded-2xl transition hover:bg-black/5"
+          >
+            <h1 id="welcomeBrandTitle" class="text-2xl md:text-3xl font-bold tracking-tight animal-brand-row">
+              <span class="animal-word-pair">
+                <span id="welcomeAnimalSlotWindow" class="animal-slot-window">
+                  <span id="welcomeAnimalSlotStrip" class="animal-slot-strip">
+                    <span id="welcomeAnimalPrefix" class="animal-slot-item">Bunny</span>
+                  </span>
+                </span><span class="animal-static-word">Points</span>
+              </span>
+              <span id="welcomeKaomojiSpan" class="animal-static-word">Ი⑅𐑼</span>
+              <span id="welcomeAnimalBadge" class="text-xs font-bold px-2 py-0.5 rounded-full themed-secondary-btn inline-flex items-center">🐰 ⇅</span>
+            </h1>
+          </div>
+          <div id="animalWheelPopover" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-1.5 surface-card rounded-2xl p-2 space-y-1 min-w-[215px] text-left shadow-xl z-30"></div>
+        </div>
+
+        <p id="welcomeSubtitleText" data-i18n="welcomeSubtitle" class="text-xs md:text-sm opacity-75">Tasks &amp; rewards for dynamics</p>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-soft text-[11px] font-bold">
+          <span id="welcomeSyncDot" class="w-2 h-2 rounded-full bg-[#FFACC7]"></span>
+          <span id="welcomeSyncLabel">Connecting...</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div class="surface-card rounded-[28px] p-5 md:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 id="welcomeJoinTitle" data-i18n="joinExistingSpace" class="font-bold text-base md:text-lg">Join Existing Space ഒ·˚</h2>
+              <span data-i18n="partnerBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full themed-secondary-btn">Partner</span>
+            </div>
+            <p id="welcomeJoinDesc" class="text-xs md:text-sm opacity-75 leading-relaxed">
+              Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.
+            </p>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <input autocomplete="off" id="welcomeJoinCodeInput" type="text" placeholder="BUNNY-1234"
+              class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-sm uppercase tracking-wider focus:outline-none" />
+            <button type="button" onclick="handleWelcomeJoin()" data-i18n="joinBtn"
+              class="px-5 py-2.5 rounded-2xl themed-secondary-btn font-bold text-sm shrink-0 active:scale-95 transition cursor-pointer">
+              Join
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-[28px] p-5 md:p-6 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 id="welcomeCreateTitle" class="font-bold text-base md:text-lg">Create a New Space 🥕</h2>
+            <span data-i18n="newBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full themed-accent-btn">New</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label id="welcomeAnimalNameLabel" class="block text-xs font-bold mb-1 opacity-80">Bunny Name</label>
+              <input autocomplete="off" id="welcomeBunnyNameInput" type="text" value="" placeholder="BunBun"
+                class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label data-i18n="ownerTitleLabel" class="block text-xs font-bold mb-1 opacity-80">Owner Title</label>
+              <input autocomplete="off" id="welcomeOwnerTitleInput" type="text" value="" data-i18n-placeholder="ownerPlaceholder" placeholder="Owner"
+                class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label data-i18n="ownerPinSetupLabel" class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN (protects tasks & points)</label>
+            <input autocomplete="one-time-code" id="welcomeOwnerPinInput" type="password" inputmode="numeric" maxlength="4" value="" placeholder="1234"
+              class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-sm tracking-widest focus:outline-none" />
+          </div>
+
+          <button type="button" onclick="handleWelcomeCreate()" data-i18n="createSpaceBtn"
+            class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">
+            Create Space & Get Room Code ☆
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <!-- Contenedor principal de la app -->
+  <div id="mainAppContainer" class="max-w-md md:max-w-4xl lg:max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 relative z-10 hidden">
+    <div class="md:flex md:items-start md:gap-6 lg:gap-8">
+
+      <!-- Barra lateral escritorio -->
+      <aside class="hidden md:flex md:flex-col md:w-56 lg:w-64 shrink-0 sticky top-8 side-rail rounded-[28px] p-4 space-y-5">
+        <div class="flex items-center gap-3 px-2 pt-1">
+          <div id="sideBrandEmoji" class="w-10 h-10 rounded-2xl themed-accent-btn flex items-center justify-center text-xl shadow-xs shrink-0">🐰</div>
+          <div class="min-w-0">
+            <div id="sideBrandTitle" class="font-bold text-base leading-tight truncate">BunnyPoints Ი⑅𐑼</div>
+            <div data-i18n="rewardsAndTasks" class="text-[11px] opacity-70 truncate">Rewards & Tasks</div>
+          </div>
+        </div>
+
+        <nav class="space-y-1.5">
+          <button type="button" onclick="switchTab('home')" id="side-nav-home"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl side-nav-active text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg>
+            <span data-i18n="navHome">Home</span>
+          </button>
+
+          <button type="button" onclick="switchTab('tasks')" id="side-nav-tasks"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span data-i18n="navTasks">Tasks</span>
+            </div>
+            <span id="sideNavTasksBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-accent-btn text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="switchTab('chat')" id="side-nav-chat"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="navChat">Chat</span>
+            </div>
+            <span id="sideNavChatBadge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full themed-accent-btn text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="switchTab('ledger')" id="side-nav-ledger"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            <span id="sideNavLedgerLabel">🥕 Ledger</span>
+          </button>
+
+          <button type="button" onclick="switchTab('shop')" id="side-nav-shop"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span data-i18n="navShop">Shop</span>
+          </button>
+
+          <button type="button" onclick="switchTab('settings')" id="side-nav-settings"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl opacity-75 font-semibold text-sm transition cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span data-i18n="navSettings">Settings</span>
+          </button>
+        </nav>
+
+        <div class="pt-3 border-t space-y-2" style="border-color: var(--border-soft);">
+          <div class="flex items-center justify-between px-1 text-[11px] font-bold opacity-75">
+            <span data-i18n="activeSpace">Active Space</span>
+            <span id="sideSyncDot" class="w-2 h-2 rounded-full bg-[#5EB589]"></span>
+          </div>
+          <button type="button" onclick="copyRoomCode()"
+            class="w-full py-2 px-3 rounded-2xl surface-soft text-xs font-bold flex items-center justify-between active:scale-95 transition cursor-pointer">
+            <span id="sideRoomCodeText" class="truncate">BUNNY-0000</span>
+            <span data-i18n="copyBtn">Copy 📋</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Columna de contenido principal -->
+      <div class="flex-1 min-w-0">
+
+        <header class="flex items-center justify-between gap-2 mb-4 md:mb-6">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Day/Night Mode"
+              class="w-11 h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform shrink-0 cursor-pointer">
+              <svg id="moonIcon" class="w-5 h-5 themed-highlight-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg id="sunIcon" class="w-5 h-5 text-[#FFCCA8] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+
+            <h1 onclick="handleGreetingClick()" class="hidden md:flex text-2xl lg:text-3xl font-bold tracking-tight cursor-pointer items-center gap-2 group truncate">
+              <span id="desktopGreetingContainer">Hi, BunBun</span>
+              <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/></svg>
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="headerRoleBtn" onclick="handleRoleToggle()"
+              class="px-3.5 md:px-4 py-2 rounded-full surface-card text-xs md:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition-transform cursor-pointer">
+              <span id="headerRoleEmoji">🐰</span>
+              <span id="headerRoleText">Bunny Mode</span>
+              <span id="headerLockIcon" class="opacity-70 text-[11px]">🔒</span>
+            </button>
+
+            <button type="button" id="headerAlertsBtn" onclick="openAlertsModal()" aria-label="Notifications"
+              class="w-11 h-11 rounded-full surface-card flex items-center justify-center active:scale-90 transition-transform relative shrink-0 cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="headerAlertDot" class="hidden absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-[#FF6B9D] border-2 border-white"></span>
+            </button>
+
+            <button type="button" onclick="handleProfileBadgeClick()" aria-label="Profile & Space"
+              class="w-11 h-11 rounded-full themed-accent-btn border-2 border-white shadow-sm flex items-center justify-center active:scale-90 transition-transform relative shrink-0 overflow-hidden cursor-pointer">
+              <img id="headerProfileImg" src="" alt="Profile" class="hidden w-full h-full object-cover" />
+              <svg id="headerDefaultPawIcon" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
+              </svg>
+              <span id="syncIndicatorDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="md:hidden flex items-center justify-between gap-2 mb-3">
+          <h1 onclick="handleGreetingClick()" class="text-2xl font-bold tracking-tight cursor-pointer flex items-center gap-1.5 group truncate">
+            <span id="greetingContainer">Hi, BunBun</span>
+            <svg class="w-5 h-5 text-[#FFB870] group-hover:rotate-12 transition-transform shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z"/></svg>
+          </h1>
+
+          <button type="button" onclick="copyRoomCode()" title="Copy Room Code"
+            class="px-3 py-1 rounded-full surface-soft text-[11px] font-bold flex items-center gap-1 shrink-0 active:scale-95 transition cursor-pointer">
+            <span>🏠</span>
+            <span id="headerRoomCodeText">BUNNY-0000</span>
+          </button>
+        </div>
+
+        <div id="liveAlertBanner" onclick="openAlertsModal()"
+          class="hidden mb-4 surface-card rounded-2xl p-3.5 flex items-center justify-between gap-2.5 cursor-pointer active:scale-98 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="liveAlertBannerIcon" class="text-lg shrink-0">🔔</span>
+            <div class="min-w-0">
+              <div id="liveAlertBannerTitle" class="text-xs font-bold truncate">New update</div>
+              <div id="liveAlertBannerSub" class="text-[11px] opacity-75 truncate">Tap to view notifications</div>
+            </div>
+          </div>
+          <span id="liveAlertUnreadPill" class="px-2.5 py-0.5 rounded-full themed-accent-btn text-[10px] font-bold shrink-0">New</span>
+        </div>
+
+        <!-- TAB 1: HOME -->
+        <main id="view-home" class="space-y-6 animate-pop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-6">
+              <div class="relative pt-11">
+                <div id="heroEarsRow" class="absolute top-0 left-7 right-7 flex justify-between pointer-events-none z-0 px-4"></div>
+
+                <div class="hero-card rounded-[28px] p-6 md:p-7 relative z-10 overflow-hidden">
+                  <svg class="absolute -right-4 -bottom-4 w-28 h-28 text-white/25 rotate-[-15deg] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                    <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/><circle cx="6.8" cy="10.5" r="1.8"/><circle cx="10.2" cy="8.2" r="1.9"/><circle cx="13.8" cy="8.2" r="1.9"/><circle cx="17.2" cy="10.5" r="1.8"/>
+                  </svg>
+
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="heroBalanceLabel" class="text-sm md:text-base font-bold tracking-wide opacity-95 flex items-center gap-1.5">Your BunnyPoints 🥕</span>
+                    <button type="button" id="homeLogCarrotsBtn" onclick="openPointsModal()"
+                      class="hidden bg-white/85 hover:bg-white text-[#394A44] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 active:scale-95 transition-transform cursor-pointer">
+                      <span>+ Log Points 🥕</span>
+                    </button>
+                  </div>
+
+                  <div class="mt-2 flex items-baseline justify-between gap-2">
+                    <div id="pointsBalanceDisplay" class="text-5xl md:text-6xl font-bold tracking-tight drop-shadow-xs">0</div>
+
+                    <div id="homeQuickAddControls" class="hidden items-center gap-1.5">
+                      <button type="button" onclick="quickAdjustPoints(10)"
+                        class="bg-white/80 hover:bg-white text-[#394A44] text-xs font-bold px-3 py-1.5 rounded-full active:scale-90 transition cursor-pointer">+10</button>
+                      <button type="button" onclick="quickAdjustPoints(20)"
+                        class="bg-white/80 hover:bg-white text-[#394A44] text-xs font-bold px-3 py-1.5 rounded-full active:scale-90 transition cursor-pointer">+20</button>
+                    </div>
+
+                    <div id="homeBunnyHint" data-i18n="homeHint" class="bg-white/75 text-[#394A44] text-[11px] font-bold px-3 py-1 rounded-full">
+                      Complete tasks &amp; redeem treats ₊˚⊹ᰔ
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <h2 data-i18n="navTasks" class="text-lg font-bold">Tasks</h2>
+                    <span id="homeTasksCountBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full themed-accent-btn">0</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="homeAddTaskBtn" onclick="openAddTaskModal()" data-i18n="addTaskBtn"
+                      class="hidden text-xs font-bold px-3 py-1 rounded-full themed-secondary-btn active:scale-95 transition cursor-pointer">+ Add Task</button>
+                    <button type="button" onclick="switchTab('tasks')" data-i18n="seeAll"
+                      class="text-sm font-bold themed-highlight-text hover:opacity-80 transition cursor-pointer">See all</button>
+                  </div>
+                </div>
+                <div id="homeTasksPreview" class="space-y-2.5"></div>
+              </section>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 data-i18n="navShop" class="text-lg font-bold flex items-center gap-1.5">Shop</h2>
+                  <button type="button" onclick="switchTab('shop')" data-i18n="seeAll"
+                    class="text-sm font-bold themed-highlight-text hover:opacity-80 transition cursor-pointer">See all</button>
+                </div>
+                <div id="homeShopPreview" class="space-y-2.5"></div>
+              </section>
+
+              <section>
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="text-lg font-bold flex items-center gap-1.5">
+                    <span data-i18n="latestActivity">Latest activity</span>
+                    <span data-i18n="recentBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full themed-secondary-btn">recent</span>
+                  </h2>
+                  <button type="button" id="homeClearHistoryBtn" onclick="switchTab('ledger')" data-i18n="fullLedger"
+                    class="text-xs font-bold opacity-70 hover:underline hidden cursor-pointer">Full ledger</button>
+                </div>
+                <div id="homeActivityList" class="space-y-2"></div>
+              </section>
+
+              <section>
+                <h2 data-i18n="yourPartner" class="text-lg font-bold mb-3">Your partner</h2>
+                <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="relative w-12 h-12 rounded-full themed-secondary-btn flex items-center justify-center shrink-0">
+                      <img id="partnerCardAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
+                      <svg id="partnerCardDefaultPaw" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <ellipse cx="12" cy="15.5" rx="4.3" ry="3.3"/><circle cx="6.8" cy="10.8" r="1.7"/><circle cx="10.1" cy="8.4" r="1.8"/><circle cx="13.9" cy="8.4" r="1.8"/><circle cx="17.2" cy="10.8" r="1.7"/>
+                      </svg>
+                      <span id="partnerOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                    </div>
+                    <div class="truncate">
+                      <div id="partnerNameDisplay" class="font-bold text-base leading-tight truncate">Owner</div>
+                      <div id="partnerPresenceText" class="text-xs font-semibold opacity-75 mt-0.5 truncate">Offline</div>
+                      <div id="partnerLocalTimeText" class="text-[11px] font-semibold opacity-75 mt-0.5 truncate">Your partner has not shared a time zone.</div>
+                    </div>
+                  </div>
+                  <button type="button" id="partnerCardActionBtn" onclick="handleRoleToggle()"
+                    class="px-4 py-2 rounded-full border-2 themed-highlight-text font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer"
+                    style="border-color: var(--accent-highlight);">Owner Mode</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+
+        <!-- TAB 2: TASKS -->
+        <main id="view-tasks" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="tasksTabTitle" class="text-xl md:text-2xl font-bold">Bunny Tasks ✿</h2>
+              <p id="tasksTabSubtitle" class="text-xs opacity-75">Complete tasks &amp; attach proof to earn carrots</p>
+            </div>
+            <button type="button" id="tasksAddBtn" onclick="openAddTaskModal()" data-i18n="addTaskBtn"
+              class="hidden themed-accent-btn font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition shrink-0 cursor-pointer">+ Add Task</button>
+          </div>
+
+          <div id="tasksReviewSummaryBanner" class="hidden surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
+            <span class="text-xs font-bold flex items-center gap-1.5">
+              <span>⏳</span>
+              <span id="tasksReviewSummaryText">1 task waiting for Owner review</span>
+            </span>
+            <span data-i18n="underRevision" class="text-[11px] font-bold themed-highlight-text">Under Revision</span>
+          </div>
+
+          <div id="fullTasksList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </main>
+
+        <!-- TAB 3: CHAT -->
+        <main id="view-chat" class="hidden space-y-4 animate-pop">
+          <div class="surface-card rounded-[28px] overflow-hidden flex flex-col" style="height: calc(100vh - 180px); min-height: 430px; max-height: 690px;">
+            <div class="px-4 py-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-soft);">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="relative w-10 h-10 rounded-full themed-secondary-btn flex items-center justify-center shrink-0">
+                  <img id="chatHeaderAvatarImg" src="" alt="Partner" class="hidden w-full h-full object-cover rounded-full" />
+                  <span id="chatHeaderAvatarEmoji" class="text-base">♕</span>
+                  <span id="chatHeaderOnlineDot" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#B59CA5] border-2 border-white"></span>
+                </div>
+                <div class="truncate">
+                  <div id="chatHeaderPartnerName" class="font-bold text-sm leading-tight truncate">Owner</div>
+                  <div id="chatHeaderPresenceText" class="text-[11px] font-semibold opacity-75 truncate">Checking status...</div>
+                </div>
+              </div>
+              <button type="button" id="clearChatBtn" onclick="clearChatHistory()" data-i18n="clearChat"
+                class="hidden text-[11px] font-bold opacity-70 hover:opacity-100 underline cursor-pointer">Clear chat</button>
+            </div>
+
+            <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-2.5 flex flex-col"></div>
+
+            <form onsubmit="event.preventDefault(); sendChatMessage();" class="p-3 border-t flex items-center gap-2" style="border-color: var(--border-soft);">
+              <input id="chatMessageInput" type="text" maxlength="400" data-i18n-placeholder="chatPlaceholder" placeholder="Write a cute message..."
+                class="flex-1 px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+              <button type="submit" data-i18n="sendBtn"
+                class="px-4 py-2.5 rounded-2xl themed-accent-btn font-bold text-xs shrink-0 active:scale-95 transition cursor-pointer">Send ❤︎</button>
+            </form>
+          </div>
+        </main>
+
+        <!-- TAB 4: LEDGER -->
+        <main id="view-ledger" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="ledgerTabTitle" class="text-xl md:text-2xl font-bold">Points Ledger 🥕</h2>
+              <p data-i18n="ledgerSubtitle" class="text-xs opacity-75">Every hop, treat &amp; reward logged</p>
+            </div>
+            <button type="button" id="ledgerLogEntryBtn" onclick="openPointsModal()" data-i18n="logEntryBtn"
+              class="hidden themed-accent-btn font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition cursor-pointer">+ Log Entry</button>
+          </div>
+          <div id="fullLedgerList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          <div id="clearLedgerWrapper" class="pt-3 text-center hidden">
+            <button type="button" id="clearHistoryBtn" onclick="clearHistory()" data-i18n="clearHistoryBtn"
+              class="hidden text-xs font-bold themed-highlight-text underline cursor-pointer">Clear activity history</button>
+          </div>
+        </main>
+
+        <!-- TAB 5: SHOP -->
+        <main id="view-shop" class="hidden space-y-4 animate-pop">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-i18n="ownersShopTitle" class="text-xl md:text-2xl font-bold">Owner's Shop ݁ ˖Ი𐑼⋆</h2>
+              <p id="shopTabSubtitle" class="text-xs opacity-75">Spend BunnyPoints on treats</p>
+            </div>
+            <button type="button" id="shopAddRewardBtn" onclick="openAddRewardModal()" data-i18n="addRewardBtn"
+              class="hidden themed-secondary-btn font-bold text-xs px-3.5 py-2 rounded-full shadow-sm active:scale-95 transition cursor-pointer">+ Add Reward</button>
+          </div>
+
+          <div class="surface-soft rounded-2xl px-4 py-3 flex items-center justify-between">
+            <span data-i18n="availableBalance" class="text-xs font-bold opacity-80">Available Balance</span>
+            <span class="font-bold text-base themed-highlight-text"><span id="shopBalanceDisplay">0</span> <span id="shopBalanceUnit">pts 🥕</span></span>
+          </div>
+
+          <div id="fullShopList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </main>
+
+        <!-- TAB 6: SETTINGS -->
+        <main id="view-settings" class="hidden space-y-5 animate-pop">
+          <div>
+            <h2 data-i18n="settingsTitle" class="text-xl md:text-2xl font-bold">Settings ⋆˙⟡</h2>
+            <p data-i18n="settingsSubtitle" class="text-xs opacity-75">Shared space, notifications, Owner Mode &amp; theme</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            <div class="space-y-5">
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div>
+                  <div data-i18n="pushSoundAlerts" class="font-bold text-sm">Push &amp; Sound Alerts 🔔</div>
+                  <div id="notifPermissionStatusText" class="text-xs opacity-70">Alerts ready in-app</div>
+                </div>
+                <button type="button" onclick="requestSystemNotificationPermission()" data-i18n="enableAlertsBtn"
+                  class="px-4 py-2 rounded-full themed-secondary-btn font-bold text-xs shrink-0 active:scale-95 transition cursor-pointer">Enable Alerts</button>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div id="pushNotifCardTitle" class="font-bold text-sm">Push Notifications 🔔</div>
+                    <div id="pushNotifCardSubtitle" class="text-xs opacity-70">Choose which updates reach this device</div>
+                  </div>
+                  <button type="button" id="pushNotifToggleBtn" onclick="toggleRolePushNotifications()" role="switch" aria-checked="false"
+                    class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center shrink-0 cursor-pointer">
+                    <span id="pushNotifToggleKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform"></span>
+                  </button>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-soft);">
+                  <div data-i18n="notifyWhen" class="text-[11px] font-bold opacity-70">Notify this device when:</div>
+                  <label class="flex items-center justify-between text-xs font-semibold cursor-pointer py-0.5">
+                    <span id="pushPrefTasksLabel">Tasks completed / reviewed</span>
+                    <input id="pushPrefTasks" type="checkbox" checked onchange="saveRolePushPreferences(true)" class="w-4 h-4 accent-[#588B76] cursor-pointer" />
+                  </label>
+                  <label class="flex items-center justify-between text-xs font-semibold cursor-pointer py-0.5">
+                    <span data-i18n="prefNewTasks">New tasks added</span>
+                    <input id="pushPrefAddedTasks" type="checkbox" checked onchange="saveRolePushPreferences(true)" class="w-4 h-4 accent-[#588B76] cursor-pointer" />
+                  </label>
+                  <label class="flex items-center justify-between text-xs font-semibold cursor-pointer py-0.5">
+                    <span data-i18n="prefPoints">Rewards &amp; penalties (+/- pts)</span>
+                    <input id="pushPrefPoints" type="checkbox" checked onchange="saveRolePushPreferences(true)" class="w-4 h-4 accent-[#588B76] cursor-pointer" />
+                  </label>
+                  <label class="flex items-center justify-between text-xs font-semibold cursor-pointer py-0.5">
+                    <span data-i18n="prefRedeems">Shop redeems</span>
+                    <input id="pushPrefRedeems" type="checkbox" checked onchange="saveRolePushPreferences(true)" class="w-4 h-4 accent-[#588B76] cursor-pointer" />
+                  </label>
+                  <label class="flex items-center justify-between text-xs font-semibold cursor-pointer py-0.5">
+                    <span data-i18n="prefChat">New Chat messages</span>
+                    <input id="pushPrefChat" type="checkbox" checked onchange="saveRolePushPreferences(true)" class="w-4 h-4 accent-[#588B76] cursor-pointer" />
+                  </label>
+                </div>
+
+                <p id="pushNotifHelpText" class="text-[11px] opacity-65 leading-snug">
+                  Push alerts are sent to devices subscribed to this role, even when BunnyPoints is closed.
+                </p>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-14 h-14 rounded-full themed-accent-btn flex items-center justify-center overflow-hidden shrink-0 border-2 border-white shadow-xs">
+                    <img id="settingsAvatarPreviewImg" src="" alt="Avatar" class="hidden w-full h-full object-cover" />
+                    <span id="settingsAvatarFallbackEmoji" class="text-xl">🐰</span>
+                  </div>
+                  <div class="truncate">
+                    <div id="settingsAvatarTitle" class="font-bold text-sm truncate">Profile Photo</div>
+                    <div data-i18n="autoCompressed" class="text-xs opacity-70">Auto-compressed for fast cloud sync</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label data-i18n="uploadBtn" class="px-3.5 py-2 rounded-full themed-secondary-btn font-bold text-xs cursor-pointer active:scale-95 transition">
+                    📷 Upload
+                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileAvatarUpload(event)" />
+                  </label>
+                  <button type="button" id="removeAvatarBtn" onclick="removeCurrentProfileAvatar()"
+                    class="hidden w-8 h-8 rounded-full surface-soft font-bold text-xs flex items-center justify-center cursor-pointer">✕</button>
+                </div>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-5 space-y-3">
+                <div>
+                  <div data-i18n="yourLocalTimeTitle" class="font-bold text-sm">Your local time 🌍</div>
+                  <div data-i18n="yourLocalTimeDesc" class="text-xs opacity-70">Optional: let your partner see your current local time.</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="profileCountryInput" type="text" data-i18n-placeholder="countryPlaceholder" placeholder="Country (optional)" class="w-full px-3.5 py-2 rounded-2xl themed-input text-xs font-semibold focus:outline-none" />
+                  <input id="profileCityInput" type="text" data-i18n-placeholder="cityPlaceholder" placeholder="City (optional)" class="w-full px-3.5 py-2 rounded-2xl themed-input text-xs font-semibold focus:outline-none" />
+                </div>
+                <select id="profileTimezoneInput" class="w-full px-3.5 py-2.5 rounded-2xl themed-input text-xs font-semibold focus:outline-none">
+                  <option value="">Choose time zone</option>
+                  <option value="America/Argentina/Buenos_Aires">Argentina / Buenos Aires (GMT-3)</option>
+                  <option value="America/Mexico_City">Mexico City (CST/CDT)</option>
+                  <option value="America/Bogota">Bogotá / Lima (GMT-5)</option>
+                  <option value="America/Santiago">Santiago (GMT-4/-3)</option>
+                  <option value="America/New_York">New York / Eastern Time</option>
+                  <option value="America/Chicago">Chicago / Central Time</option>
+                  <option value="America/Denver">Denver / Mountain Time</option>
+                  <option value="America/Los_Angeles">Los Angeles / Pacific Time</option>
+                  <option value="Europe/Madrid">Madrid / Paris / Berlin (CET)</option>
+                  <option value="Europe/London">London (GMT/BST)</option>
+                  <option value="Asia/Tokyo">Tokyo (JST)</option>
+                </select>
+                <button type="button" onclick="saveLocalTimeProfile()" data-i18n="saveTimeZoneBtn"
+                  class="w-full py-2.5 rounded-2xl themed-secondary-btn font-bold text-xs active:scale-95 transition cursor-pointer">Save time zone</button>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="surface-card rounded-[24px] p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <div data-i18n="sharedSpaceCode" class="text-xs font-bold opacity-70">Shared Space Code</div>
+                    <div id="settingsRoomCodeDisplay" class="text-lg font-bold tracking-wider">BUNNY-0000</div>
+                  </div>
+                  <span id="settingsSyncStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full themed-secondary-btn">☁️ Synced</span>
+                </div>
+                <p data-i18n="shareInviteDesc" class="text-xs opacity-75">Share your invite link or Room Code so your partner connects to this exact space.</p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button type="button" onclick="copyInviteLink()" data-i18n="copyInviteBtn"
+                    class="py-2.5 px-3 rounded-2xl themed-accent-btn font-bold text-xs active:scale-95 transition cursor-pointer">🔗 Copy Invite Link</button>
+                  <button type="button" onclick="leaveSpaceToWelcome()" data-i18n="leaveSpaceBtn"
+                    class="py-2.5 px-3 rounded-2xl surface-soft font-bold text-xs active:scale-95 transition cursor-pointer">🚪 Switch / Leave Space</button>
+                </div>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-5 flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm" id="settingsRoleTitle">Bunny Mode Active 🐰</div>
+                  <div class="text-xs opacity-70" id="settingsRoleSubtitle">Unlock Owner Mode with your 4-digit PIN</div>
+                </div>
+                <button type="button" onclick="handleRoleToggle()" id="settingsRoleToggleBtn"
+                  class="px-4 py-2 rounded-full themed-secondary-btn font-bold text-xs shrink-0 active:scale-95 transition cursor-pointer">Unlock Owner</button>
+              </div>
+
+              <div id="ownerRoomEditCard" class="hidden surface-card rounded-[24px] p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 data-i18n="ownerControlsTitle" class="font-bold text-sm">Owner Controls &amp; Names ♕</h3>
+                  <span data-i18n="ownerOnlyBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full themed-accent-btn">Owner Only</span>
+                </div>
+                <div>
+                  <label id="settingsAnimalNameLabel" class="block text-xs font-bold mb-1.5 opacity-80">Bunny Name</label>
+                  <input id="settingsUserNameInput" type="text" placeholder="e.g. BunBun" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+                </div>
+                <div>
+                  <label data-i18n="ownerGreetingLabel" class="block text-xs font-bold mb-1.5 opacity-80">Owner Title (Greeting Name)</label>
+                  <input id="settingsPartnerNameInput" type="text" data-i18n-placeholder="egOwner" placeholder="e.g. Owner" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+                </div>
+                <div>
+                  <label data-i18n="ownerSubtitleLabel" class="block text-xs font-bold mb-1.5 opacity-80">Owner Subtitle</label>
+                  <input id="settingsPartnerRoleInput" type="text" data-i18n-placeholder="egCaretaker" placeholder="e.g. Caretaker" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+                </div>
+                <div>
+                  <label data-i18n="ownerPinLabel" class="block text-xs font-bold mb-1.5 opacity-80">4-Digit Owner PIN</label>
+                  <input id="settingsOwnerPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="1234" class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-sm tracking-widest focus:outline-none" />
+                </div>
+                <button type="button" onclick="saveSettingsFromTab()" data-i18n="saveSettingsBtn"
+                  class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Save Space Settings 🐾</button>
+              </div>
+
+              <div class="surface-card rounded-[24px] p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-i18n="language" class="font-bold text-sm">Language</span>
+                  <select id="settingsLanguageSelect" onchange="setLanguage(this.value)" class="px-3 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none cursor-pointer">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span data-i18n="colorTheme" class="font-bold text-sm">Color Theme</span>
+                  <select id="settingsPaletteSelect" onchange="setThemePalette(this.value)" class="px-3 py-1.5 rounded-xl themed-input font-bold text-xs focus:outline-none cursor-pointer"></select>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t" style="border-color: var(--border-soft);">
+                  <div>
+                    <div data-i18n="dayNightMode" class="font-bold text-sm">Day / Night Mode</div>
+                    <div id="themeModeLabel" class="text-xs opacity-70">Pastel Pink (Day)</div>
+                  </div>
+                  <button type="button" onclick="toggleTheme()" data-i18n="switchDayNightBtn"
+                    class="px-4 py-2 rounded-full themed-secondary-btn font-bold text-xs active:scale-95 transition cursor-pointer">Switch Day/Night</button>
+                </div>
+              </div>
+
+              <div id="ownerResetCard" class="hidden surface-card rounded-[24px] p-4 flex items-center justify-between">
+                <div>
+                  <div data-i18n="resetSpaceTitle" class="font-bold text-sm">Reset Space Data</div>
+                  <div data-i18n="resetSpaceDesc" class="text-xs opacity-70">Reset points to 0 &amp; restore defaults</div>
+                </div>
+                <button type="button" onclick="openConfirmResetModal()" data-i18n="resetBtn"
+                  class="px-4 py-2 rounded-full border themed-highlight-text font-bold text-xs active:scale-95 transition cursor-pointer"
+                  style="border-color: var(--accent-highlight);">Reset</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  
+    <!-- Barra de navegación inferior (móvil) -->
+  <nav id="bottomNavBar" class="nav-bar md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe hidden">
+    <div class="max-w-md mx-auto grid grid-cols-5 py-2.5 px-1">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-1 py-1 bottom-nav-active transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg>
+        <span data-i18n="navHome" class="text-[10px]">Home</span>
+      </button>
+
+      <button type="button" onclick="switchTab('tasks')" id="nav-tasks" class="relative flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors cursor-pointer">
+        <span id="navTasksBadge" class="hidden absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full themed-accent-btn text-[9px] font-bold flex items-center justify-center">0</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-i18n="navTasks" class="text-[10px]">Tasks</span>
+      </button>
+
+      <button type="button" onclick="switchTab('chat')" id="nav-chat" class="relative flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors cursor-pointer">
+        <span id="navChatBadge" class="hidden absolute top-0.5 right-4 min-w-[16px] h-4 px-1 rounded-full themed-accent-btn text-[9px] font-bold flex items-center justify-center">0</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="navChat" class="text-[10px]">Chat</span>
+      </button>
+
+      <button type="button" onclick="switchTab('shop')" id="nav-shop" class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span data-i18n="navShop" class="text-[10px]">Shop</span>
+      </button>
+
+      <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center gap-1 py-1 opacity-60 font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navSettings" class="text-[10px]">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL 1: LOG POINTS -->
+  <div id="pointsModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 id="pointsModalTitle" class="text-lg font-bold">Log BunnyPoints 🥕</h3>
+        <button type="button" onclick="closeModal('pointsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-soft">
+        <button type="button" id="modeAddBtn" onclick="setPointsMode('add')" data-i18n="earnPointsBtn" class="py-2 rounded-xl themed-secondary-btn font-bold text-xs transition cursor-pointer">+ Earn Points</button>
+        <button type="button" id="modeSubBtn" onclick="setPointsMode('sub')" data-i18n="deductPointsBtn" class="py-2 rounded-xl opacity-70 font-bold text-xs transition cursor-pointer">- Deduct Points</button>
+      </div>
+      <div>
+        <label data-i18n="amountLabel" class="block text-xs font-bold mb-1 opacity-80">Amount</label>
+        <input id="pointsAmountInput" type="number" min="1" value="15" class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-base focus:outline-none" />
+      </div>
+      <div>
+        <label data-i18n="noteReasonLabel" class="block text-xs font-bold mb-1 opacity-80">Note / Reason</label>
+        <input id="pointsReasonInput" type="text" data-i18n-placeholder="egReason" placeholder="e.g. Finished chores, Extra cute today!" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+      </div>
+      <button type="button" onclick="submitPointsModal()" data-i18n="confirmPointsBtn" class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Confirm Points ⋆˙⟡</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD REWARD -->
+  <div id="addRewardModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="newShopRewardTitle" class="text-lg font-bold">New Shop Reward ˚. ᵎᵎ</h3>
+        <button type="button" onclick="closeModal('addRewardModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="col-span-1">
+          <label data-i18n="iconLabel" class="block text-xs font-bold mb-1 opacity-80">Icon</label>
+          <input id="rewardEmojiInput" type="text" value="🍓" maxlength="2" class="w-full px-2 py-2.5 text-center rounded-2xl themed-input font-bold text-base focus:outline-none" />
+        </div>
+        <div class="col-span-3">
+          <label data-i18n="rewardTitleLabel" class="block text-xs font-bold mb-1 opacity-80">Reward Title</label>
+          <input id="rewardTitleInput" type="text" data-i18n-placeholder="egReward" placeholder="e.g. Strawberry Matcha" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+        </div>
+      </div>
+      <div>
+        <label id="rewardCostLabel" class="block text-xs font-bold mb-1 opacity-80">Cost (BunnyPoints)</label>
+        <input id="rewardCostInput" type="number" min="1" value="50" class="w-full px-4 py-2.5 rounded-2xl themed-input font-bold text-sm focus:outline-none" />
+      </div>
+      <button type="button" onclick="submitNewReward()" data-i18n="addToShopBtn" class="w-full py-3 rounded-2xl themed-secondary-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Add to the Shop</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD TASK -->
+  <div id="addTaskModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="addTaskModalTitle" class="text-lg font-bold">New Bunny Task .☘︎ ݁˖</h3>
+        <button type="button" onclick="closeModal('addTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="col-span-1">
+          <label data-i18n="iconLabel" class="block text-xs font-bold mb-1 opacity-80">Icon</label>
+          <input id="taskEmojiInput" type="text" value="💧" maxlength="2" class="w-full px-2 py-2.5 text-center rounded-2xl themed-input font-bold text-base focus:outline-none" />
+        </div>
+        <div class="col-span-3">
+          <label data-i18n="taskDescLabel" class="block text-xs font-bold mb-1 opacity-80">Task Description</label>
+          <input id="taskTitleInput" type="text" data-i18n-placeholder="egTask" placeholder="e.g. Lunch or Paint a bit" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label data-i18n="rewardPtsLabel" class="block text-xs font-bold mb-1 opacity-80">Reward (+ pts)</label>
+          <input id="taskPointsInput" type="number" min="1" value="15" class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-bold text-sm focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="penaltyPtsLabel" class="block text-xs font-bold mb-1 opacity-80">Penalty if Rejected (pts)</label>
+          <input id="taskPenaltyInput" type="number" min="0" value="5" class="w-full px-3.5 py-2.5 rounded-2xl themed-input font-bold text-sm focus:outline-none" />
+        </div>
+      </div>
+      <div class="surface-soft rounded-2xl p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <div>
+            <div data-i18n="scheduledTimeLabel" class="text-xs font-bold">Scheduled Time (Optional) ⏰</div>
+            <div id="scheduledTimeDesc" class="text-[11px] opacity-70">Notifies in local time zone</div>
+          </div>
+          <button type="button" onclick="setScheduledTimePreset('')" data-i18n="clearTimeBtn" class="text-[11px] font-bold themed-highlight-text underline cursor-pointer">Clear time</button>
+        </div>
+        <input id="taskScheduledTimeInput" type="time" class="w-full px-3.5 py-2 rounded-xl themed-input font-bold text-sm focus:outline-none" />
+      </div>
+      <div class="surface-soft rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div data-i18n="requireProofLabel" class="text-xs font-bold">Require Proof? 📷</div>
+            <div id="requireProofDesc" class="text-[11px] opacity-70">Must attach photo or short video</div>
+          </div>
+          <button type="button" id="taskRequireProofToggle" onclick="toggleTaskProofSwitch()" role="switch" aria-checked="false"
+            class="w-12 h-7 rounded-full themed-toggle-off p-1 transition-colors flex items-center cursor-pointer">
+            <span id="taskRequireProofKnob" class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform"></span>
+          </button>
+        </div>
+        <div id="taskProofHintWrapper" class="hidden pt-1">
+          <label data-i18n="whatProofLabel" class="block text-[11px] font-bold mb-1 opacity-80">What proof is needed?</label>
+          <input id="taskProofHintInput" type="text" data-i18n-placeholder="egProof" placeholder="e.g. Photo / Screenshot or 5 sec video" class="w-full px-3 py-2 rounded-xl themed-input font-semibold text-xs focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <div data-i18n="repeatableLabel" class="text-xs font-bold">Daily / Repeatable Habit 🔄</div>
+          <div data-i18n="repeatableDesc" class="text-[11px] opacity-70">Easily reset task after approval</div>
+        </div>
+        <button type="button" id="taskRepeatableToggle" onclick="toggleTaskRepeatableSwitch()" role="switch" aria-checked="true"
+          class="w-12 h-7 rounded-full themed-toggle-on p-1 transition-colors flex items-center cursor-pointer">
+          <span id="taskRepeatableKnob" class="w-5 h-5 rounded-full bg-white shadow-xs translate-x-5 transition-transform"></span>
+        </button>
+      </div>
+      <button type="button" id="submitNewTaskBtn" onclick="submitNewTask()" class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Add Task .✦ ݁˖</button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SUBMIT PROOF -->
+  <div id="submitProofModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="attachProofTitle" class="text-lg font-bold">Attach Proof 📷✨</h3>
+        <button type="button" onclick="closeModal('submitProofModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="surface-soft rounded-2xl p-3">
+        <div id="proofModalTaskTitle" class="font-bold text-sm">Task Title</div>
+        <div id="proofModalRequirementHint" class="text-xs themed-highlight-text font-semibold mt-0.5">Required</div>
+      </div>
+      <div>
+        <label data-i18n="selectMediaLabel" class="block text-xs font-bold mb-1.5 opacity-80">Select Photo or Short Video (max ~5 sec)</label>
+        <label class="w-full py-4 px-3 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-1 cursor-pointer hover:opacity-90 transition" style="border-color: var(--accent-highlight);">
+          <span class="text-2xl">📸</span>
+          <span id="proofFileLabelText" data-i18n="tapChooseMedia" class="text-xs font-bold">Tap to choose photo or short video</span>
+          <span data-i18n="mediaHint" class="text-[10px] opacity-65">Images auto-compress • Keep videos short (3–5s)</span>
+          <input id="proofFileInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleProofFileSelected(event)" />
+        </label>
+      </div>
+      <div id="proofPreviewContainer" class="hidden rounded-2xl overflow-hidden border surface-soft p-2 text-center">
+        <img id="proofImagePreview" src="" alt="Proof preview" class="hidden max-h-48 mx-auto rounded-xl object-contain" />
+        <video id="proofVideoPreview" controls playsinline class="hidden max-h-48 mx-auto rounded-xl"></video>
+        <div id="proofFileMetaText" class="text-[11px] font-bold opacity-75 mt-1.5"></div>
+      </div>
+      <div>
+        <label data-i18n="optionalNoteLabel" class="block text-xs font-bold mb-1 opacity-80">Optional Note for Owner</label>
+        <input id="proofBunnyNoteInput" type="text" placeholder="e.g. All done! 💧" class="w-full px-4 py-2.5 rounded-2xl themed-input font-semibold text-sm focus:outline-none" />
+      </div>
+      <button type="button" onclick="confirmSubmitProof()" data-i18n="sendReviewBtn" class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Send for Owner Review ⏳</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5: REVIEW SUBMISSION -->
+  <div id="reviewTaskModal" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop my-auto">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="reviewSubmissionTitle" class="text-lg font-bold">Review Task Submission ♕</h3>
+        <button type="button" onclick="closeModal('reviewTaskModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <div class="surface-soft rounded-2xl p-3 space-y-1">
+        <div id="reviewTaskTitle" class="font-bold text-sm">Task Name</div>
+        <div id="reviewTaskMeta" class="text-xs opacity-75">Submitted</div>
+        <div id="reviewBunnyNote" class="text-xs font-semibold italic pt-1 hidden"></div>
+      </div>
+      <div id="reviewMediaBox" class="rounded-2xl overflow-hidden surface-soft p-2.5 text-center">
+        <div id="reviewNoMediaNotice" data-i18n="noAttachmentNotice" class="hidden py-3 text-xs font-semibold opacity-75">✨ No attachment required for this task</div>
+        <img id="reviewImageDisplay" src="" alt="Submitted proof" onclick="openFullscreenImage(this.src)" class="hidden max-h-60 mx-auto rounded-xl object-contain cursor-zoom-in" />
+        <video id="reviewVideoDisplay" controls playsinline class="hidden max-h-60 mx-auto rounded-xl"></video>
+        <div id="reviewTapZoomHint" data-i18n="tapZoomHint" class="hidden text-[10px] opacity-65 mt-1">Tap photo to view full screen</div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label data-i18n="acceptRewardLabel" class="block text-[11px] font-bold mb-1 opacity-80">Accept Reward (+ pts)</label>
+          <input id="reviewAcceptPointsInput" type="number" min="0" value="15" class="w-full px-3 py-2 rounded-xl themed-input font-bold text-sm focus:outline-none" />
+        </div>
+        <div>
+          <label data-i18n="rejectPenaltyLabel" class="block text-[11px] font-bold mb-1 opacity-80">Reject Penalty (- pts)</label>
+          <input id="reviewRejectPenaltyInput" type="number" min="0" value="5" class="w-full px-3 py-2 rounded-xl themed-input font-bold text-sm focus:outline-none" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="handleOwnerRejectTask()" data-i18n="rejectBtn" class="py-3 rounded-2xl surface-soft themed-highlight-text font-bold text-xs active:scale-95 transition cursor-pointer">✕ Reject</button>
+        <button type="button" onclick="handleOwnerAcceptTask()" data-i18n="acceptAwardBtn" class="py-3 rounded-2xl themed-secondary-btn font-bold text-xs shadow-sm active:scale-95 transition cursor-pointer">✓ Accept &amp; Award</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: FULLSCREEN IMAGE -->
+  <div id="fullscreenImageModal" onclick="closeModal('fullscreenImageModal')" class="fixed inset-0 bg-black/85 z-50 hidden flex items-center justify-center p-4 cursor-zoom-out">
+    <img id="fullscreenImageEl" src="" alt="Full screen proof" class="max-w-full max-h-full rounded-2xl shadow-2xl object-contain" />
+  </div>
+
+  <!-- MODAL 7: OWNER PIN -->
+  <div id="pinModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 data-i18n="unlockOwnerTitle" class="text-lg font-bold">Unlock Owner Mode 🔐</h3>
+        <button type="button" onclick="closeModal('pinModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+      </div>
+      <p id="pinModalDesc" class="text-xs opacity-75">Enter this space's 4-digit Owner PIN.</p>
+      <div>
+        <label data-i18n="ownerPinLabel" class="block text-xs font-bold mb-1 opacity-80">4-Digit Owner PIN</label>
+        <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-4 py-3 rounded-2xl themed-input font-bold text-center text-lg tracking-[0.5em] focus:outline-none" />
+      </div>
+      <button type="button" onclick="submitOwnerPin()" data-i18n="enterOwnerBtn" class="w-full py-3 rounded-2xl themed-accent-btn font-bold text-sm shadow-sm active:scale-98 transition cursor-pointer">Enter Owner Mode ♕</button>
+    </div>
+  </div>
+
+  <!-- MODAL 8: NOTIFICATIONS CENTER -->
+  <div id="alertsModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="surface-card w-full max-w-sm rounded-[28px] p-6 space-y-4 animate-pop max-h-[82vh] flex flex-col">
+      <div class="flex items-center justify-between shrink-0">
+        <div>
+          <h3 data-i18n="notificationsTitle" class="text-lg font-bold">Notifications 🔔</h3>
+          <p id="alertsRoleSubtitle" class="text-[11px] opacity-70">Alerts for your current mode</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="clearAlertsForCurrentRole()" data-i18n="clearBtn" class="text-xs font-bold themed-highlight-text px-2.5 py-1 rounded-full surface-soft cursor-pointer">Clear</button>
+          <button type="button" onclick="closeModal('alertsModal')" class="w-8 h-8 rounded-full surface-soft flex items-center justify-center font-bold text-sm cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div id="alertsListContainer" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 9: RESET CONFIRMATION -->
+  <div id="resetModal" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
+      <div id="resetModalEmoji" class="text-3xl">🐰💭</div>
+      <h3 id="resetModalTitle" class="text-base font-bold">Reset all BunnyPoints?</h3>
+      <p data-i18n="resetModalDesc" class="text-xs opacity-75">This will set the balance back to 0 and restore default tasks &amp; rewards for this space.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeModal('resetModal')" data-i18n="cancelBtn" class="py-2.5 rounded-2xl surface-soft font-bold text-xs cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmResetApp()" data-i18n="yesResetBtn" class="py-2.5 rounded-2xl themed-accent-btn font-bold text-xs cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10: CONFIRM ANIMAL CHANGE -->
+  <div id="confirmAnimalModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-xs rounded-[28px] p-6 text-center space-y-4 animate-pop">
+      <div id="confirmAnimalEmoji" class="text-4xl">🐶</div>
+      <h3 id="confirmAnimalTitle" class="text-base font-bold">Switch to PuppyPoints?</h3>
+      <p id="confirmAnimalDesc" class="text-xs opacity-75 leading-relaxed">This will update the title, room code example, and signature theme.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="cancelAnimalChange()" data-i18n="cancelBtn" class="py-2.5 rounded-2xl surface-soft font-bold text-xs cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmAnimalChange()" data-i18n="confirmBtn" class="py-2.5 rounded-2xl themed-accent-btn font-bold text-xs cursor-pointer">Confirm ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-[#2E3331] text-white text-xs font-bold shadow-lg flex items-center gap-2">✨ Saved!</div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
