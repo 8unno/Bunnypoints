@@ -166,7 +166,7 @@ const I18N = {
     clearChat: 'Clear chat',
     chatPlaceholder: 'Write a cute message...',
     sendBtn: 'Send ❤︎',
-    ledgerSubtitle: 'Every hop, treat & reward logged',
+    ledgerSubtitle: 'Every step, treat & reward logged',
     logEntryBtn: '+ Log Entry',
     clearHistoryBtn: 'Clear activity history',
     ownersShopTitle: "Owner's Shop ݁ ˖Ი𐑼⋆",
@@ -400,7 +400,7 @@ const EXAMPLE_TASKS = [
 ];
 
 const EXAMPLE_REWARDS = [
-  { id: 1, emoji: '🐰', title: 'Example: Head Pats & Cuddles', cost: 25, isPlaceholder: true },
+  { id: 1, emoji: '🛌', title: 'Example: Head Pats & Cuddles', cost: 25, isPlaceholder: true },
   { id: 2, emoji: '🍰', title: 'Example: Sweet Treat', cost: 75, isPlaceholder: true }
 ];
 
