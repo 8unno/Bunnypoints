@@ -248,6 +248,8 @@ const I18N = {
     cancelBtn: 'Cancel',
     yesResetBtn: 'Yes, Reset',
     confirmBtn: 'Confirm ✨',
+    subTabRewards: 'Rewards',
+    subTabPunishments: 'Punishments',
     palettes: {
       blush: ['Pastel Pink (Day)', 'Pastel Pink (Night)'],
       neutral: ['Sage Green (Day)', 'Sage Green (Night)'],
@@ -256,8 +258,8 @@ const I18N = {
       'puppy-caramel': ['Puppy Caramel (Day)', 'Puppy Caramel (Night)'],
       'fawn-moss': ['Fawn Moss (Day)', 'Fawn Moss (Night)'],
       'cub-honey': ['Cub Honey (Day)', 'Cub Honey (Night)'],
-      'wolf-forest': ['Wolf Forest (Day)', 'Wolf Forest (Night)']
-    }
+      'wolf-forest': ['Wolf Forest (Day)', 'Wolf Forest (Night)'],
+    }    
   },
   es: {
     language: 'Idioma',
@@ -383,6 +385,8 @@ const I18N = {
       'cub-honey': ['Osito Miel (Día)', 'Osito Miel (Noche)'],
       'wolf-forest': ['Lobo Bosque (Día)', 'Lobo Bosque (Noche)']
     }
+    subTabRewards: 'Premios',
+    subTabPunishments: 'Castigos',
   }
 };
 
