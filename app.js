@@ -420,6 +420,7 @@ const DEFAULT_ROOM_DATA = {
   bunnyLastSeen: 0,
   ownerLastSeen: 0,
   messages: [],
+  punishments: [],
   bunnyReadChatId: 0,
   ownerReadChatId: 0,
   bunnyTimezone: '',
@@ -675,7 +676,8 @@ function sanitizeRoomData(raw) {
     notifications: Array.isArray(parsed.notifications) ? parsed.notifications : [],
     messages: Array.isArray(parsed.messages) ? parsed.messages : [],
     bunnyPushPrefs: { ...DEFAULT_ROOM_DATA.bunnyPushPrefs, ...(parsed.bunnyPushPrefs || {}) },
-    ownerPushPrefs: { ...DEFAULT_ROOM_DATA.ownerPushPrefs, ...(parsed.ownerPushPrefs || {}) }
+    ownerPushPrefs: { ...DEFAULT_ROOM_DATA.ownerPushPrefs, ...(parsed.ownerPushPrefs || {}) },
+    punishments: Array.isArray(parsed.punishments) ? parsed.punishments : [],
   };
 }
 
@@ -1998,6 +2000,54 @@ function showToast(message) {
   }, 2600);
 }
 
+let activeShopSubTab = 'rewards';
+
+function switchShopSubTab(tab = 'rewards') {
+  if (tab === 'punishments' && !isOwnerMode) {
+    tab = 'rewards';
+  }
+
+  activeShopSubTab = tab;
+
+  const rewardsTab = document.getElementById('subTabRewards');
+  const punishmentsTab = document.getElementById('subTabPunishments');
+  const rewardsPanel = document.getElementById('shopPanelRewards');
+  const punishmentsPanel = document.getElementById('shopPanelPunishments');
+  const addRewardBtn = document.getElementById('shopAddRewardBtn');
+
+  const isRewards = tab === 'rewards';
+
+  if (rewardsPanel) rewardsPanel.classList.toggle('hidden', !isRewards);
+  if (punishmentsPanel) punishmentsPanel.classList.toggle('hidden', isRewards);
+
+  if (addRewardBtn) {
+    addRewardBtn.classList.toggle('hidden', !(isOwnerMode && isRewards));
+  }
+
+  if (rewardsTab) {
+    rewardsTab.classList.toggle('opacity-70', !isRewards);
+    rewardsTab.classList.toggle('themed-accent-btn', isRewards);
+  }
+
+  if (punishmentsTab) {
+    punishmentsTab.classList.toggle('opacity-70', isRewards);
+    punishmentsTab.classList.toggle('themed-accent-btn', !isRewards);
+  }
+}
+
+function syncShopSubTabsForRole() {
+  const punishmentsTab = document.getElementById('subTabPunishments');
+  if (punishmentsTab) {
+    punishmentsTab.classList.toggle('hidden', !isOwnerMode);
+  }
+
+  if (!isOwnerMode && activeShopSubTab === 'punishments') {
+    switchShopSubTab('rewards');
+  } else {
+    switchShopSubTab(activeShopSubTab);
+  }
+}
+
 function switchTab(tabName) {
   currentActiveTab = tabName;
   const views = ['home', 'tasks', 'chat', 'ledger', 'shop', 'settings'];
@@ -2029,6 +2079,257 @@ function switchTab(tabName) {
     setTimeout(scrollChatToBottom, 50);
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let punishmentSendMode = 'single'; // 'single' | 'pick_two'
+let selectedPunishmentIds = [];
+
+function setPunishmentSendMode(mode) {
+  punishmentSendMode = mode === 'pick_two' ? 'pick_two' : 'single';
+  const maxSel = punishmentSendMode === 'pick_two' ? 2 : 1;
+  if (selectedPunishmentIds.length > maxSel) {
+    selectedPunishmentIds = selectedPunishmentIds.slice(0, maxSel);
+  }
+  renderPunishmentsPanel();
+}
+
+function togglePunishmentSelection(punishmentId) {
+  if (!isOwnerMode) return;
+  const maxSel = punishmentSendMode === 'pick_two' ? 2 : 1;
+  const idx = selectedPunishmentIds.indexOf(punishmentId);
+
+  if (idx !== -1) {
+    selectedPunishmentIds.splice(idx, 1);
+  } else {
+    if (maxSel === 1) {
+      selectedPunishmentIds = [punishmentId];
+    } else {
+      if (selectedPunishmentIds.length >= 2) {
+        selectedPunishmentIds.shift();
+      }
+      selectedPunishmentIds.push(punishmentId);
+    }
+  }
+  renderPunishmentsPanel();
+}
+
+async function submitNewPunishment() {
+  if (!isOwnerMode) {
+    showToast(t('Unlock Owner Mode first ♕', 'Desbloqueá primero el Modo Dueño ♕'));
+    return;
+  }
+  const emojiEl = document.getElementById('punishmentEmojiInput');
+  const titleEl = document.getElementById('punishmentTitleInput');
+  const emoji = (emojiEl?.value || '🥀').trim() || '🥀';
+  const title = (titleEl?.value || '').trim();
+
+  if (!title) {
+    showToast(t('Enter a punishment first!', '¡Escribí primero un castigo!'));
+    return;
+  }
+
+  if (!Array.isArray(state.punishments)) state.punishments = [];
+  const created = {
+    id: Date.now() + Math.floor(Math.random() * 100),
+    emoji,
+    title
+  };
+  state.punishments.push(created);
+
+  const maxSel = punishmentSendMode === 'pick_two' ? 2 : 1;
+  if (selectedPunishmentIds.length < maxSel) {
+    selectedPunishmentIds.push(created.id);
+  }
+
+  if (titleEl) titleEl.value = '';
+  await saveState();
+  showToast(t('Punishment added!', '¡Castigo agregado!'));
+}
+
+async function deletePunishment(punishmentId) {
+  if (!isOwnerMode) return;
+  state.punishments = (state.punishments || []).filter(p => p.id !== punishmentId);
+  selectedPunishmentIds = selectedPunishmentIds.filter(id => id !== punishmentId);
+  await saveState();
+  showToast(t('Punishment removed', 'Castigo eliminado'));
+}
+
+async function sendPunishmentToChat() {
+  if (!isOwnerMode) return;
+  const list = state.punishments || [];
+  const chosen = list.filter(p => selectedPunishmentIds.includes(p.id));
+  const needed = punishmentSendMode === 'pick_two' ? 2 : 1;
+
+  if (chosen.length < needed) {
+    showToast(
+      needed === 2
+        ? t('Select 2 punishments so your partner can choose 1 of 2.', 'Seleccioná 2 castigos para que elijan 1 de los 2.')
+        : t('Select 1 punishment to send.', 'Seleccioná 1 castigo para enviar.')
+    );
+    return;
+  }
+
+  const senderName = getDisplayPartnerName();
+  const msgId = Date.now();
+  const isChoice = punishmentSendMode === 'pick_two';
+
+  const cardMsg = {
+    id: msgId,
+    sender: 'owner',
+    senderName,
+    type: isChoice ? 'punishment_choice' : 'punishment_single',
+    options: chosen.slice(0, needed).map(p => ({ id: p.id, emoji: p.emoji, title: p.title })),
+    chosenOptionId: null,
+    time: formatNow()
+  };
+
+  if (!Array.isArray(state.messages)) state.messages = [];
+  state.messages.push(cardMsg);
+  state.messages = state.messages.slice(-80);
+  state.ownerReadChatId = msgId;
+
+  const previewText = isChoice
+    ? `${chosen[0].emoji} ${chosen[0].title} / ${chosen[1].emoji} ${chosen[1].title}`
+    : `${chosen[0].emoji} ${chosen[0].title}`;
+
+  pushSharedNotification(
+    'bunny',
+    '🥀',
+    isChoice
+      ? t(`2 punishments from ${senderName} — pick one!`, `2 castigos de ${senderName} — ¡elegí uno!`)
+      : t(`Punishment from ${senderName}`, `Castigo de ${senderName}`),
+    previewText
+  );
+  dispatchRolePushNotification(
+    'bunny',
+    'chat',
+    isChoice ? t('Pick 1 of 2 punishments', 'Elegí 1 de 2 castigos') : t('New punishment', 'Nuevo castigo'),
+    previewText
+  );
+
+  selectedPunishmentIds = [];
+  await saveState();
+  switchTab('chat');
+  setTimeout(scrollChatToBottom, 60);
+}
+
+async function choosePunishmentOption(msgId, optionId) {
+  if (isOwnerMode) return;
+  const msgs = state.messages || [];
+  const msg = msgs.find(m => Number(m.id) === Number(msgId));
+  if (!msg || msg.type !== 'punishment_choice' || msg.chosenOptionId) return;
+
+  const picked = (msg.options || []).find(opt => String(opt.id) === String(optionId));
+  if (!picked) return;
+
+  msg.chosenOptionId = picked.id;
+  msg.chosenLabel = `${picked.emoji} ${picked.title}`;
+
+  const petName = getDisplayUserName();
+  pushSharedNotification(
+    'owner',
+    picked.emoji || '🥀',
+    t(`${petName} picked a punishment`, `${petName} eligió un castigo`),
+    `${picked.emoji} ${picked.title}`
+  );
+  dispatchRolePushNotification(
+    'owner',
+    'chat',
+    t(`${petName} picked a punishment`, `${petName} eligió un castigo`),
+    `${picked.emoji} ${picked.title}`
+  );
+
+  await saveState();
+  setTimeout(scrollChatToBottom, 50);
+}
+
+function renderPunishmentsPanel() {
+  const panel = document.getElementById('shopPanelPunishments');
+  if (!panel) return;
+
+  const list = state.punishments || [];
+  const validIds = new Set(list.map(p => p.id));
+  selectedPunishmentIds = selectedPunishmentIds.filter(id => validIds.has(id));
+
+  const maxSel = punishmentSendMode === 'pick_two' ? 2 : 1;
+  if (selectedPunishmentIds.length > maxSel) {
+    selectedPunishmentIds = selectedPunishmentIds.slice(0, maxSel);
+  }
+
+  const titleEl = document.getElementById('punishmentsCreateTitle');
+  const badgeEl = document.getElementById('punishmentsCountBadge');
+  const titleInput = document.getElementById('punishmentTitleInput');
+  const addBtn = document.getElementById('addPunishmentBtn');
+  const modeLabel = document.getElementById('punishmentSendModeLabel');
+  const singleBtn = document.getElementById('punishmentModeSingleBtn');
+  const pickTwoBtn = document.getElementById('punishmentModePickTwoBtn');
+  const hintEl = document.getElementById('punishmentSelectionHint');
+  const listEl = document.getElementById('punishmentsManageList');
+  const sendBtn = document.getElementById('sendPunishmentCardBtn');
+
+  if (titleEl) titleEl.textContent = t('New Punishment', 'Nuevo castigo');
+  if (badgeEl) badgeEl.textContent = `${list.length}`;
+  if (titleInput) titleInput.placeholder = t('e.g. No sweet treats today', 'ej. Sin dulces hoy');
+  if (addBtn) addBtn.textContent = t('+ Add', '+ Agregar');
+  if (modeLabel) modeLabel.textContent = t('Send to Chat as Card', 'Enviar al chat como tarjeta');
+  if (sendBtn) sendBtn.textContent = t('Send Punishment Card 💬', 'Enviar tarjeta de castigo 💬');
+
+  const isPickTwo = punishmentSendMode === 'pick_two';
+  if (singleBtn) {
+    singleBtn.textContent = t('1 Choice', '1 castigo');
+    singleBtn.className = `px-3 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${!isPickTwo ? 'themed-accent-btn' : 'opacity-75'}`;
+  }
+  if (pickTwoBtn) {
+    pickTwoBtn.textContent = t('Pick 1 of 2', 'Elegir 1 de 2');
+    pickTwoBtn.className = `px-3 py-1 rounded-lg font-bold text-xs transition cursor-pointer ${isPickTwo ? 'themed-accent-btn' : 'opacity-75'}`;
+  }
+
+  if (hintEl) {
+    hintEl.textContent = isPickTwo
+      ? t(
+          `Pick 2 punishments (${selectedPunishmentIds.length}/2 selected) so ${getDisplayUserName()} can choose one in chat.`,
+          `Elegí 2 castigos (${selectedPunishmentIds.length}/2 seleccionados) para que ${getDisplayUserName()} elija uno en el chat.`
+        )
+      : t(
+          `Pick 1 punishment (${selectedPunishmentIds.length}/1 selected) to send directly in chat.`,
+          `Elegí 1 castigo (${selectedPunishmentIds.length}/1 seleccionado) para enviarlo directo al chat.`
+        );
+  }
+
+  if (!listEl) return;
+  if (list.length === 0) {
+    listEl.innerHTML = `
+      <div class="surface-soft rounded-2xl p-4 text-center text-xs opacity-70">
+        ${t('No punishments saved yet. Add one above.', 'Todavía no hay castigos guardados. Agregá uno arriba.')}
+      </div>`;
+    return;
+  }
+
+  listEl.innerHTML = list.map(p => {
+    const selIndex = selectedPunishmentIds.indexOf(p.id);
+    const isSelected = selIndex !== -1;
+    return `
+      <div class="surface-soft rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 ${isSelected ? 'ring-2 ring-current' : ''}">
+        <button
+          type="button"
+          onclick="togglePunishmentSelection(${p.id})"
+          class="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+        >
+          <span class="w-6 h-6 rounded-full ${isSelected ? 'themed-accent-btn' : 'bg-black/10'} text-[11px] font-bold flex items-center justify-center shrink-0">
+            ${isSelected ? (isPickTwo ? selIndex + 1 : '✓') : ''}
+          </span>
+          <span class="text-base shrink-0">${escapeHtml(p.emoji || '🥀')}</span>
+          <span class="text-xs md:text-sm font-bold truncate">${escapeHtml(p.title)}</span>
+        </button>
+        <button
+          type="button"
+          onclick="deletePunishment(${p.id})"
+          class="w-7 h-7 rounded-full surface-soft opacity-65 hover:opacity-100 text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>`;
+  }).join('');
 }
 
 function populateSettingsInputs() {
@@ -2657,6 +2958,7 @@ async function deleteReward(rewardId) {
   showToast(t('Reward removed 🐾', 'Recompensa eliminada 🐾'));
 }
 
+
 async function saveLocalTimeProfile() {
   const prefix = isOwnerMode ? 'owner' : 'bunny';
   state[`${prefix}Country`] = document.getElementById('profileCountryInput').value.trim();
@@ -2979,6 +3281,68 @@ function renderPresenceAndChat() {
   const myRole = isOwnerMode ? 'owner' : 'bunny';
   container.innerHTML = msgs.map(m => {
     const isMine = m.sender === myRole;
+
+    if (m.type === 'punishment_single' || m.type === 'punishment_choice') {
+      const opts = Array.isArray(m.options) ? m.options : [];
+      const isChoice = m.type === 'punishment_choice';
+
+      return `
+        <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[88%] ${isMine ? 'self-end' : 'self-start'}">
+          <div class="surface-card rounded-2xl p-3.5 w-full space-y-2.5 border border-current/15">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wide opacity-80">
+                ${isChoice ? t('Pick 1 of 2 Punishments', 'Elegí 1 de 2 castigos') : t('Assigned Punishment', 'Castigo asignado')}
+              </span>
+              <span class="text-xs">🥀</span>
+            </div>
+
+            ${!isChoice ? `
+              <div class="surface-soft rounded-xl px-3 py-2 text-xs md:text-sm font-bold flex items-center gap-2">
+                <span>${escapeHtml(opts[0]?.emoji || '🥀')}</span>
+                <span>${escapeHtml(opts[0]?.title || '')}</span>
+              </div>
+            ` : `
+              <div class="space-y-1.5">
+                ${opts.map(opt => {
+                  const isPicked = String(m.chosenOptionId) === String(opt.id);
+                  const alreadyDecided = Boolean(m.chosenOptionId);
+                  const canPetClick = !isOwnerMode && !alreadyDecided;
+
+                  return `
+                    <button
+                      type="button"
+                      ${canPetClick ? `onclick="choosePunishmentOption(${m.id}, ${opt.id})"` : 'disabled'}
+                      class="w-full px-3 py-2 rounded-xl text-xs md:text-sm font-bold flex items-center justify-between gap-2 text-left transition ${
+                        isPicked
+                          ? 'themed-accent-btn'
+                          : alreadyDecided
+                            ? 'surface-soft opacity-50'
+                            : canPetClick
+                              ? 'surface-soft hover:opacity-90 active:scale-[0.99] cursor-pointer'
+                              : 'surface-soft opacity-85'
+                      }"
+                    >
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="shrink-0">${escapeHtml(opt.emoji || '🥀')}</span>
+                        <span class="truncate">${escapeHtml(opt.title || '')}</span>
+                      </span>
+                      ${isPicked ? '<span class="text-xs shrink-0">✓</span>' : ''}
+                    </button>`;
+                }).join('')}
+              </div>
+              <div class="text-[11px] font-semibold opacity-75">
+                ${m.chosenOptionId
+                  ? t(`Chosen: ${m.chosenLabel || ''}`, `Elegido: ${m.chosenLabel || ''}`)
+                  : (!isOwnerMode
+                    ? t('Tap one option above to choose.', 'Tocá una opción arriba para elegir.')
+                    : t('Waiting for choice...', 'Esperando elección...'))}
+              </div>
+            `}
+          </div>
+          <span class="text-[10px] opacity-60 mt-0.5 px-1">${escapeHtml(m.time || '')}</span>
+        </div>`;
+    }
+
     return `
       <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[82%] ${isMine ? 'self-end' : 'self-start'}">
         <div class="px-3.5 py-2.5 rounded-2xl text-xs md:text-sm font-semibold leading-snug break-words ${isMine ? 'themed-accent-btn rounded-br-xs' : 'surface-soft rounded-bl-xs'}">
@@ -3162,6 +3526,8 @@ function renderAll() {
   document.getElementById('tasksAddBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('ledgerLogEntryBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('shopAddRewardBtn').classList.toggle('hidden', !isOwnerMode);
+  syncShopSubTabsForRole();
+  renderPunishmentsPanel();
   document.getElementById('homeClearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('clearLedgerWrapper').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('clearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
@@ -3404,7 +3770,14 @@ Object.assign(window, {
   requestAnimalChange,
   cancelAnimalChange,
   confirmAnimalChange,
-  spinAndRequestAnimalChange
+  spinAndRequestAnimalChange,
+  switchShopSubTab,
+  setPunishmentSendMode,
+  togglePunishmentSelection,
+  submitNewPunishment,
+  deletePunishment,
+  sendPunishmentToChat,
+  choosePunishmentOption,
 });
 
 initApp();
