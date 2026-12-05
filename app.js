@@ -1557,6 +1557,7 @@ async function initApp() {
   getServiceWorkerRegistration();
   applyAnimalBranding();
   applyEffectiveTheme();
+  refreshWelcomeSyncStatusLabel();
 
   if (firebaseConfig) {
     try {
@@ -1564,21 +1565,25 @@ async function initApp() {
       auth = getAuth(app);
       db = getFirestore(app);
 
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        const cred = await signInWithCustomToken(auth, __initial_auth_token);
-        currentUser = cred.user;
-      } else {
-        const cred = await signInAnonymously(auth);
-        currentUser = cred.user;
-      }
+      const authPromise = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+        ? signInWithCustomToken(auth, __initial_auth_token)
+        : signInAnonymously(auth);
 
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('auth/timeout')), 8000)
+      );
+
+      const cred = await Promise.race([authPromise, timeoutPromise]);
+      currentUser = cred.user;
       isCloudReady = Boolean(currentUser && db);
-      welcomeSyncMode = 'cloud';
-      refreshWelcomeSyncStatusLabel();
+      welcomeSyncMode = isCloudReady ? 'cloud' : 'local';
     } catch (err) {
       console.warn('Aviso al iniciar Firebase:', err);
       isCloudReady = false;
       welcomeSyncMode = 'local';
+      const errCode = err?.code || err?.message || 'error';
+      showToast(t(`Offline mode (${errCode})`, `Modo local (${errCode})`));
+    } finally {
       refreshWelcomeSyncStatusLabel();
     }
   } else {
@@ -1595,6 +1600,8 @@ async function initApp() {
     showWelcomeOverlay();
   }
 }
+
+
 
 function setLanguage(language) {
   currentLanguage = language === 'es' ? 'es' : 'en';
