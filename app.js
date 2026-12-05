@@ -375,6 +375,8 @@ const I18N = {
     cancelBtn: 'Cancelar',
     yesResetBtn: 'Sí, restablecer',
     confirmBtn: 'Confirmar ✨',
+    subTabRewards: 'Premios',
+    subTabPunishments: 'Castigos',
     palettes: {
       blush: ['Rosa Pastel (Día)', 'Rosa Pastel (Noche)'],
       neutral: ['Verde Salvia (Día)', 'Verde Salvia (Noche)'],
@@ -385,8 +387,6 @@ const I18N = {
       'cub-honey': ['Osito Miel (Día)', 'Osito Miel (Noche)'],
       'wolf-forest': ['Lobo Bosque (Día)', 'Lobo Bosque (Noche)']
     }
-    subTabRewards: 'Premios',
-    subTabPunishments: 'Castigos',
   }
 };
 
