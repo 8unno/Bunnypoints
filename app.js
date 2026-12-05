@@ -16,6 +16,7 @@ const PUSH_CONFIG = {
   vapidPublicKey: 'BCGgUKMDu7v0fQgzffd_0mfFz-GAicH5hr3JCHRdHwXeuZpvvSZLLy01SrU2Ov4tdULROHLLVxVCWRIlYuD7UTY'
 };
 
+// Configuración centralizada de animales y textos localizados
 const ANIMAL_THEMES = {
   bunny: {
     key: 'bunny',
@@ -24,13 +25,10 @@ const ANIMAL_THEMES = {
     kaomoji: 'Ი⑅𐑼',
     emoji: '🐰',
     treatEmoji: '🥕',
-    defaultNameEn: 'BunBun',
-    defaultNameEs: 'Conejito',
-    roleLabelEn: 'Bunny',
-    roleLabelEs: 'Conejito',
     codeExample: 'BUNNY-1234',
-    titleEn: 'BunnyPoints Ი⑅𐑼 Cute Rewards Tracker',
-    titleEs: 'BunnyPoints Ი⑅𐑼 Seguimiento de premios',
+    palette: 'bunny-cotton',
+    en: { defaultName: 'BunBun', roleLabel: 'Bunny', title: 'BunnyPoints Ი⑅𐑼 Cute Rewards Tracker' },
+    es: { defaultName: 'Conejito', roleLabel: 'Conejito', title: 'BunnyPoints Ი⑅𐑼 Seguimiento de premios' },
     earsSvg: `
       <svg class="w-11 h-14 md:w-14 md:h-16 -rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
         <path d="M30 78C14 78 8 52 12 24C14.5 7 22 2 30 2C38 2 45.5 7 48 24C52 52 46 78 30 78Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
@@ -48,13 +46,10 @@ const ANIMAL_THEMES = {
     kaomoji: '૮ • ﻌ - ა',
     emoji: '🐶',
     treatEmoji: '🦴',
-    defaultNameEn: 'PupPup',
-    defaultNameEs: 'Perrito',
-    roleLabelEn: 'Puppy',
-    roleLabelEs: 'Perrito',
     codeExample: 'PUPPY-1234',
-    titleEn: 'PuppyPoints ૮ • ﻌ - ა Cute Rewards Tracker',
-    titleEs: 'PuppyPoints ૮ • ﻌ - ა Seguimiento de premios',
+    palette: 'puppy-caramel',
+    en: { defaultName: 'PupPup', roleLabel: 'Puppy', title: 'PuppyPoints ૮ • ﻌ - ა Cute Rewards Tracker' },
+    es: { defaultName: 'Perrito', roleLabel: 'Perrito', title: 'PuppyPoints ૮ • ﻌ - ა Seguimiento de premios' },
     earsSvg: `
       <svg class="w-12 h-14 md:w-14 md:h-16 -rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
         <path d="M38 12C48 14 54 32 50 56C47 71 36 76 24 72C12 68 8 52 14 34C19 18 28 10 38 12Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
@@ -72,13 +67,10 @@ const ANIMAL_THEMES = {
     kaomoji: '૮ ․ ․ ྀིა',
     emoji: '🦌',
     treatEmoji: '🌿',
-    defaultNameEn: 'FawnFawn',
-    defaultNameEs: 'Cervatillo',
-    roleLabelEn: 'Fawn',
-    roleLabelEs: 'Cervatillo',
     codeExample: 'FAWN-1234',
-    titleEn: 'FawnPoints ૮ ․ ․ ྀིა Cute Rewards Tracker',
-    titleEs: 'FawnPoints ૮ ․ ․ ྀིა Seguimiento de premios',
+    palette: 'fawn-moss',
+    en: { defaultName: 'FawnFawn', roleLabel: 'Fawn', title: 'FawnPoints ૮ ․ ․ ྀིა Cute Rewards Tracker' },
+    es: { defaultName: 'Cervatillo', roleLabel: 'Cervatillo', title: 'FawnPoints ૮ ․ ․ ྀིა Seguimiento de premios' },
     earsSvg: `
       <svg class="w-12 h-14 md:w-14 md:h-16 -rotate-12 animate-wiggle" viewBox="0 0 60 80" fill="none">
         <path d="M44 74C24 72 10 52 12 28C13 14 22 8 32 14C44 22 50 46 44 74Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
@@ -96,13 +88,10 @@ const ANIMAL_THEMES = {
     kaomoji: 'ʕ•ᴥ•ʔ',
     emoji: '🐻',
     treatEmoji: '🍯',
-    defaultNameEn: 'Cubby',
-    defaultNameEs: 'Osito',
-    roleLabelEn: 'Cub',
-    roleLabelEs: 'Osito',
     codeExample: 'CUB-1234',
-    titleEn: 'CubPoints ʕ•ᴥ•ʔ Cute Rewards Tracker',
-    titleEs: 'CubPoints ʕ•ᴥ•ʔ Seguimiento de premios',
+    palette: 'cub-honey',
+    en: { defaultName: 'Cubby', roleLabel: 'Cub', title: 'CubPoints ʕ•ᴥ•ʔ Cute Rewards Tracker' },
+    es: { defaultName: 'Osito', roleLabel: 'Osito', title: 'CubPoints ʕ•ᴥ•ʔ Seguimiento de premios' },
     earsSvg: `
       <svg class="w-12 h-12 md:w-14 md:h-14 -rotate-6 animate-wiggle" viewBox="0 0 60 60" fill="none">
         <circle cx="30" cy="34" r="22" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
@@ -112,82 +101,309 @@ const ANIMAL_THEMES = {
         <circle cx="30" cy="34" r="22" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3"/>
         <circle cx="30" cy="36" r="12" style="fill: var(--ear-inner)"/>
       </svg>`
+  },
+  wolf: {
+    key: 'wolf',
+    brandPrefix: 'Wolf',
+    brandName: 'WolfPoints',
+    kaomoji: 'ฅ^•ﻌ•^ฅ',
+    emoji: '🐺',
+    treatEmoji: '🌲',
+    codeExample: 'WOLF-1234',
+    palette: 'wolf-forest',
+    en: { defaultName: 'Wolfie', roleLabel: 'Wolf', title: 'WolfPoints ฅ^•ﻌ•^ฅ Rewards Tracker' },
+    es: { defaultName: 'Lobito', roleLabel: 'Lobito', title: 'WolfPoints ฅ^•ﻌ•^ฅ Seguimiento de premios' },
+    earsSvg: `
+      <svg class="w-12 h-14 md:w-14 md:h-16 -rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
+        <path d="M12 74L22 12C24 6 30 6 33 12L50 74Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M20 66L26 24L41 66Z" style="fill: var(--ear-inner)"/>
+      </svg>
+      <svg class="w-12 h-14 md:w-14 md:h-16 rotate-6 animate-wiggle" viewBox="0 0 60 80" fill="none">
+        <path d="M10 74L27 12C30 6 36 6 38 12L48 74Z" style="fill: var(--ear-outer)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M19 66L34 24L40 66Z" style="fill: var(--ear-inner)"/>
+      </svg>`
   }
 };
 
-const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub'];
-
+const ANIMAL_ORDER = ['bunny', 'puppy', 'fawn', 'cub', 'wolf'];
 const BASE_PALETTES = ['blush', 'neutral', 'softboy'];
-
-const ANIMAL_SIGNATURE_PALETTES = {
-  bunny: 'bunny-cotton',
-  puppy: 'puppy-caramel',
-  fawn: 'fawn-moss',
-  cub: 'cub-honey'
-};
-
+const ANIMAL_SIGNATURE_PALETTES = Object.fromEntries(
+  Object.values(ANIMAL_THEMES).map(a => [a.key, a.palette])
+);
 const ALL_PALETTES = [...BASE_PALETTES, ...Object.values(ANIMAL_SIGNATURE_PALETTES)];
+
+// Diccionario i18n optimizado por claves semánticas
+const I18N = {
+  en: {
+    language: 'Language',
+    theme: 'Theme',
+    colorTheme: 'Color Theme',
+    welcomeSubtitle: 'Tasks & rewards for dynamics',
+    joinExistingSpace: 'Join Existing Space ഒ·˚',
+    partnerBadge: 'Partner',
+    joinBtn: 'Join',
+    newBadge: 'New',
+    ownerTitleLabel: 'Owner Title',
+    ownerPlaceholder: 'Owner',
+    ownerPinSetupLabel: '4-Digit Owner PIN (protects tasks & points)',
+    createSpaceBtn: 'Create Space & Get Room Code ☆',
+    rewardsAndTasks: 'Rewards & Tasks',
+    navHome: 'Home',
+    navTasks: 'Tasks',
+    navChat: 'Chat',
+    navShop: 'Shop',
+    navSettings: 'Settings',
+    activeSpace: 'Active Space',
+    copyBtn: 'Copy 📋',
+    homeHint: 'Complete tasks & redeem treats ₊˚⊹ᰔ',
+    addTaskBtn: '+ Add Task',
+    seeAll: 'See all',
+    latestActivity: 'Latest activity',
+    recentBadge: 'recent',
+    fullLedger: 'Full ledger',
+    yourPartner: 'Your partner',
+    underRevision: 'Under Revision',
+    clearChat: 'Clear chat',
+    chatPlaceholder: 'Write a cute message...',
+    sendBtn: 'Send ❤︎',
+    ledgerSubtitle: 'Every hop, treat & reward logged',
+    logEntryBtn: '+ Log Entry',
+    clearHistoryBtn: 'Clear activity history',
+    ownersShopTitle: "Owner's Shop ݁ ˖Ი𐑼⋆",
+    addRewardBtn: '+ Add Reward',
+    availableBalance: 'Available Balance',
+    settingsTitle: 'Settings ⋆˙⟡',
+    settingsSubtitle: 'Shared space, notifications, Owner Mode & theme',
+    pushSoundAlerts: 'Push & Sound Alerts 🔔',
+    enableAlertsBtn: 'Enable Alerts',
+    notifyWhen: 'Notify this device when:',
+    prefNewTasks: 'New tasks added',
+    prefPoints: 'Rewards & penalties (+/- pts)',
+    prefRedeems: 'Shop redeems',
+    prefChat: 'New Chat messages',
+    autoCompressed: 'Auto-compressed for fast cloud sync',
+    uploadBtn: '📷 Upload',
+    yourLocalTimeTitle: 'Your local time 🌍',
+    yourLocalTimeDesc: 'Optional: let your partner see your current local time.',
+    countryPlaceholder: 'Country (optional)',
+    cityPlaceholder: 'City (optional)',
+    saveTimeZoneBtn: 'Save time zone',
+    sharedSpaceCode: 'Shared Space Code',
+    shareInviteDesc: 'Share your invite link or Room Code so your partner connects to this exact space.',
+    copyInviteBtn: '🔗 Copy Invite Link',
+    leaveSpaceBtn: '🚪 Switch / Leave Space',
+    ownerControlsTitle: 'Owner Controls & Names ♕',
+    ownerOnlyBadge: 'Owner Only',
+    ownerGreetingLabel: 'Owner Title (Greeting Name)',
+    egOwner: 'e.g. Owner',
+    ownerSubtitleLabel: 'Owner Subtitle',
+    egCaretaker: 'e.g. Caretaker',
+    ownerPinLabel: '4-Digit Owner PIN',
+    saveSettingsBtn: 'Save Space Settings 🐾',
+    dayNightMode: 'Day / Night Mode',
+    switchDayNightBtn: 'Switch Day/Night',
+    resetSpaceTitle: 'Reset Space Data',
+    resetSpaceDesc: 'Reset points to 0 & restore defaults',
+    resetBtn: 'Reset',
+    earnPointsBtn: '+ Earn Points',
+    deductPointsBtn: '- Deduct Points',
+    amountLabel: 'Amount',
+    noteReasonLabel: 'Note / Reason',
+    egReason: 'e.g. Finished chores, Extra cute today!',
+    confirmPointsBtn: 'Confirm Points ⋆˙⟡',
+    newShopRewardTitle: 'New Shop Reward ˚. ᵎᵎ',
+    iconLabel: 'Icon',
+    rewardTitleLabel: 'Reward Title',
+    egReward: 'e.g. Strawberry Matcha',
+    addToShopBtn: 'Add to the Shop',
+    taskDescLabel: 'Task Description',
+    egTask: 'e.g. Lunch or Paint a bit',
+    rewardPtsLabel: 'Reward (+ pts)',
+    penaltyPtsLabel: 'Penalty if Rejected (pts)',
+    scheduledTimeLabel: 'Scheduled Time (Optional) ⏰',
+    clearTimeBtn: 'Clear time',
+    requireProofLabel: 'Require Proof? 📷',
+    whatProofLabel: 'What proof is needed?',
+    egProof: 'e.g. Photo / Screenshot or 5 sec video',
+    repeatableLabel: 'Daily / Repeatable Habit 🔄',
+    repeatableDesc: 'Easily reset task after approval',
+    attachProofTitle: 'Attach Proof 📷✨',
+    selectMediaLabel: 'Select Photo or Short Video (max ~5 sec)',
+    tapChooseMedia: 'Tap to choose photo or short video',
+    mediaHint: 'Images auto-compress • Keep videos short (3–5s)',
+    optionalNoteLabel: 'Optional Note for Owner',
+    sendReviewBtn: 'Send for Owner Review ⏳',
+    reviewSubmissionTitle: 'Review Task Submission ♕',
+    noAttachmentNotice: '✨ No attachment required for this task',
+    tapZoomHint: 'Tap photo to view full screen',
+    acceptRewardLabel: 'Accept Reward (+ pts)',
+    rejectPenaltyLabel: 'Reject Penalty (- pts)',
+    rejectBtn: '✕ Reject',
+    acceptAwardBtn: '✓ Accept & Award',
+    unlockOwnerTitle: 'Unlock Owner Mode 🔐',
+    enterOwnerBtn: 'Enter Owner Mode ♕',
+    notificationsTitle: 'Notifications 🔔',
+    clearBtn: 'Clear',
+    resetModalDesc: 'This will set the balance back to 0 and restore default tasks & rewards for this space.',
+    cancelBtn: 'Cancel',
+    yesResetBtn: 'Yes, Reset',
+    confirmBtn: 'Confirm ✨',
+    palettes: {
+      blush: ['Pastel Pink (Day)', 'Pastel Pink (Night)'],
+      neutral: ['Sage Green (Day)', 'Sage Green (Night)'],
+      softboy: ['Sky Slate (Day)', 'Sky Slate (Night)'],
+      'bunny-cotton': ['Bunny Cotton (Day)', 'Bunny Cotton (Night)'],
+      'puppy-caramel': ['Puppy Caramel (Day)', 'Puppy Caramel (Night)'],
+      'fawn-moss': ['Fawn Moss (Day)', 'Fawn Moss (Night)'],
+      'cub-honey': ['Cub Honey (Day)', 'Cub Honey (Night)'],
+      'wolf-forest': ['Wolf Forest (Day)', 'Wolf Forest (Night)']
+    }
+  },
+  es: {
+    language: 'Idioma',
+    theme: 'Tema',
+    colorTheme: 'Tema de colores',
+    welcomeSubtitle: 'Tareas y recompensas para dinámicas',
+    joinExistingSpace: 'Unirse a un espacio existente ഒ·˚',
+    partnerBadge: 'Pareja',
+    joinBtn: 'Unirse',
+    newBadge: 'Nuevo',
+    ownerTitleLabel: 'Nombre del Dueño',
+    ownerPlaceholder: 'Dueño',
+    ownerPinSetupLabel: 'PIN de 4 dígitos del Dueño (protege tareas y puntos)',
+    createSpaceBtn: 'Crear espacio y obtener código ☆',
+    rewardsAndTasks: 'Recompensas y tareas',
+    navHome: 'Inicio',
+    navTasks: 'Tareas',
+    navChat: 'Chat',
+    navShop: 'Tienda',
+    navSettings: 'Configuración',
+    activeSpace: 'Espacio activo',
+    copyBtn: 'Copiar 📋',
+    homeHint: 'Completá tareas y canjeá premios ₊˚⊹ᰔ',
+    addTaskBtn: '+ Agregar tarea',
+    seeAll: 'Ver todo',
+    latestActivity: 'Actividad reciente',
+    recentBadge: 'reciente',
+    fullLedger: 'Historial completo',
+    yourPartner: 'Tu pareja',
+    underRevision: 'En revisión',
+    clearChat: 'Borrar chat',
+    chatPlaceholder: 'Escribí un mensaje...',
+    sendBtn: 'Enviar ❤︎',
+    ledgerSubtitle: 'Cada paso, premio y recompensa registrado',
+    logEntryBtn: '+ Registrar movimiento',
+    clearHistoryBtn: 'Borrar historial de actividad',
+    ownersShopTitle: 'Tienda del Dueño ݁ ˖Ი𐑼⋆',
+    addRewardBtn: '+ Agregar recompensa',
+    availableBalance: 'Saldo disponible',
+    settingsTitle: 'Configuración ⋆˙⟡',
+    settingsSubtitle: 'Espacio compartido, notificaciones, Modo Dueño y tema',
+    pushSoundAlerts: 'Avisos push y sonido 🔔',
+    enableAlertsBtn: 'Activar avisos',
+    notifyWhen: 'Avisarme en este dispositivo cuando:',
+    prefNewTasks: 'Se agreguen tareas',
+    prefPoints: 'Recompensas y penalizaciones (+/- puntos)',
+    prefRedeems: 'Canjes de la tienda',
+    prefChat: 'Nuevos mensajes del chat',
+    autoCompressed: 'Se comprime automáticamente para sincronizar rápido',
+    uploadBtn: '📷 Subir',
+    yourLocalTimeTitle: 'Tu hora local 🌍',
+    yourLocalTimeDesc: 'Opcional: permite que tu pareja vea tu hora local.',
+    countryPlaceholder: 'País (opcional)',
+    cityPlaceholder: 'Ciudad (opcional)',
+    saveTimeZoneBtn: 'Guardar zona horaria',
+    sharedSpaceCode: 'Código del espacio compartido',
+    shareInviteDesc: 'Compartí tu enlace de invitación o código para que tu pareja se conecte a este espacio.',
+    copyInviteBtn: '🔗 Copiar enlace de invitación',
+    leaveSpaceBtn: '🚪 Cambiar / salir del espacio',
+    ownerControlsTitle: 'Controles y nombres del Dueño ♕',
+    ownerOnlyBadge: 'Solo Dueño',
+    ownerGreetingLabel: 'Nombre del Dueño (saludo)',
+    egOwner: 'ej. Dueño',
+    ownerSubtitleLabel: 'Subtítulo del Dueño',
+    egCaretaker: 'ej. Cuidador',
+    ownerPinLabel: 'PIN de 4 dígitos del Dueño',
+    saveSettingsBtn: 'Guardar configuración 🐾',
+    dayNightMode: 'Modo Día / Noche',
+    switchDayNightBtn: 'Cambiar Día/Noche',
+    resetSpaceTitle: 'Restablecer datos del espacio',
+    resetSpaceDesc: 'Restablecer puntos a 0 y restaurar valores iniciales',
+    resetBtn: 'Restablecer',
+    earnPointsBtn: '+ Sumar puntos',
+    deductPointsBtn: '- Descontar puntos',
+    amountLabel: 'Cantidad',
+    noteReasonLabel: 'Nota / motivo',
+    egReason: 'ej. Hizo las tareas, ¡se portó muy bien!',
+    confirmPointsBtn: 'Confirmar puntos ⋆˙⟡',
+    newShopRewardTitle: 'Nueva recompensa de tienda ˚. ᵎᵎ',
+    iconLabel: 'Ícono',
+    rewardTitleLabel: 'Nombre de la recompensa',
+    egReward: 'ej. Postre favorito',
+    addToShopBtn: 'Agregar a la tienda',
+    taskDescLabel: 'Descripción de la tarea',
+    egTask: 'ej. Almorzar o dibujar un rato',
+    rewardPtsLabel: 'Recompensa (+ puntos)',
+    penaltyPtsLabel: 'Penalización si se rechaza (puntos)',
+    scheduledTimeLabel: 'Hora programada (opcional) ⏰',
+    clearTimeBtn: 'Borrar hora',
+    requireProofLabel: '¿Requiere prueba? 📷',
+    whatProofLabel: '¿Qué prueba se necesita?',
+    egProof: 'ej. Foto / captura o video de 5 s',
+    repeatableLabel: 'Hábito diario / repetible 🔄',
+    repeatableDesc: 'La tarea se reinicia fácilmente tras aprobarla',
+    attachProofTitle: 'Adjuntar prueba 📷✨',
+    selectMediaLabel: 'Elegí una foto o video corto (máx. ~5 s)',
+    tapChooseMedia: 'Tocá para elegir foto o video corto',
+    mediaHint: 'Las imágenes se comprimen • Videos cortos (3–5 s)',
+    optionalNoteLabel: 'Nota opcional para el Dueño',
+    sendReviewBtn: 'Enviar para revisión del Dueño ⏳',
+    reviewSubmissionTitle: 'Revisar entrega de tarea ♕',
+    noAttachmentNotice: '✨ Esta tarea no requiere adjunto',
+    tapZoomHint: 'Tocá la foto para verla en pantalla completa',
+    acceptRewardLabel: 'Aceptar recompensa (+ puntos)',
+    rejectPenaltyLabel: 'Penalización por rechazo (- puntos)',
+    rejectBtn: '✕ Rechazar',
+    acceptAwardBtn: '✓ Aceptar y premiar',
+    unlockOwnerTitle: 'Desbloquear Modo Dueño 🔐',
+    enterOwnerBtn: 'Entrar al Modo Dueño ♕',
+    notificationsTitle: 'Notificaciones 🔔',
+    clearBtn: 'Borrar',
+    resetModalDesc: 'Esto restablecerá el saldo a 0 y restaurará las tareas y recompensas iniciales.',
+    cancelBtn: 'Cancelar',
+    yesResetBtn: 'Sí, restablecer',
+    confirmBtn: 'Confirmar ✨',
+    palettes: {
+      blush: ['Rosa Pastel (Día)', 'Rosa Pastel (Noche)'],
+      neutral: ['Verde Salvia (Día)', 'Verde Salvia (Noche)'],
+      softboy: ['Celeste Pizarra (Día)', 'Celeste Pizarra (Noche)'],
+      'bunny-cotton': ['Conejito Algodón (Día)', 'Conejito Algodón (Noche)'],
+      'puppy-caramel': ['Perrito Caramelo (Día)', 'Perrito Caramelo (Noche)'],
+      'fawn-moss': ['Cervatillo Musgo (Día)', 'Cervatillo Musgo (Noche)'],
+      'cub-honey': ['Osito Miel (Día)', 'Osito Miel (Noche)'],
+      'wolf-forest': ['Lobo Bosque (Día)', 'Lobo Bosque (Noche)']
+    }
+  }
+};
 
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'bunnypoints-shared';
 let firebaseConfig = null;
 if (typeof __firebase_config !== 'undefined') {
-  try {
-    firebaseConfig = JSON.parse(__firebase_config);
-  } catch (e) {
-    console.warn('Configuración rara en __firebase_config', e);
-  }
-} else if (
-  STANDALONE_FIREBASE_CONFIG.projectId &&
-  !STANDALONE_FIREBASE_CONFIG.projectId.startsWith('YOUR_')
-) {
+  try { firebaseConfig = JSON.parse(__firebase_config); } catch (e) {}
+} else if (STANDALONE_FIREBASE_CONFIG.projectId && !STANDALONE_FIREBASE_CONFIG.projectId.startsWith('YOUR_')) {
   firebaseConfig = STANDALONE_FIREBASE_CONFIG;
 }
 
-// Ejemplos iniciales de tareas (solo 2). Se borran automáticamente cuando Owner agrega una tarea real.
 const EXAMPLE_TASKS = [
-  {
-    id: 101,
-    emoji: '💧',
-    title: 'Example: Drink 3 bottles of water',
-    points: 15,
-    penalty: 5,
-    scheduledTime: '',
-    requireProof: true,
-    proofHint: 'Photo',
-    repeatable: true,
-    status: 'todo',
-    proofDataUrl: '',
-    proofMediaType: '',
-    proofNote: '',
-    submittedAt: '',
-    isPlaceholder: true
-  },
-  {
-    id: 102,
-    emoji: '🛌',
-    title: 'Example: Bedtime on time',
-    points: 15,
-    penalty: 5,
-    scheduledTime: '22:00',
-    requireProof: false,
-    proofHint: '',
-    repeatable: true,
-    status: 'todo',
-    proofDataUrl: '',
-    proofMediaType: '',
-    proofNote: '',
-    submittedAt: '',
-    isPlaceholder: true
-  }
+  { id: 101, emoji: '💧', title: 'Example: Drink 3 bottles of water', points: 15, penalty: 5, scheduledTime: '', requireProof: true, proofHint: 'Photo', repeatable: true, status: 'todo', proofDataUrl: '', proofMediaType: '', proofNote: '', submittedAt: '', isPlaceholder: true },
+  { id: 102, emoji: '🛌', title: 'Example: Bedtime on time', points: 15, penalty: 5, scheduledTime: '22:00', requireProof: false, proofHint: '', repeatable: true, status: 'todo', proofDataUrl: '', proofMediaType: '', proofNote: '', submittedAt: '', isPlaceholder: true }
 ];
 
-// Ejemplos iniciales de recompensas (solo 2). Se borran automáticamente cuando Owner agrega una recompensa real.
 const EXAMPLE_REWARDS = [
   { id: 1, emoji: '🐰', title: 'Example: Head Pats & Cuddles', cost: 25, isPlaceholder: true },
   { id: 2, emoji: '🍰', title: 'Example: Sweet Treat', cost: 75, isPlaceholder: true }
 ];
 
-// Datos base cuando se crea una sala nueva
 const DEFAULT_ROOM_DATA = {
   animalType: 'bunny',
   userName: 'BunBun',
@@ -237,7 +453,6 @@ let animalWheelPopoverOpen = false;
 let isWheelSpinning = false;
 let wheelSpinTimeout = null;
 
-// Guardamos qué paleta de colores eligió la persona y si forzó día/noche
 let currentPalette = localStorage.getItem('bunnyPoints_palette') || 'bunny-cotton';
 let manualThemeOverride = null;
 let state = JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA));
@@ -256,6 +471,29 @@ let pendingProofMediaType = '';
 let activeReviewTaskId = null;
 let swRegistrationPromise = null;
 let toastTimeout;
+let welcomeSyncMode = 'connecting';
+
+// Helpers de localización limpia
+function tx(key) {
+  return (I18N[currentLanguage] && I18N[currentLanguage][key]) || I18N.en[key] || key;
+}
+
+function t(en, es) {
+  return currentLanguage === 'es' ? es : en;
+}
+
+function translateStaticDom() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = tx(key);
+    if (val) el.textContent = val;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    const val = tx(key);
+    if (val) el.placeholder = val;
+  });
+}
 
 function normalizeAnimalKey(raw) {
   const key = String(raw || '').trim().toLowerCase();
@@ -266,19 +504,21 @@ function getAnimalConfig(animalKey = currentAnimal) {
   return ANIMAL_THEMES[normalizeAnimalKey(animalKey)] || ANIMAL_THEMES.bunny;
 }
 
-function getAnimalRoleLabel(animalKey = currentAnimal) {
+function getAnimalLocale(animalKey = currentAnimal) {
   const cfg = getAnimalConfig(animalKey);
-  return currentLanguage === 'es' ? cfg.roleLabelEs : cfg.roleLabelEn;
+  return cfg[currentLanguage] || cfg.en;
+}
+
+function getAnimalRoleLabel(animalKey = currentAnimal) {
+  return getAnimalLocale(animalKey).roleLabel;
 }
 
 function getAnimalDefaultName(animalKey = currentAnimal) {
-  const cfg = getAnimalConfig(animalKey);
-  return currentLanguage === 'es' ? cfg.defaultNameEs : cfg.defaultNameEn;
+  return getAnimalLocale(animalKey).defaultName;
 }
 
 function getAllowedPalettesForAnimal(animalKey = currentAnimal) {
-  const normalized = normalizeAnimalKey(animalKey);
-  return [...BASE_PALETTES, ANIMAL_SIGNATURE_PALETTES[normalized]];
+  return [...BASE_PALETTES, ANIMAL_SIGNATURE_PALETTES[normalizeAnimalKey(animalKey)]];
 }
 
 function isPaletteAllowedForAnimal(palette, animalKey = currentAnimal) {
@@ -286,25 +526,10 @@ function isPaletteAllowedForAnimal(palette, animalKey = currentAnimal) {
 }
 
 function getPaletteLabel(palette, isDark = false) {
-  const labels = currentLanguage === 'es' ? {
-    blush: isDark ? 'Rosa Pastel (Noche)' : 'Rosa Pastel (Día)',
-    neutral: isDark ? 'Verde Salvia (Noche)' : 'Verde Salvia (Día)',
-    softboy: isDark ? 'Celeste Pizarra (Noche)' : 'Celeste Pizarra (Día)',
-    'bunny-cotton': isDark ? 'Conejito Algodón (Noche)' : 'Conejito Algodón (Día)',
-    'puppy-caramel': isDark ? 'Perrito Caramelo (Noche)' : 'Perrito Caramelo (Día)',
-    'fawn-moss': isDark ? 'Cervatillo Musgo (Noche)' : 'Cervatillo Musgo (Día)',
-    'cub-honey': isDark ? 'Osito Miel (Noche)' : 'Osito Miel (Día)'
-  } : {
-    blush: isDark ? 'Pastel Pink (Night)' : 'Pastel Pink (Day)',
-    neutral: isDark ? 'Sage Green (Night)' : 'Sage Green (Day)',
-    softboy: isDark ? 'Sky Slate (Night)' : 'Sky Slate (Day)',
-    'bunny-cotton': isDark ? 'Bunny Cotton (Night)' : 'Bunny Cotton (Day)',
-    'puppy-caramel': isDark ? 'Puppy Caramel (Night)' : 'Puppy Caramel (Day)',
-    'fawn-moss': isDark ? 'Fawn Moss (Night)' : 'Fawn Moss (Day)',
-    'cub-honey': isDark ? 'Cub Honey (Night)' : 'Cub Honey (Day)'
-  };
-
-  return labels[palette] || (isDark ? 'Night Mode' : 'Day Mode');
+  const dict = (I18N[currentLanguage] && I18N[currentLanguage].palettes) || I18N.en.palettes;
+  const pair = dict[palette];
+  if (Array.isArray(pair)) return isDark ? pair[1] : pair[0];
+  return isDark ? 'Night Mode' : 'Day Mode';
 }
 
 function renderPaletteOptions() {
@@ -338,10 +563,6 @@ function syncPaletteToCurrentAnimal(announceIfSwitched = false) {
   renderPaletteOptions();
 }
 
-function t(en, es) {
-  return currentLanguage === 'es' ? es : en;
-}
-
 function getLocalizedRoleLabel(role) {
   if (role === 'owner') return t('Owner', 'Dueño');
   return getAnimalRoleLabel(currentAnimal);
@@ -355,7 +576,7 @@ function getDisplayPartnerName() {
 
 function getDisplayUserName() {
   const raw = String(state.userName || '').trim();
-  const knownDefaults = Object.values(ANIMAL_THEMES).flatMap(a => [a.defaultNameEn.toLowerCase(), a.defaultNameEs.toLowerCase()]);
+  const knownDefaults = Object.values(ANIMAL_THEMES).flatMap(a => [a.en.defaultName.toLowerCase(), a.es.defaultName.toLowerCase()]);
   if (!raw || knownDefaults.includes(raw.toLowerCase())) {
     return getAnimalDefaultName(currentAnimal);
   }
@@ -381,17 +602,14 @@ function localizeDynamicText(text) {
     .replace(/^5 sec video$/i, 'Video de 5 s');
 }
 
-// Obtiene la referencia del documento de la sala en Firebase
 function getRoomDocRef(roomCode) {
   return doc(db, 'artifacts', appId, 'public', 'data', 'bunnySpaces', roomCode);
 }
 
-// Limpia el código de sala para que siempre esté en mayúsculas y sin caracteres raros
 function normalizeRoomCode(raw) {
   return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
 }
 
-// Crea un código aleatorio usando el prefijo del animal actual
 function generateRandomRoomCode() {
   const cfg = getAnimalConfig(currentAnimal);
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -402,7 +620,6 @@ function generateRandomRoomCode() {
   return `${cfg.brandPrefix.toUpperCase()}-${suffix}`;
 }
 
-// Guarda una copia local en el dispositivo por si falla internet
 function saveLocalRoomBackup(roomCode, data) {
   try {
     localStorage.setItem('bunnyPoints_activeRoomCode', roomCode);
@@ -410,7 +627,6 @@ function saveLocalRoomBackup(roomCode, data) {
   } catch (e) {}
 }
 
-// Carga la copia local guardada en este navegador
 function loadLocalRoomBackup(roomCode) {
   try {
     const raw = localStorage.getItem(`bunnyPoints_space_${roomCode}`);
@@ -420,31 +636,21 @@ function loadLocalRoomBackup(roomCode) {
   }
 }
 
-// Recuerda si este dispositivo entró como Owner o Bunny en esta sala
 function saveSavedRoleForRoom(roomCode, ownerFlag) {
   if (!roomCode) return;
-  try {
-    localStorage.setItem(`bunnyPoints_role_${roomCode}`, ownerFlag ? 'owner' : 'bunny');
-  } catch (e) {}
+  try { localStorage.setItem(`bunnyPoints_role_${roomCode}`, ownerFlag ? 'owner' : 'bunny'); } catch (e) {}
 }
 
 function getSavedRoleForRoom(roomCode) {
   if (!roomCode) return null;
-  try {
-    return localStorage.getItem(`bunnyPoints_role_${roomCode}`);
-  } catch (e) {
-    return null;
-  }
+  try { return localStorage.getItem(`bunnyPoints_role_${roomCode}`); } catch (e) { return null; }
 }
 
 function clearSavedRoleForRoom(roomCode) {
   if (!roomCode) return;
-  try {
-    localStorage.removeItem(`bunnyPoints_role_${roomCode}`);
-  } catch (e) {}
+  try { localStorage.removeItem(`bunnyPoints_role_${roomCode}`); } catch (e) {}
 }
 
-// Asegura que todos los campos existan aunque la sala venga vieja de la nube
 function sanitizeRoomData(raw) {
   const parsed = raw || {};
   const { bunnyEmailPrefs, ownerEmailPrefs, emailJsConfig, ...cleanParsed } = parsed;
@@ -463,7 +669,9 @@ function sanitizeRoomData(raw) {
   };
 }
 
-// Selector deslizable con rodillo único lento y confirmación
+// =========================================================================
+// RULETA DE SELECCIÓN DE ANIMAL (ESTABLE SIN SALTO VERTICAL)
+// =========================================================================
 function renderAnimalWheelPopover() {
   const popover = document.getElementById('animalWheelPopover');
   if (!popover) return;
@@ -495,12 +703,9 @@ function resetAnimalSlotReel(animalKey = currentAnimal) {
   stripEl.style.transition = 'none';
   stripEl.style.transform = 'translate3d(0, 0, 0)';
   stripEl.innerHTML = `<span id="welcomeAnimalPrefix" class="animal-slot-item">${escapeHtml(cfg.brandPrefix)}</span>`;
-  if (windowEl) {
-    windowEl.style.width = '';
-  }
+  if (windowEl) windowEl.style.width = '';
 }
 
-// Ajusta cuántos píxeles de arrastre equivalen a 1 animal
 const WHEEL_PX_PER_STEP = 36;
 const WHEEL_MIN_DRAG_PX = 24;
 
@@ -508,7 +713,6 @@ function buildWheelSequence(fromKey, toKey, stepDir) {
   const startIndex = ANIMAL_ORDER.indexOf(fromKey);
   const targetIndex = ANIMAL_ORDER.indexOf(toKey);
   const total = ANIMAL_ORDER.length;
-
   const seq = [fromKey];
   let cursor = startIndex;
   let safety = 0;
@@ -517,13 +721,6 @@ function buildWheelSequence(fromKey, toKey, stepDir) {
     cursor = (cursor + stepDir + total) % total;
     seq.push(ANIMAL_ORDER[cursor]);
     safety++;
-  }
-
-  if (seq.length === 1 && total > 1) {
-    for (let i = 1; i <= total; i++) {
-      const idx = (startIndex + i * stepDir + total * 4) % total;
-      seq.push(ANIMAL_ORDER[idx]);
-    }
   }
   return seq;
 }
@@ -541,8 +738,7 @@ function spinAndRequestAnimalChange(nextAnimalKey, direction = 1) {
   if (!stripEl || !windowEl) {
     requestAnimalChange(normalized);
     return;
-  }
-
+  }    
   isWheelSpinning = true;
   clearTimeout(wheelSpinTimeout);
 
@@ -561,7 +757,6 @@ function spinAndRequestAnimalChange(nextAnimalKey, direction = 1) {
     .join('');
   stripEl.style.transform = 'translate3d(0, 0, 0)';
 
-  // Posición exacta en px del ítem destino dentro de la tira
   const targetChild = stripEl.children[targetIdx];
   const targetOffsetY = targetChild ? targetChild.offsetTop : 0;
 
@@ -569,11 +764,10 @@ function spinAndRequestAnimalChange(nextAnimalKey, direction = 1) {
   if (kaomojiEl) kaomojiEl.textContent = targetCfg.kaomoji;
 
   const measureSpan = document.createElement('span');
-  measureSpan.style.cssText =
-    'position:absolute;visibility:hidden;white-space:nowrap;font-weight:700;font-size:inherit;';
+  measureSpan.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-weight:700;font-size:inherit;';
   measureSpan.textContent = targetCfg.brandPrefix;
   windowEl.appendChild(measureSpan);
-  const targetWidth = Math.ceil(measureSpan.getBoundingClientRect().width) + 6;
+  const targetWidth = Math.ceil(measureSpan.getBoundingClientRect().width) + 4;
   measureSpan.remove();
 
   void stripEl.offsetWidth;
@@ -592,12 +786,11 @@ function spinAndRequestAnimalChange(nextAnimalKey, direction = 1) {
   wheelSpinTimeout = setTimeout(() => {
     isWheelSpinning = false;
     requestAnimalChange(normalized);
-  }, 620);
+  }, 600);
 }
 
 function handleAnimalWheelPointerDown(event) {
-  if (event.target.closest('#animalWheelPopover') || isWheelSpinning) return;
-
+  if (isWheelSpinning) return;
   const stripEl = document.getElementById('welcomeAnimalSlotStrip');
   const windowEl = document.getElementById('welcomeAnimalSlotWindow');
   if (!stripEl || !windowEl) return;
@@ -605,7 +798,6 @@ function handleAnimalWheelPointerDown(event) {
   animalWheelStartY = event.clientY;
   animalWheelMoved = false;
 
-  // Preparamos una tira larga en ambas direcciones para arrastrar en vivo
   const total = ANIMAL_ORDER.length;
   const startIndex = ANIMAL_ORDER.indexOf(currentAnimal);
   const liveList = [];
@@ -614,7 +806,6 @@ function handleAnimalWheelPointerDown(event) {
     liveList.push(ANIMAL_ORDER[idx]);
   }
 
-  stripEl.dataset.liveStartIndex = String(total * 2);
   stripEl.style.transition = 'none';
   stripEl.innerHTML = liveList
     .map(key => `<span class="animal-slot-item">${escapeHtml(getAnimalConfig(key).brandPrefix)}</span>`)
@@ -625,23 +816,17 @@ function handleAnimalWheelPointerDown(event) {
   stripEl.dataset.baseOffset = String(baseOffset);
   stripEl.style.transform = `translate3d(0, -${baseOffset}px, 0)`;
 
-  try {
-    event.currentTarget.setPointerCapture(event.pointerId);
-  } catch (e) {}
+  try { event.currentTarget.setPointerCapture(event.pointerId); } catch (e) {}
 }
 
 function handleAnimalWheelPointerMove(event) {
   if (animalWheelStartY === null || isWheelSpinning) return;
-
   const stripEl = document.getElementById('welcomeAnimalSlotStrip');
   if (!stripEl) return;
 
   const deltaY = event.clientY - animalWheelStartY;
-  if (Math.abs(deltaY) > 8) {
-    animalWheelMoved = true;
-  }
+  if (Math.abs(deltaY) > 8) animalWheelMoved = true;
 
-  // Arrastrar hacia arriba (deltaY < 0) avanza hacia adelante en la tira
   const baseOffset = Number(stripEl.dataset.baseOffset || 0);
   const liveOffset = baseOffset - deltaY;
   stripEl.style.transition = 'none';
@@ -669,12 +854,7 @@ function handleAnimalWheelPointerUp(event) {
     }
   }
 
-  // Si no cambió de animal, devolvemos la tira a su posición original suavemente
-  if (stripEl && stripEl.dataset.baseOffset !== undefined) {
-    const baseOffset = Number(stripEl.dataset.baseOffset);
-    stripEl.style.transition = 'transform 0.25s ease-out';
-    stripEl.style.transform = `translate3d(0, -${baseOffset}px, 0)`;
-  }
+  resetAnimalSlotReel(currentAnimal);
 
   if (!animalWheelMoved) {
     setAnimalWheelPopoverOpen(!animalWheelPopoverOpen);
@@ -700,6 +880,7 @@ function requestAnimalChange(nextAnimalKey) {
 
   pendingAnimalCandidate = normalized;
   const cfg = getAnimalConfig(normalized);
+  const loc = getAnimalLocale(normalized);
 
   document.getElementById('confirmAnimalEmoji').textContent = cfg.emoji;
   document.getElementById('confirmAnimalTitle').textContent = t(
@@ -707,8 +888,8 @@ function requestAnimalChange(nextAnimalKey) {
     `¿Cambiar a ${cfg.brandName}?`
   );
   document.getElementById('confirmAnimalDesc').textContent = t(
-    `This will update the title, room code example (${cfg.codeExample}), ${cfg.roleLabelEn} labels, and switch to ${cfg.brandName}'s signature theme.`,
-    `Esto actualizará el título, el ejemplo de código (${cfg.codeExample}), las etiquetas de ${cfg.roleLabelEs} y activará el tema propio de ${cfg.brandName}.`
+    `This will update the title, room code example (${cfg.codeExample}), ${loc.roleLabel} labels, and switch to ${cfg.brandName}'s signature theme.`,
+    `Esto actualizará el título, el ejemplo de código (${cfg.codeExample}), las etiquetas de ${loc.roleLabel} y activará el tema propio de ${cfg.brandName}.`
   );
   document.getElementById('confirmAnimalModal').classList.remove('hidden');
 }
@@ -734,17 +915,22 @@ async function confirmAnimalChange() {
   } catch (e) {}
 
   const cfg = getAnimalConfig(currentAnimal);
-  const previousDefaultNames = Object.values(ANIMAL_THEMES).map(a => a.defaultNameEn.toLowerCase());
+  const previousDefaultNames = Object.values(ANIMAL_THEMES).flatMap(a => [
+    a.en.defaultName.toLowerCase(),
+    a.es.defaultName.toLowerCase()
+  ]);
   if (!state.userName || previousDefaultNames.includes(String(state.userName).trim().toLowerCase())) {
-    state.userName = cfg.defaultNameEn;
+    state.userName = getAnimalDefaultName(currentAnimal);
   }
   state.animalType = currentAnimal;
 
   closeModal('confirmAnimalModal');
   applyAnimalBranding();
   applyEffectiveTheme();
+
   if (activeRoomCode) {
     await saveState();
+    await syncPushSubscriptionSilently();
   } else {
     renderAll();
   }
@@ -753,11 +939,11 @@ async function confirmAnimalChange() {
 
 function applyAnimalBranding() {
   const cfg = getAnimalConfig(currentAnimal);
-  const roleLabel = getAnimalRoleLabel(currentAnimal);
+  const loc = getAnimalLocale(currentAnimal);
+  const roleLabel = loc.roleLabel;
   const roleLabelLower = roleLabel.toLowerCase();
 
-  document.title = currentLanguage === 'es' ? cfg.titleEs : cfg.titleEn;
-
+  document.title = loc.title;
   resetAnimalSlotReel(currentAnimal);
 
   const kaomojiEl = document.getElementById('welcomeKaomojiSpan');
@@ -829,41 +1015,29 @@ function applyAnimalBranding() {
     );
   }
 
-  const shopTitleEl = document.querySelector('#view-shop h2');
-  if (shopTitleEl) shopTitleEl.textContent = t("Owner's Shop ݁ ˖Ი𐑼⋆", 'Tienda del Dueño ݁ ˖Ი𐑼⋆');
-
   const welcomeNameLabel = document.getElementById('welcomeAnimalNameLabel');
-  if (welcomeNameLabel) welcomeNameLabel.textContent = t(`${cfg.roleLabelEn} Name`, `Nombre de ${roleLabel}`);
+  if (welcomeNameLabel) welcomeNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`);
 
   const settingsNameLabel = document.getElementById('settingsAnimalNameLabel');
-  if (settingsNameLabel) settingsNameLabel.textContent = t(`${cfg.roleLabelEn} Name`, `Nombre de ${roleLabel}`);
+  if (settingsNameLabel) settingsNameLabel.textContent = t(`${loc.roleLabel} Name`, `Nombre de ${roleLabel}`);
 
   const joinInput = document.getElementById('welcomeJoinCodeInput');
-  if (joinInput) {
-    joinInput.placeholder = cfg.codeExample;
-    joinInput.dataset.originalPlaceholder = cfg.codeExample;
-  }
+  if (joinInput) joinInput.placeholder = cfg.codeExample;
 
   const nameInput = document.getElementById('welcomeBunnyNameInput');
-  if (nameInput) {
-    nameInput.placeholder = cfg.defaultNameEn;
-    nameInput.dataset.originalPlaceholder = cfg.defaultNameEn;
-  }
+  if (nameInput) nameInput.placeholder = loc.defaultName;
 
   const settingsNameInput = document.getElementById('settingsUserNameInput');
-  if (settingsNameInput) {
-    settingsNameInput.placeholder = t(`e.g. ${cfg.defaultNameEn}`, `ej. ${getAnimalDefaultName(currentAnimal)}`);
-    settingsNameInput.dataset.originalPlaceholder = `e.g. ${cfg.defaultNameEn}`;
-  }
+  if (settingsNameInput) settingsNameInput.placeholder = t(`e.g. ${loc.defaultName}`, `ej. ${loc.defaultName}`);
 
   const newTaskBtn = document.getElementById('submitNewTaskBtn');
-  if (newTaskBtn) newTaskBtn.textContent = t(`Add Task for ${cfg.roleLabelEn} .✦ ݁˖`, `Agregar tarea para ${roleLabelLower} .✦ ݁˖`);
+  if (newTaskBtn) newTaskBtn.textContent = t(`Add Task for ${loc.roleLabel} .✦ ݁˖`, `Agregar tarea para ${roleLabelLower} .✦ ݁˖`);
 
   const scheduledDesc = document.getElementById('scheduledTimeDesc');
   if (scheduledDesc) scheduledDesc.textContent = t(`Notifies ${roleLabelLower} at that clock time in their local time zone`, `Le avisa a ${roleLabelLower} a esa hora local`);
 
   const proofDesc = document.getElementById('requireProofDesc');
-  if (proofDesc) proofDesc.textContent = t(`${cfg.roleLabelEn} must attach photo or short video`, `${roleLabel} debe adjuntar una foto o video corto`);
+  if (proofDesc) proofDesc.textContent = t(`${loc.roleLabel} must attach photo or short video`, `${roleLabel} debe adjuntar una foto o video corto`);
 
   const resetTitle = document.getElementById('resetModalTitle');
   if (resetTitle) resetTitle.textContent = t(`Reset all ${cfg.brandName}?`, `¿Restablecer todos los ${cfg.brandName}?`);
@@ -879,21 +1053,19 @@ function applyAnimalBranding() {
     );
   }
 
-  const systemAlertsDesc = document.getElementById('systemAlertsDesc');
-  if (systemAlertsDesc) {
-    systemAlertsDesc.textContent = t(
-      `Sends live alerts when tasks are completed, scheduled task times arrive (in each person's local time!), rewards are redeemed, or ${cfg.brandName} change.`,
-      `Envía alertas en vivo cuando se completan tareas, llega la hora programada (¡en la hora local de cada uno!), se canjean premios o cambian los ${cfg.brandName}.`
-    );
-  }
-
   renderAnimalWheelPopover();
   renderPaletteOptions();
 }
 
-// Manejo de avisos leídos en la campanita
+// =========================================================================
+// NOTIFICACIONES Y PUSH EN TODOS LOS MODOS (BUNNY, PUPPY, FAWN, CUB, WOLF)
+// =========================================================================
+function getCurrentPushRole() {
+  return isOwnerMode ? 'owner' : 'bunny';
+}
+
 function getReadNotifKey() {
-  return `bunnyPoints_readNotifs_${activeRoomCode || 'default'}_${isOwnerMode ? 'owner' : 'bunny'}`;
+  return `bunnyPoints_readNotifs_${activeRoomCode || 'default'}_${getCurrentPushRole()}`;
 }
 
 function getReadNotifIds() {
@@ -906,12 +1078,11 @@ function getReadNotifIds() {
 }
 
 function markCurrentRoleAlertsRead() {
-  const currentAlerts = (state.notifications || []).filter(n => n.target === (isOwnerMode ? 'owner' : 'bunny'));
+  const role = getCurrentPushRole();
+  const currentAlerts = (state.notifications || []).filter(n => n.target === role);
   const readSet = getReadNotifIds();
   currentAlerts.forEach(a => readSet.add(a.id));
-  try {
-    localStorage.setItem(getReadNotifKey(), JSON.stringify([...readSet]));
-  } catch (e) {}
+  try { localStorage.setItem(getReadNotifKey(), JSON.stringify([...readSet])); } catch (e) {}
 }
 
 function getDismissedSchedKey() {
@@ -931,19 +1102,22 @@ function markSchedKeysDismissed(keys) {
   if (!keys || keys.length === 0) return;
   const set = getDismissedSchedKeys();
   keys.forEach(k => set.add(k));
-  try {
-    localStorage.setItem(getDismissedSchedKey(), JSON.stringify([...set]));
-  } catch (e) {}
+  try { localStorage.setItem(getDismissedSchedKey(), JSON.stringify([...set])); } catch (e) {}
+}
+
+function normalizePushTargetRole(role) {
+  const r = String(role || '').toLowerCase();
+  return r === 'owner' ? 'owner' : 'bunny';
 }
 
 function pushSharedNotification(target, icon, title, body, eventKey = null) {
+  const normalizedTarget = normalizePushTargetRole(target);
   if (!Array.isArray(state.notifications)) state.notifications = [];
-  if (eventKey && state.notifications.some(n => n.eventKey === eventKey)) {
-    return false;
-  }
+  if (eventKey && state.notifications.some(n => n.eventKey === eventKey)) return false;
+
   state.notifications.unshift({
     id: Date.now() + Math.floor(Math.random() * 1000),
-    target,
+    target: normalizedTarget,
     icon,
     title,
     body,
@@ -955,8 +1129,8 @@ function pushSharedNotification(target, icon, title, body, eventKey = null) {
 }
 
 function getRolePushPrefsKey(role = null) {
-  const r = role || (isOwnerMode ? 'owner' : 'bunny');
-  return r === 'owner' ? 'ownerPushPrefs' : 'bunnyPushPrefs';
+  const normalized = normalizePushTargetRole(role || getCurrentPushRole());
+  return normalized === 'owner' ? 'ownerPushPrefs' : 'bunnyPushPrefs';
 }
 
 function setSwitchUi(btnId, knobId, activeClass, enabled) {
@@ -998,10 +1172,16 @@ function renderPushNotificationSettings() {
 async function toggleRolePushNotifications() {
   const roleKey = getRolePushPrefsKey();
   const current = state[roleKey] || {};
-  state[roleKey] = { ...current, enabled: !current.enabled };
+  const nextEnabled = !current.enabled;
+  state[roleKey] = { ...current, enabled: nextEnabled };
   renderPushNotificationSettings();
   await saveState();
-  showToast(state[roleKey].enabled
+
+  if (nextEnabled) {
+    await syncPushSubscriptionSilently();
+  }
+
+  showToast(nextEnabled
     ? t('Push alerts enabled for this role 🔔', 'Alertas push activadas para este rol 🔔')
     : t('Push alerts paused for this role', 'Alertas push pausadas para este rol'));
 }
@@ -1069,25 +1249,41 @@ async function subscribeCurrentDeviceToPush() {
       applicationServerKey: base64UrlToUint8Array(PUSH_CONFIG.vapidPublicKey)
     });
   }
+  const activeRole = getCurrentPushRole();
   await callPushWorker('/subscribe', {
     roomCode: activeRoomCode,
-    role: isOwnerMode ? 'owner' : 'bunny',
+    role: activeRole,
+    animalType: currentAnimal,
     appId,
     subscription: subscription.toJSON()
   });
   return subscription;
 }
 
+// Re-sincroniza silenciosamente la suscripción push cuando cambia el rol o el animal
+async function syncPushSubscriptionSilently() {
+  try {
+    if (!activeRoomCode || !currentUser || !isPushConfigured()) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    await subscribeCurrentDeviceToPush();
+  } catch (e) {
+    console.warn('Re-sync silencioso de push:', e);
+  }
+}
+
 async function dispatchRolePushNotification(targetRole, category, subject, messageBody) {
-  const prefs = state[getRolePushPrefsKey(targetRole)];
+  const normalizedTarget = normalizePushTargetRole(targetRole);
+  const prefs = state[getRolePushPrefsKey(normalizedTarget)];
   const preferenceKey = category === 'scheduled' ? 'tasks' : category;
   if (!prefs || !prefs.enabled || (preferenceKey && prefs[preferenceKey] === false)) return false;
   if (!activeRoomCode || !currentUser || !isPushConfigured()) return false;
+
   try {
     await callPushWorker('/notify', {
       roomCode: activeRoomCode,
-      targetRole,
-      senderRole: isOwnerMode ? 'owner' : 'bunny',
+      targetRole: normalizedTarget,
+      senderRole: getCurrentPushRole(),
+      animalType: currentAnimal,
       appId,
       category: category || 'general',
       title: subject,
@@ -1125,14 +1321,12 @@ async function triggerDeviceNotification(title, body) {
       return;
     }
   } catch (e) {}
-  try {
-    new Notification(title, options);
-  } catch (e) {}
+  try { new Notification(title, options); } catch (e) {}
 }
 
 function detectAndAlertNewIncomingNotifications() {
-  const roleTarget = isOwnerMode ? 'owner' : 'bunny';
-  const matching = (state.notifications || []).filter(n => n.target === roleTarget);
+  const roleTarget = getCurrentPushRole();
+  const matching = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) === roleTarget);
 
   if (!isInitialSnapshotLoaded) {
     matching.forEach(n => seenNotificationIds.add(n.id));
@@ -1150,7 +1344,7 @@ function detectAndAlertNewIncomingNotifications() {
 }
 
 async function requestSystemNotificationPermission() {
-  const brandName = getAnimalConfig(currentAnimal).brandName;
+  const cfg = getAnimalConfig(currentAnimal);
   if (!('Notification' in window)) {
     showToast(t('This browser does not support system notifications.', 'Este navegador no soporta notificaciones del sistema.'));
     updateNotifPermissionLabel();
@@ -1165,29 +1359,23 @@ async function requestSystemNotificationPermission() {
       showToast(t('Allow notifications in your browser settings to receive push alerts.', 'Permití las notificaciones en tu navegador para recibir alertas push.'));
       return;
     }
+
+    const roleKey = getRolePushPrefsKey();
+    if (!state[roleKey]?.enabled) {
+      state[roleKey] = { ...(state[roleKey] || {}), enabled: true };
+      renderPushNotificationSettings();
+      await saveState();
+    }
+
     await subscribeCurrentDeviceToPush();
     await triggerDeviceNotification(
-      t(`${brandName} Push Ready ${getAnimalConfig(currentAnimal).emoji}`, `Alertas push de ${brandName} listas ${getAnimalConfig(currentAnimal).emoji}`),
-      t(`This device is subscribed to ${brandName} push alerts.`, `Este dispositivo está suscrito a las alertas push de ${brandName}.`)
+      t(`${cfg.brandName} Push Ready ${cfg.emoji}`, `Alertas push de ${cfg.brandName} listas ${cfg.emoji}`),
+      t(`This device is subscribed to ${cfg.brandName} push alerts.`, `Este dispositivo está suscrito a las alertas push de ${cfg.brandName}.`)
     );
     showToast(t('This device is subscribed to push alerts! 🔔✨', '¡Este dispositivo quedó suscrito a las alertas push! 🔔✨'));
   } catch (err) {
     console.warn('Fallo al activar push:', err);
     showToast(err.message || t('Could not enable push alerts ⚠️', 'No se pudieron activar las alertas push ⚠️'));
-  }
-}
-
-function updateNotifPermissionLabel() {
-  const el = document.getElementById('notifPermissionStatusText');
-  if (!el) return;
-  if (!('Notification' in window)) {
-    el.textContent = t('In-app banner alerts active', 'Avisos internos de la app activos');
-  } else if (Notification.permission === 'granted') {
-    el.textContent = t('System notifications allowed', 'Notificaciones del sistema activadas');
-  } else if (Notification.permission === 'denied') {
-    el.textContent = t('Browser blocked — using in-app alerts', 'Bloqueadas en el navegador — usando avisos en la app');
-  } else {
-    el.textContent = t('Tap Enable Alerts to subscribe this device', 'Tocá «Activar avisos» para suscribir este dispositivo');
   }
 }
 
@@ -1199,13 +1387,13 @@ function openAlertsModal() {
 }
 
 function renderAlertsModalList() {
-  const roleTarget = isOwnerMode ? 'owner' : 'bunny';
+  const roleTarget = getCurrentPushRole();
   const roleLabel = getAnimalRoleLabel(currentAnimal);
   document.getElementById('alertsRoleSubtitle').textContent = isOwnerMode
     ? t(`Showing notifications for ${getDisplayPartnerName()} (Owner)`, `Mostrando notificaciones de ${getDisplayPartnerName()} (Dueño)`)
     : t(`Showing notifications for ${getDisplayUserName()} (${roleLabel})`, `Mostrando notificaciones de ${getDisplayUserName()} (${roleLabel})`);
 
-  const list = (state.notifications || []).filter(n => n.target === roleTarget);
+  const list = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) === roleTarget);
   const container = document.getElementById('alertsListContainer');
 
   if (list.length === 0) {
@@ -1223,7 +1411,7 @@ function renderAlertsModalList() {
 
   container.innerHTML = list.map(item => `
     <div class="surface-soft rounded-2xl p-3 flex items-start gap-2.5">
-      <div class="w-8 h-8 rounded-full bg-white/80 text-[#394A44] flex items-center justify-center text-base shrink-0">
+      <div class="w-8 h-8 rounded-full bg-white/80 text-[#2E3331] flex items-center justify-center text-base shrink-0">
         ${escapeHtml(item.icon || '🔔')}
       </div>
       <div class="min-w-0 flex-1">
@@ -1236,12 +1424,12 @@ function renderAlertsModalList() {
 }
 
 async function clearAlertsForCurrentRole() {
-  const roleTarget = isOwnerMode ? 'owner' : 'bunny';
-  const toClear = (state.notifications || []).filter(n => n.target === roleTarget);
+  const roleTarget = getCurrentPushRole();
+  const toClear = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) === roleTarget);
   const schedKeys = toClear.map(n => n.eventKey).filter(Boolean);
   markSchedKeysDismissed(schedKeys);
 
-  state.notifications = (state.notifications || []).filter(n => n.target !== roleTarget);
+  state.notifications = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) !== roleTarget);
   await saveState();
   renderAlertsModalList();
   showToast(t('Notifications cleared 🧹', 'Notificaciones borradas 🧹'));
@@ -1266,8 +1454,7 @@ async function checkScheduledTaskTimes() {
   let addedAny = false;
 
   for (const task of state.tasks) {
-    if (task.isPlaceholder) continue;
-    if (!task.scheduledTime) continue;
+    if (task.isPlaceholder || !task.scheduledTime) continue;
     if (task.status !== 'todo' && task.status !== 'rejected') continue;
     if (task.scheduledTime <= nowHHMM) {
       const eventKey = `sched_${task.id}_${dateKey}_${task.scheduledTime}`;
@@ -1292,9 +1479,7 @@ async function checkScheduledTaskTimes() {
     }
   }
 
-  if (addedAny) {
-    await saveState();
-  }
+  if (addedAny) await saveState();
 }
 
 async function applyDailyTaskPenalty() {
@@ -1326,14 +1511,14 @@ async function applyDailyTaskPenalty() {
       id: Date.now(),
       type: 'spend',
       amount: -5,
-      note: currentLanguage === 'es' ? 'Penalización diaria por tareas incompletas' : 'Daily incomplete tasks penalty',
+      note: t('Daily incomplete tasks penalty', 'Penalización diaria por tareas incompletas'),
       time: formatNow()
     });
     pushSharedNotification(
       'bunny',
       getAnimalConfig(currentAnimal).treatEmoji,
-      currentLanguage === 'es' ? `Penalización diaria: -5 ${brandName}` : `Daily penalty: -5 ${brandName}`,
-      currentLanguage === 'es' ? 'Quedaron tareas sin completar ayer.' : 'Some tasks were not completed yesterday.'
+      t(`Daily penalty: -5 ${brandName}`, `Penalización diaria: -5 ${brandName}`),
+      t('Some tasks were not completed yesterday.', 'Quedaron tareas sin completar ayer.')
     );
   }
 
@@ -1344,10 +1529,11 @@ function startScheduleTicker() {
   if (scheduleTickerInterval) clearInterval(scheduleTickerInterval);
   checkScheduledTaskTimes();
   applyDailyTaskPenalty();
-  scheduleTickerInterval = setInterval(() => { checkScheduledTaskTimes(); applyDailyTaskPenalty(); }, 25000);
+  scheduleTickerInterval = setInterval(() => {
+    checkScheduledTaskTimes();
+    applyDailyTaskPenalty();
+  }, 25000);
 }
-
-let welcomeSyncMode = 'connecting';
 
 function refreshWelcomeSyncStatusLabel() {
   const dot = document.getElementById('welcomeSyncDot');
@@ -1410,219 +1596,6 @@ async function initApp() {
   }
 }
 
-const UI_TRANSLATIONS = {
-  'Language': 'Idioma',
-  'Theme': 'Tema',
-  'Color Theme': 'Tema de colores',
-  'Home': 'Inicio',
-  'Tasks': 'Tareas',
-  'Chat': 'Chat',
-  'Settings': 'Configuración',
-  'Ledger': 'Historial',
-  'Shop': 'Tienda',
-  'Language / Idioma': 'Idioma',
-  'Your local time 🌍': 'Tu hora local 🌍',
-  'Optional: let your partner see your current local time.': 'Opcional: permite que tu pareja vea tu hora local.',
-  'Country (optional)': 'País (opcional)',
-  'City (optional)': 'Ciudad (opcional)',
-  'Choose time zone': 'Elegí una zona horaria',
-  'Save time zone': 'Guardar zona horaria',
-  'No messages yet': 'Todavía no hay mensajes',
-  'Say hi to': 'Saludá a',
-  'Clear chat': 'Borrar chat',
-  'Write a cute message...': 'Escribí un mensaje...',
-  'Save Space Settings 🐾': 'Guardar configuración 🐾',
-  'Tasks & rewards for dynamics': 'Tareas y recompensas para dinámicas',
-  'Rewards & Tasks': 'Recompensas y tareas',
-  'Complete tasks & redeem treats ₊˚⊹ᰔ': 'Completá tareas y canjeá premios ₊˚⊹ᰔ',
-  'Complete tasks & attach proof to earn carrots': 'Completá tareas y adjuntá pruebas para ganar premios',
-  '+ Add Task': '+ Agregar tarea',
-  '+ Add': '+ Agregar',
-  'Push & Sound Alerts 🔔': 'Avisos push y sonido 🔔',
-  'Seen': 'Visto',
-  'Offline': 'Desconectado',
-  'Online now 🟢': 'En línea 🟢',
-  'Settings ⋆˙⟡': 'Configuración ⋆˙⟡',
-  'Connecting...': 'Conectando...',
-  'Real-Time Cloud Sync Ready': 'Sincronización en la nube lista',
-  'Local Device Mode (Add Firebase Config to Sync)': 'Modo local en este dispositivo',
-  'Local Device Mode (Paste Firebase Config to Sync)': 'Modo local en este dispositivo',
-  'Join Existing Space ഒ·˚': 'Unirse a un espacio existente ഒ·˚',
-  'Partner': 'Pareja',
-  'Enter the Room Code shared by your partner to connect to your shared Bunny Space in real time across phones, tablets, or PC.': 'Ingresá el código de sala que compartió tu pareja para conectarse en tiempo real desde celular, tablet o PC.',
-  'Join': 'Unirse',
-  'Create a New Space 🥕': 'Crear un espacio nuevo 🥕',
-  'New': 'Nuevo',
-  'Owner Title': 'Nombre del Dueño',
-  '4-Digit Owner PIN (protects tasks & points)': 'PIN de 4 dígitos del Dueño (protege tareas y puntos)',
-  'Create Space & Get Room Code ☆': 'Crear espacio y obtener código ☆',
-  'Carrot Ledger': 'Historial de premios',
-  "Owner's Shop": 'Tienda del Dueño',
-  'Active Space': 'Espacio activo',
-  'Copy 📋': 'Copiar 📋',
-  'New update': 'Novedades',
-  'Tap to view notifications': 'Tocá para ver las notificaciones',
-  'Your BunnyPoints': 'Tus puntos',
-  '+ Log Carrots': '+ Registrar puntos',
-  'See all': 'Ver todo',
-  'Latest activity': 'Actividad reciente',
-  'recent': 'reciente',
-  'Full ledger': 'Historial completo',
-  'Your partner': 'Tu pareja',
-  'Owner Mode': 'Modo Dueño',
-  'Under Revision': 'En revisión',
-  'Checking status...': 'Comprobando estado...',
-  'Send ❤︎': 'Enviar ❤︎',
-  'Every hop, treat & reward logged': 'Cada paso, premio y recompensa registrado',
-  '+ Log Entry': '+ Registrar movimiento',
-  'Clear activity history': 'Borrar historial de actividad',
-  'Spend BunnyPoints on treats': 'Canjeá puntos por premios',
-  '+ Add Reward': '+ Agregar recompensa',
-  'Available Balance': 'Saldo disponible',
-  'pts 🥕': 'puntos',
-  'Shared space, notifications, Owner Mode & theme': 'Espacio compartido, notificaciones, Modo Dueño y tema',
-  'Alerts ready in-app': 'Avisos disponibles en la app',
-  'Tap Enable Alerts to subscribe this device': 'Tocá «Activar avisos» para suscribir este dispositivo',
-  'System notifications allowed': 'Notificaciones del sistema activadas',
-  'Browser blocked — using in-app alerts': 'Bloqueadas en el navegador — usando avisos en la app',
-  'In-app banner alerts active': 'Avisos internos de la app activos',
-  'Enable Alerts': 'Activar avisos',
-  'Push Notifications 🔔': 'Notificaciones push 🔔',
-  'Choose which updates reach this device': 'Elegí qué avisos recibe este dispositivo',
-  'Notify this device when:': 'Avisarme en este dispositivo cuando:',
-  'Tasks completed / reviewed': 'Tareas completadas o revisadas',
-  'Tasks approved / rejected': 'Tareas aprobadas o rechazadas',
-  'New tasks added': 'Se agreguen tareas',
-  'Rewards & penalties (+/- pts)': 'Recompensas y penalizaciones (+/- puntos)',
-  'Shop redeems': 'Canjes de la tienda',
-  'New Chat messages': 'Nuevos mensajes del chat',
-  'Each device must enable notifications separately. On iPhone/iPad, add the site to the Home Screen first (iOS/iPadOS 16.4+).': 'Cada dispositivo debe activar las notificaciones por separado. En iPhone/iPad, primero agregá el sitio a la pantalla de inicio (iOS/iPadOS 16.4+).',
-  'Auto-compressed for fast cloud sync': 'Se comprime automáticamente para sincronizar más rápido',
-  '📷 Upload': '📷 Subir',
-  'Shared Space Code': 'Código del espacio compartido',
-  '☁️ Synced': '☁️ Sincronizado',
-  '☁️ Cloud Synced': '☁️ Sincronizado',
-  'Share your invite link or Room Code so your partner connects to this exact space.': 'Compartí tu enlace de invitación o código para que tu pareja se conecte a este espacio.',
-  '🔗 Copy Invite Link': '🔗 Copiar enlace de invitación',
-  '🚪 Switch / Leave Space': '🚪 Cambiar / salir del espacio',
-  'Unlock Owner Mode with your 4-digit PIN': 'Desbloqueá el Modo Dueño con tu PIN de 4 dígitos',
-  'Unlock Owner': 'Desbloquear Dueño',
-  'Lock to return to Bunny Mode & Day theme': 'Bloquear para volver al tema Día',
-  'Day / Night Mode': 'Modo Día / Noche',
-  'Switch Day/Night': 'Cambiar Día/Noche',
-  'Owner Controls & Names ♕': 'Controles y nombres del Dueño ♕',
-  'Owner Only': 'Solo Dueño',
-  'Owner Subtitle': 'Subtítulo del Dueño',
-  'Reset Space Data': 'Restablecer datos del espacio',
-  'Reset points to 0 & restore defaults': 'Restablecer puntos a 0 y restaurar valores iniciales',
-  'Reset': 'Restablecer',
-  'Log BunnyPoints 🥕': 'Registrar puntos',
-  '+ Earn Points': '+ Sumar puntos',
-  '- Deduct Points': '- Descontar puntos',
-  'Amount': 'Cantidad',
-  'Note / Reason': 'Nota / motivo',
-  'Confirm Points ⋆˙⟡': 'Confirmar puntos ⋆˙⟡',
-  'New Shop Reward ˚. ᵎᵎ': 'Nueva recompensa de tienda ˚. ᵎᵎ',
-  'Icon': 'Ícono',
-  'Reward Title': 'Nombre de la recompensa',
-  'Cost (BunnyPoints)': 'Costo (puntos)',
-  'Add to the Shop': 'Agregar a la tienda',
-  'New Bunny Task .☘︎ ݁˖': 'Nueva tarea .☘︎ ݁˖',
-  'Task Description': 'Descripción de la tarea',
-  'Reward (+ pts)': 'Recompensa (+ puntos)',
-  'Penalty if Rejected (pts)': 'Penalización si se rechaza (puntos)',
-  'Scheduled Time (Optional) ⏰': 'Hora programada (opcional) ⏰',
-  'Clear time': 'Borrar hora',
-  'Require Proof? 📷': '¿Requiere prueba? 📷',
-  'What proof is needed?': '¿Qué prueba se necesita?',
-  'Daily / Repeatable Habit 🔄': 'Hábito diario / repetible 🔄',
-  'Easily reset task after approval': 'La tarea se reinicia fácilmente tras aprobarla',
-  'Attach Proof 📷✨': 'Adjuntar prueba 📷✨',
-  'Required: Photo / Screenshot': 'Requerido: foto / captura de pantalla',
-  'Select Photo or Short Video (max ~5 sec)': 'Elegí una foto o video corto (máx. ~5 s)',
-  'Tap to choose photo or short video': 'Tocá para elegir foto o video corto',
-  'Images auto-compress • Keep videos short (3–5s)': 'Las imágenes se comprimen • Videos cortos (3–5 s)',
-  'Optional Note for Owner': 'Nota opcional para el Dueño',
-  'Send for Owner Review ⏳': 'Enviar para revisión del Dueño ⏳',
-  'Review Task Submission ♕': 'Revisar entrega de tarea ♕',
-  'Task Name': 'Nombre de la tarea',
-  '✨ No attachment required for this task': '✨ Esta tarea no requiere adjunto',
-  'Tap photo to view full screen': 'Tocá la foto para verla en pantalla completa',
-  'Accept Reward (+ pts)': 'Aceptar recompensa (+ puntos)',
-  'Reject Penalty (- pts)': 'Penalización por rechazo (- puntos)',
-  '✕ Reject': '✕ Rechazar',
-  '✓ Accept & Award': '✓ Aceptar y premiar',
-  'Unlock Owner Mode 🔐': 'Desbloquear Modo Dueño 🔐',
-  "Enter this space's 4-digit Owner PIN to switch to dark mode and manage tasks & BunnyPoints.": 'Ingresá el PIN de 4 dígitos del Dueño para activar el modo oscuro y administrar tareas y puntos.',
-  'Enter Owner Mode ♕': 'Entrar al Modo Dueño ♕',
-  'Notifications 🔔': 'Notificaciones 🔔',
-  'Alerts for your current mode': 'Avisos para tu modo actual',
-  'Clear': 'Borrar',
-  'This will set the balance back to 0 and restore default tasks & rewards for this space.': 'Esto restablecerá el saldo a 0 y restaurará las tareas y recompensas iniciales.',
-  'Cancel': 'Cancelar',
-  'Yes, Reset': 'Sí, restablecer',
-  '✨ Saved!': '✨ ¡Guardado!',
-  'Your partner has not shared a time zone.': 'Tu pareja todavía no compartió su zona horaria.',
-  'Carrot Ledger 🥕': 'Historial de premios',
-  "Owner's Shop ݁ ˖Ი𐑼⋆": 'Tienda del Dueño ݁ ˖Ი𐑼⋆',
-  'Owner Title (Greeting Name)': 'Nombre del Dueño (saludo)',
-  '4-Digit Owner PIN': 'PIN de 4 dígitos del Dueño',
-  '🍽️ 13:00 Lunch': '🍽️ 13:00 Almuerzo',
-  '🛌 22:00 Bedtime': '🛌 22:00 Hora de dormir',
-  '📷 Photo / Screenshot': '📷 Foto / captura de pantalla',
-  '🎥 5 sec video': '🎥 Video de 5 segundos',
-  'Example': 'Ejemplo',
-  'Sample': 'Ejemplo',
-  'No notifications yet': 'Todavía no hay notificaciones',
-  'No activity yet.': 'Todavía no hay actividad.',
-  'No activity yet': 'Todavía no hay actividad',
-  'No tasks yet.': 'Todavía no hay tareas.',
-  'No rewards yet.': 'Todavía no hay recompensas.',
-  'Redeem': 'Canjear',
-  '✓ Complete': '✓ Completar',
-  '📷 Attach Proof': '📷 Adjuntar prueba',
-  '⏳ Under Revision': '⏳ En revisión',
-  '⏳ Review Proof': '⏳ Revisar prueba',
-  '🔄 Reset Again': '🔄 Reiniciar tarea',
-  '✨ No proof needed': '✨ Sin prueba requerida',
-  '✕ Rejected — Redo': '✕ Rechazada — Reintentar',
-  'Needs Redo': 'Debe reintentar',
-  'Alerts': 'Avisos',
-  'e.g. Owner': 'ej. Dueño',
-  'e.g. Caretaker': 'ej. Cuidador',
-  'e.g. Finished chores, Extra cute today!': 'ej. Hizo las tareas, ¡se portó muy bien!',
-  'e.g. Strawberry Matcha': 'ej. Postre favorito',
-  'e.g. Lunch or Paint a bit': 'ej. Almorzar o dibujar un rato',
-  'e.g. Photo / Screenshot or 5 sec video': 'ej. Foto / captura o video de 5 s',
-  'e.g. All done! 🐰💧': 'ej. ¡Listo! 💧',
-  'Owner': 'Dueño',
-  'Caretaker': 'Cuidador'
-};
-
-const originalTextNodes = new WeakMap();
-function translatePage() {
-  const translate = (node) => {
-    if (node.nodeType !== Node.TEXT_NODE) return;
-    if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
-    const original = originalTextNodes.get(node).trim();
-    if (!original) return;
-    const translated = currentLanguage === 'es' ? UI_TRANSLATIONS[original] : original;
-    if (translated !== undefined && node.nodeValue !== translated) {
-      const leading = node.nodeValue.match(/^\s*/)?.[0] || '';
-      const trailing = node.nodeValue.match(/\s*$/)?.[0] || '';
-      node.nodeValue = leading + translated + trailing;
-    }
-  };
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) translate(walker.currentNode);
-  document.querySelectorAll('[placeholder]').forEach(el => {
-    if (!el.dataset.originalPlaceholder) el.dataset.originalPlaceholder = el.placeholder;
-    el.placeholder = currentLanguage === 'es'
-      ? (UI_TRANSLATIONS[el.dataset.originalPlaceholder] || el.dataset.originalPlaceholder)
-      : el.dataset.originalPlaceholder;
-  });
-}
-
 function setLanguage(language) {
   currentLanguage = language === 'es' ? 'es' : 'en';
   try { localStorage.setItem('bunnyPoints_language', currentLanguage); } catch (e) {}
@@ -1631,7 +1604,7 @@ function setLanguage(language) {
   if (welcome) welcome.value = currentLanguage;
   if (settings) settings.value = currentLanguage;
   document.documentElement.lang = currentLanguage;
-  translatePage();
+  translateStaticDom();
   applyAnimalBranding();
   applyEffectiveTheme();
   refreshWelcomeSyncStatusLabel();
@@ -1640,8 +1613,6 @@ function setLanguage(language) {
 
 function showWelcomeOverlay() {
   setLanguage(currentLanguage);
-  applyAnimalBranding();
-  applyEffectiveTheme();
   document.getElementById('welcomeOverlay').classList.remove('hidden');
   document.getElementById('mainAppContainer').classList.add('hidden');
   document.getElementById('bottomNavBar').classList.add('hidden');
@@ -1654,8 +1625,7 @@ function showMainApp() {
 }
 
 async function handleWelcomeCreate() {
-  const cfg = getAnimalConfig(currentAnimal);
-  const bunnyName = document.getElementById('welcomeBunnyNameInput').value.trim() || cfg.defaultNameEn;
+  const bunnyName = document.getElementById('welcomeBunnyNameInput').value.trim() || getAnimalDefaultName(currentAnimal);
   const ownerTitle = document.getElementById('welcomeOwnerTitleInput').value.trim() || 'Owner';
   const rawPin = document.getElementById('welcomeOwnerPinInput').value.trim();
 
@@ -1679,7 +1649,6 @@ async function handleWelcomeCreate() {
     try {
       await setDoc(getRoomDocRef(newCode), newSpaceData);
     } catch (err) {
-      console.error('Error creando sala:', err);
       showToast(t('Could not create cloud room, saved locally', 'No se pudo crear en la nube, guardado localmente'));
     }
   }
@@ -1707,7 +1676,6 @@ async function handleWelcomeJoin() {
       state = sanitizeRoomData(snap.data());
       saveLocalRoomBackup(code, state);
     } catch (err) {
-      console.error('Error buscando sala:', err);
       showToast(t('Error connecting to space 🐾', 'Error al conectar con el espacio 🐾'));
       return;
     }
@@ -1759,6 +1727,7 @@ async function connectToRoom(roomCode, startAsOwner = false) {
   switchTab('home');
   startScheduleTicker();
   startPresenceHeartbeat();
+  syncPushSubscriptionSilently();
 
   if (isCloudReady && currentUser) {
     const roomRef = getRoomDocRef(roomCode);
@@ -1778,29 +1747,22 @@ async function connectToRoom(roomCode, startAsOwner = false) {
         renderAll();
         detectAndAlertNewIncomingNotifications();
         checkScheduledTaskTimes();
+        syncPushSubscriptionSilently();
       }
-    } catch (e) {
-      console.warn('Aviso en lectura inicial:', e);
-    }
-
-    unsubscribeSnapshot = onSnapshot(
-      roomRef,
-      (snapshot) => {
-        if (snapshot.exists()) {
-          state = sanitizeRoomData(snapshot.data());
-          currentAnimal = normalizeAnimalKey(state.animalType || currentAnimal);
-          try { localStorage.setItem('bunnyPoints_animal', currentAnimal); } catch (e) {}
-          saveLocalRoomBackup(roomCode, state);
-          applyAnimalBranding();
-          applyEffectiveTheme();
-          renderAll();
-          detectAndAlertNewIncomingNotifications();
-        }
-      },
-      (error) => {
-        console.error('Error en snapshot:', error);
+    } catch (e) {}
+    
+        unsubscribeSnapshot = onSnapshot(roomRef, (snapshot) => {
+      if (snapshot.exists()) {
+        state = sanitizeRoomData(snapshot.data());
+        currentAnimal = normalizeAnimalKey(state.animalType || currentAnimal);
+        try { localStorage.setItem('bunnyPoints_animal', currentAnimal); } catch (e) {}
+        saveLocalRoomBackup(roomCode, state);
+        applyAnimalBranding();
+        applyEffectiveTheme();
+        renderAll();
+        detectAndAlertNewIncomingNotifications();
       }
-    );
+    });
   } else {
     isInitialSnapshotLoaded = true;
   }
@@ -1828,12 +1790,7 @@ async function saveState() {
         emailJsConfig: deleteField()
       });
     } catch (err) {
-      try {
-        await setDoc(getRoomDocRef(activeRoomCode), { ...state });
-      } catch (e) {
-        console.error('No se pudo guardar en Firestore:', e);
-        showToast(t('Sync warning: attachment may be too large for cloud 🐾', 'Aviso de sincronización: el archivo puede ser muy pesado 🐾'));
-      }
+      try { await setDoc(getRoomDocRef(activeRoomCode), { ...state }); } catch (e) {}
     }
   }
 }
@@ -1873,6 +1830,7 @@ function handleRoleToggle() {
     manualThemeOverride = null;
     applyEffectiveTheme();
     renderAll();
+    syncPushSubscriptionSilently();
     showToast(t(`Switched back to ${getDisplayUserName()}'s ${getAnimalRoleLabel(currentAnimal)} Mode`, `Volviste al modo ${getAnimalRoleLabel(currentAnimal)} de ${getDisplayUserName()}`));
   } else {
     document.getElementById('pinUnlockInput').value = '';
@@ -1895,6 +1853,7 @@ function submitOwnerPin() {
     closeModal('pinModal');
     applyEffectiveTheme();
     renderAll();
+    syncPushSubscriptionSilently();
     showToast(t(`Hello, ${getDisplayPartnerName()}! Owner Mode unlocked 👑`, `¡Hola, ${getDisplayPartnerName()}! Modo Dueño desbloqueado 👑`));
   } else {
     showToast(t('Incorrect 4-digit PIN 🔐', 'PIN de 4 dígitos incorrecto 🔐'));
@@ -1936,9 +1895,7 @@ function applyEffectiveTheme() {
   document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
 
   const label = document.getElementById('themeModeLabel');
-  if (label) {
-    label.textContent = getPaletteLabel(currentPalette, isDark);
-  }
+  if (label) label.textContent = getPaletteLabel(currentPalette, isDark);
 }
 
 function toggleTheme() {
@@ -2032,8 +1989,6 @@ function switchTab(tabName) {
 
 function populateSettingsInputs() {
   setLanguage(currentLanguage);
-  applyAnimalBranding();
-  applyEffectiveTheme();
   document.getElementById('profileCountryInput').value = state[isOwnerMode ? 'ownerCountry' : 'bunnyCountry'] || '';
   document.getElementById('profileCityInput').value = state[isOwnerMode ? 'ownerCity' : 'bunnyCity'] || '';
   document.getElementById('profileTimezoneInput').value = state[isOwnerMode ? 'ownerTimezone' : 'bunnyTimezone'] || '';
@@ -2079,12 +2034,6 @@ function updateProofSwitchUI() {
   document.getElementById('taskProofHintWrapper').classList.toggle('hidden', !newTaskRequireProof);
 }
 
-function setProofPreset(text) {
-  document.getElementById('taskProofHintInput').value = currentLanguage === 'es'
-    ? (UI_TRANSLATIONS[text] || text)
-    : text;
-}
-
 function toggleTaskRepeatableSwitch() {
   newTaskRepeatable = !newTaskRepeatable;
   updateRepeatableSwitchUI();
@@ -2114,7 +2063,7 @@ async function submitNewTask() {
     return;
   }
 
-  state.tasks = (state.tasks || []).filter(t => !t.isPlaceholder);
+    state.tasks = (state.tasks || []).filter(t => !t.isPlaceholder);
 
   state.tasks.unshift({
     id: Date.now(),
@@ -2225,7 +2174,7 @@ function openSubmitProofModal(task) {
     `Prueba requerida: ${localizeDynamicText(task.proofHint) || 'Foto o video corto'}`
   );
   document.getElementById('proofFileInput').value = '';
-  document.getElementById('proofFileLabelText').textContent = t('Tap to choose photo or short video', 'Tocá para elegir foto o video corto');
+  document.getElementById('proofFileLabelText').textContent = tx('tapChooseMedia');
   document.getElementById('proofBunnyNoteInput').value = '';
   document.getElementById('proofPreviewContainer').classList.add('hidden');
   document.getElementById('proofImagePreview').classList.add('hidden');
@@ -2292,7 +2241,7 @@ async function handleProofFileSelected(event) {
       metaEl.textContent = t('📷 Photo ready to send!', '📷 ¡Foto lista para enviar!');
     } catch (err) {
       showToast(t('Could not read photo—try another image', 'No se pudo leer la foto—probá con otra imagen'));
-      labelEl.textContent = t('Tap to choose photo or short video', 'Tocá para elegir foto o video corto');
+      labelEl.textContent = tx('tapChooseMedia');
     }
   } else if (file.type.startsWith('video/')) {
     const maxVideoBytes = 700 * 1024;
@@ -2317,7 +2266,7 @@ async function handleProofFileSelected(event) {
       metaEl.textContent = t(`🎥 Video ready (${Math.round(file.size / 1024)} KB)`, `🎥 Video listo (${Math.round(file.size / 1024)} KB)`);
     } catch (err) {
       showToast(t('Could not load video clip', 'No se pudo cargar el video'));
-      labelEl.textContent = t('Tap to choose photo or short video', 'Tocá para elegir foto o video corto');
+      labelEl.textContent = tx('tapChooseMedia');
     }
   } else {
     showToast(t('Please select a photo or video file 📷', 'Seleccioná una foto o un video 📷'));
@@ -2459,9 +2408,8 @@ async function handleOwnerRejectTask() {
   if (!task) return;
 
   const penalty = Math.max(0, parseInt(document.getElementById('reviewRejectPenaltyInput').value, 10) || 0);
-  if (penalty > 0) {
-    state.points = Number(state.points || 0) - penalty;
-  }
+  if (penalty > 0) state.points = Number(state.points || 0) - penalty;
+
   state.activity.unshift({
     id: Date.now(),
     type: 'spend',
@@ -2507,27 +2455,27 @@ function notifyPointsChange(delta, note) {
   dispatchRolePushNotification('bunny', 'points', title, body);
 }
 
-async function quickAdjustPoints(delta, note) {
+async function quickAdjustPoints(delta) {
   if (!isOwnerMode) {
     showToast(t('Unlock Owner Mode to adjust points ♕', 'Desbloqueá el Modo Dueño para ajustar puntos ♕'));
     return;
   }
   const cfg = getAnimalConfig(currentAnimal);
-  const brandName = cfg.brandName;
-  const localizedNote = currentLanguage === 'es'
-    ? (delta === 10 ? `¡Premio por portarse bien! ${cfg.treatEmoji}` : (delta === 20 ? '¡Bonus extra dulce! ✨' : note))
-    : note;
+  const note = delta === 10
+    ? t(`Good ${getAnimalRoleLabel(currentAnimal)} bonus! ${cfg.treatEmoji}`, `¡Premio por portarse bien! ${cfg.treatEmoji}`)
+    : t('Extra sweet bonus! ✨', '¡Bonus extra dulce! ✨');
+
   state.points = Number(state.points || 0) + delta;
   state.activity.unshift({
     id: Date.now(),
     type: delta >= 0 ? 'earn' : 'spend',
     amount: delta,
-    note: localizedNote,
+    note,
     time: formatNow()
   });
-  notifyPointsChange(delta, localizedNote);
+  notifyPointsChange(delta, note);
   await saveState();
-  showToast(`${delta >= 0 ? '+' : ''}${delta} ${brandName}! ${cfg.treatEmoji}`);
+  showToast(`${delta >= 0 ? '+' : ''}${delta} ${cfg.brandName}! ${cfg.treatEmoji}`);
 }
 
 function openPointsModal() {
@@ -2562,11 +2510,10 @@ async function submitPointsModal() {
     return;
   }
   const cfg = getAnimalConfig(currentAnimal);
-  const brandName = cfg.brandName;
   const delta = currentPointsMode === 'add' ? rawVal : -rawVal;
   const note = document.getElementById('pointsReasonInput').value.trim() || (
     currentPointsMode === 'add'
-      ? t(`Earned ${brandName} ${cfg.treatEmoji}`, `${brandName} ganados ${cfg.treatEmoji}`)
+      ? t(`Earned ${cfg.brandName} ${cfg.treatEmoji}`, `${cfg.brandName} ganados ${cfg.treatEmoji}`)
       : t('Points deducted 🐾', 'Puntos descontados 🐾')
   );
 
@@ -2600,9 +2547,8 @@ async function redeemReward(rewardId) {
   }
 
   const cfg = getAnimalConfig(currentAnimal);
-  const brandName = cfg.brandName;
   if (state.points < reward.cost) {
-    showToast(t(`Need ${reward.cost - state.points} more ${brandName}! ${cfg.treatEmoji}`, `¡Necesitás ${reward.cost - state.points} ${brandName} más! ${cfg.treatEmoji}`));
+    showToast(t(`Need ${reward.cost - state.points} more ${cfg.brandName}! ${cfg.treatEmoji}`, `¡Necesitás ${reward.cost - state.points} ${cfg.brandName} más! ${cfg.treatEmoji}`));
     return;
   }
 
@@ -2616,7 +2562,7 @@ async function redeemReward(rewardId) {
   });
 
   const redeemTitle = t(`${getDisplayUserName()} redeemed: ${reward.emoji} ${reward.title}`, `${getDisplayUserName()} canjeó: ${reward.emoji} ${reward.title}`);
-  const redeemBody = t(`Spent ${reward.cost} ${brandName} • ${state.points} pts remaining`, `Gastó ${reward.cost} ${brandName} • Quedan ${state.points} pts`);
+  const redeemBody = t(`Spent ${reward.cost} ${cfg.brandName} • ${state.points} pts remaining`, `Gastó ${reward.cost} ${cfg.brandName} • Quedan ${state.points} pts`);
   pushSharedNotification('owner', '🎁', redeemTitle, redeemBody);
   dispatchRolePushNotification('owner', 'redeems', redeemTitle, redeemBody);
 
@@ -2651,7 +2597,6 @@ async function submitNewReward() {
   }
 
   state.rewards = (state.rewards || []).filter(r => !r.isPlaceholder);
-
   state.rewards.push({ id: Date.now(), emoji, title, cost, isPlaceholder: false });
   closeModal('addRewardModal');
   await saveState();
@@ -2688,7 +2633,7 @@ async function saveSettingsFromTab() {
     return;
   }
 
-  state.userName = document.getElementById('settingsUserNameInput').value.trim() || getAnimalConfig(currentAnimal).defaultNameEn;
+  state.userName = document.getElementById('settingsUserNameInput').value.trim() || getAnimalDefaultName(currentAnimal);
   state.partnerName = document.getElementById('settingsPartnerNameInput').value.trim() || 'Owner';
   state.partnerRole = document.getElementById('settingsPartnerRoleInput').value.trim() || 'Caretaker';
   state.ownerPin = nextPin;
@@ -2711,59 +2656,131 @@ function openConfirmResetModal() {
 
 async function confirmResetApp() {
   if (!isOwnerMode) return;
+  const keepPin = state.ownerPin || '1234';
+  const keepUser = state.userName || getAnimalDefaultName(currentAnimal);
+  const keepPartner = state.partnerName || 'Owner';
+  const keepRole = state.partnerRole || 'Caretaker';
+  const keepOwnerUid = state.ownerUid || '';
+
   state = {
     ...JSON.parse(JSON.stringify(DEFAULT_ROOM_DATA)),
     animalType: currentAnimal,
-    userName: state.userName,
-    partnerName: state.partnerName,
-    partnerRole: state.partnerRole,
-    ownerPin: state.ownerPin
+    userName: keepUser,
+    partnerName: keepPartner,
+    partnerRole: keepRole,
+    ownerPin: keepPin,
+    ownerUid: keepOwnerUid
   };
   closeModal('resetModal');
   await saveState();
-  switchTab('home');
-  showToast(t('Points, tasks & shop reset to fresh defaults!', '¡Puntos, tareas y tienda restablecidos!'));
+  showToast(t('Space reset to fresh defaults ✨', 'Espacio restablecido a valores iniciales ✨'));
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.add('hidden');
-}
-
-function formatNow() {
-  const d = new Date();
-  return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' • ' +
-         d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
-
-function formatChatTime(message) {
-  const role = message.sender === 'owner' ? 'owner' : 'bunny';
-  const zone = state[`${role}Timezone`];
-  if (message.timestamp && zone) {
-    try { return new Intl.DateTimeFormat([], { timeZone: zone, hour: '2-digit', minute: '2-digit' }).format(new Date(message.timestamp)); } catch (e) {}
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.add('hidden');
+  if (modalId === 'reviewTaskModal') {
+    const vidEl = document.getElementById('reviewVideoDisplay');
+    if (vidEl) { vidEl.pause(); vidEl.src = ''; }
   }
-  return message.timestamp ? new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (message.time || '');
+  if (modalId === 'submitProofModal') {
+    const prevVid = document.getElementById('proofVideoPreview');
+    if (prevVid) { prevVid.pause(); prevVid.src = ''; }
+  }
 }
 
-function getReadChatKey() {
-  return `bunnyPoints_readChat_${activeRoomCode || 'default'}_${isOwnerMode ? 'owner' : 'bunny'}`;
-}
-
-function getLastReadChatId() {
+async function handleProfileAvatarUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
   try {
-    return Number(localStorage.getItem(getReadChatKey()) || 0);
+    const compressed = await compressImageFile(file, 220, 0.72);
+    if (isOwnerMode) state.ownerAvatar = compressed;
+    else state.bunnyAvatar = compressed;
+    await saveState();
+    showToast(t('Profile photo updated! 📷✨', '¡Foto de perfil actualizada! 📷✨'));
   } catch (e) {
-    return 0;
+    showToast(t('Could not upload photo—try another image', 'No se pudo subir la foto—probá con otra'));
   }
 }
 
-function markChatRead() {
+async function removeCurrentProfileAvatar() {
+  if (isOwnerMode) state.ownerAvatar = '';
+  else state.bunnyAvatar = '';
+  await saveState();
+  showToast(t('Profile photo removed', 'Foto de perfil eliminada'));
+}
+
+async function updateMyPresence() {
+  if (!activeRoomCode) return;
+  const field = isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen';
+  const now = Date.now();
+  state[field] = now;
+  saveLocalRoomBackup(activeRoomCode, state);
+
+  if (isCloudReady && currentUser) {
+    try { await updateDoc(getRoomDocRef(activeRoomCode), { [field]: now }); } catch (e) {}
+  }
+}
+
+function startPresenceHeartbeat() {
+  if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
+  updateMyPresence();
+  presenceHeartbeatInterval = setInterval(() => {
+    updateMyPresence();
+    renderPresenceAndChat();
+  }, 20000);
+}
+
+function formatPresenceStatus(lastSeenMs) {
+  if (!lastSeenMs) return { online: false, label: t('Offline', 'Desconectado') };
+  const diffSec = Math.floor((Date.now() - lastSeenMs) / 1000);
+  if (diffSec <= 75) return { online: true, label: t('Online now', 'En línea ahora') };
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return { online: false, label: t(`Last seen ${mins}m ago`, `Visto hace ${mins} min`) };
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return { online: false, label: t(`Last seen ${hrs}h ago`, `Visto hace ${hrs} h`) };
+  return { online: false, label: t('Offline', 'Desconectado') };
+}
+
+function formatPartnerLocalTime() {
+  const prefix = isOwnerMode ? 'bunny' : 'owner';
+  const tz = state[`${prefix}Timezone`];
+  if (!tz) return t('Your partner has not shared a time zone.', 'Tu pareja aún no compartió su zona horaria.');
+  const city = state[`${prefix}City`];
+  const country = state[`${prefix}Country`];
+  const place = [city, country].filter(Boolean).join(', ');
+  try {
+    const formatted = new Intl.DateTimeFormat(currentLanguage === 'es' ? 'es-AR' : 'en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      timeZone: tz
+    }).format(new Date());
+    return place
+      ? t(`Partner local time: ${formatted} (${place})`, `Hora local de tu pareja: ${formatted} (${place})`)
+      : t(`Partner local time: ${formatted}`, `Hora local de tu pareja: ${formatted}`);
+  } catch (e) {
+    return t('Your partner has not shared a time zone.', 'Tu pareja aún no compartió su zona horaria.');
+  }
+}
+
+function getUnreadChatCount() {
+  const myRole = isOwnerMode ? 'owner' : 'bunny';
+  const lastReadId = Number(state[isOwnerMode ? 'ownerReadChatId' : 'bunnyReadChatId'] || 0);
+  return (state.messages || []).filter(m => m.sender !== myRole && Number(m.id) > lastReadId).length;
+}
+
+async function markChatRead() {
+  if (!activeRoomCode) return;
   const msgs = state.messages || [];
   if (msgs.length === 0) return;
+  const latestId = Math.max(...msgs.map(m => Number(m.id) || 0));
   const field = isOwnerMode ? 'ownerReadChatId' : 'bunnyReadChatId';
-  const lastId = msgs[msgs.length - 1].id;
-  state[field] = Math.max(Number(state[field] || 0), Number(lastId || 0));
-  try { localStorage.setItem(getReadChatKey(), String(state[field])); } catch (e) {}
-  if (activeRoomCode && isCloudReady && currentUser) updateDoc(getRoomDocRef(activeRoomCode), { [field]: state[field] }).catch(() => {});
+  if (Number(state[field] || 0) >= latestId) return;
+
+  state[field] = latestId;
+  saveLocalRoomBackup(activeRoomCode, state);
+  if (isCloudReady && currentUser) {
+    try { await updateDoc(getRoomDocRef(activeRoomCode), { [field]: latestId }); } catch (e) {}
+  }
 }
 
 async function sendChatMessage() {
@@ -2773,29 +2790,18 @@ async function sendChatMessage() {
 
   const senderRole = isOwnerMode ? 'owner' : 'bunny';
   const senderName = isOwnerMode ? getDisplayPartnerName() : getDisplayUserName();
+  const msgId = Date.now();
 
   if (!Array.isArray(state.messages)) state.messages = [];
-  state.messages.push({
-    id: Date.now(),
-    sender: senderRole,
-    senderName,
-    text,
-    time: formatNow(),
-    timestamp: Date.now()
-  });
+  state.messages.push({ id: msgId, sender: senderRole, senderName, text, time: formatNow() });
+  state.messages = state.messages.slice(-80);
+  state[isOwnerMode ? 'ownerReadChatId' : 'bunnyReadChatId'] = msgId;
 
-  state.messages = state.messages.slice(-70);
-  state[isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen'] = Date.now();
-
-  dispatchRolePushNotification(
-    isOwnerMode ? 'bunny' : 'owner',
-    'chat',
-    t(`New message from ${senderName} 💬`, `Nuevo mensaje de ${senderName} 💬`),
-    `${senderName}: "${text}"`
-  );
+  const recipientRole = isOwnerMode ? 'bunny' : 'owner';
+  pushSharedNotification(recipientRole, '💬', t(`New message from ${senderName}`, `Nuevo mensaje de ${senderName}`), text);
+  dispatchRolePushNotification(recipientRole, 'chat', `💬 ${senderName}`, text);
 
   input.value = '';
-  markChatRead();
   await saveState();
   scrollChatToBottom();
 }
@@ -2812,154 +2818,220 @@ function scrollChatToBottom() {
   if (box) box.scrollTop = box.scrollHeight;
 }
 
-async function sendPresenceHeartbeat(isLeaving = false) {
-  if (!activeRoomCode) return;
-  const field = isOwnerMode ? 'ownerLastSeen' : 'bunnyLastSeen';
-  const val = isLeaving ? 0 : Date.now();
-  state[field] = val;
-  saveLocalRoomBackup(activeRoomCode, state);
+function renderPresenceAndChat() {
+  const cfg = getAnimalConfig(currentAnimal);
+  const myAvatar = isOwnerMode ? state.ownerAvatar : state.bunnyAvatar;
+  const partnerAvatar = isOwnerMode ? state.bunnyAvatar : state.ownerAvatar;
+  const partnerLastSeen = isOwnerMode ? state.bunnyLastSeen : state.ownerLastSeen;
+  const partnerDisplayName = isOwnerMode ? getDisplayUserName() : getDisplayPartnerName();
 
-  if (isCloudReady && currentUser) {
-    try {
-      await updateDoc(getRoomDocRef(activeRoomCode), { [field]: val });
-    } catch (e) {}
-  }
-}
-
-function startPresenceHeartbeat() {
-  if (presenceHeartbeatInterval) clearInterval(presenceHeartbeatInterval);
-  sendPresenceHeartbeat(false);
-  presenceHeartbeatInterval = setInterval(() => {
-    if (document.visibilityState === 'visible') {
-      sendPresenceHeartbeat(false);
+  const headerImg = document.getElementById('headerProfileImg');
+  const headerPaw = document.getElementById('headerDefaultPawIcon');
+  if (headerImg && headerPaw) {
+    if (myAvatar) {
+      headerImg.src = myAvatar;
+      headerImg.classList.remove('hidden');
+      headerPaw.classList.add('hidden');
+    } else {
+      headerImg.classList.add('hidden');
+      headerPaw.classList.remove('hidden');
     }
-    renderAll();
-  }, 20000);
-}
-
-function formatPresenceStatus(lastSeenMs) {
-  if (!lastSeenMs) return { online: false, label: t('Offline', 'Desconectado') };
-  const diffSec = Math.floor((Date.now() - lastSeenMs) / 1000);
-  if (diffSec < 40) return { online: true, label: t('Online now 🟢', 'En línea 🟢') };
-  if (diffSec < 3600) {
-    const mins = Math.max(1, Math.floor(diffSec / 60));
-    return { online: false, label: t(`Active ${mins}m ago`, `Activo hace ${mins} min`) };
   }
-  if (diffSec < 86400) {
-    const hrs = Math.floor(diffSec / 3600);
-    return { online: false, label: t(`Active ${hrs}h ago`, `Activo hace ${hrs} h`) };
+
+  const settingsImg = document.getElementById('settingsAvatarPreviewImg');
+  const settingsFallback = document.getElementById('settingsAvatarFallbackEmoji');
+  const removeAvatarBtn = document.getElementById('removeAvatarBtn');
+  if (settingsImg && settingsFallback) {
+    document.getElementById('settingsAvatarTitle').textContent = isOwnerMode
+      ? t(`${getDisplayPartnerName()}'s Photo (Owner)`, `Foto de ${getDisplayPartnerName()} (Dueño)`)
+      : t(`${getDisplayUserName()}'s Photo (${getAnimalRoleLabel(currentAnimal)})`, `Foto de ${getDisplayUserName()} (${getAnimalRoleLabel(currentAnimal)})`);
+    settingsFallback.textContent = isOwnerMode ? '♕' : cfg.emoji;
+    if (myAvatar) {
+      settingsImg.src = myAvatar;
+      settingsImg.classList.remove('hidden');
+      settingsFallback.classList.add('hidden');
+      if (removeAvatarBtn) removeAvatarBtn.classList.remove('hidden');
+    } else {
+      settingsImg.classList.add('hidden');
+      settingsFallback.classList.remove('hidden');
+      if (removeAvatarBtn) removeAvatarBtn.classList.add('hidden');
+    }
   }
-  return { online: false, label: t('Offline', 'Desconectado') };
-}
 
-async function handleProfileAvatarUpload(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  try {
-    const compressedAvatar = await compressImageFile(file, 160, 0.72);
-    if (isOwnerMode) state.ownerAvatar = compressedAvatar;
-    else state.bunnyAvatar = compressedAvatar;
-    await saveState();
-    showToast(t('Profile photo updated! ✨', '¡Foto de perfil actualizada! ✨'));
-  } catch (e) {
-    showToast(t('Could not process image', 'No se pudo procesar la imagen'));
+  const partnerImg = document.getElementById('partnerCardAvatarImg');
+  const partnerPaw = document.getElementById('partnerCardDefaultPaw');
+  if (partnerImg && partnerPaw) {
+    if (partnerAvatar) {
+      partnerImg.src = partnerAvatar;
+      partnerImg.classList.remove('hidden');
+      partnerPaw.classList.add('hidden');
+    } else {
+      partnerImg.classList.add('hidden');
+      partnerPaw.classList.remove('hidden');
+    }
   }
-  event.target.value = '';
-}
+  
+    const presence = formatPresenceStatus(partnerLastSeen);
+  const partnerDot = document.getElementById('partnerOnlineDot');
+  const partnerStatusEl = document.getElementById('partnerPresenceText');
+  const partnerLocalTimeEl = document.getElementById('partnerLocalTimeText');
+  if (partnerDot) partnerDot.className = `absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ${presence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'} border-2 border-white`;
+  if (partnerStatusEl) {
+    partnerStatusEl.textContent = presence.online
+      ? `${presence.label} • ${isOwnerMode ? getAnimalRoleLabel(currentAnimal) : getDisplayPartnerRole()}`
+      : presence.label;
+  }
+  if (partnerLocalTimeEl) partnerLocalTimeEl.textContent = formatPartnerLocalTime();
 
-async function removeCurrentProfileAvatar() {
-  if (isOwnerMode) state.ownerAvatar = '';
-  else state.bunnyAvatar = '';
-  await saveState();
-  showToast(t('Profile photo removed 🐾', 'Foto de perfil eliminada 🐾'));
-}
+  const chatHeaderName = document.getElementById('chatHeaderPartnerName');
+  const chatHeaderPresence = document.getElementById('chatHeaderPresenceText');
+  const chatHeaderDot = document.getElementById('chatHeaderOnlineDot');
+  const chatHeaderImg = document.getElementById('chatHeaderAvatarImg');
+  const chatHeaderEmoji = document.getElementById('chatHeaderAvatarEmoji');
+  const clearChatBtn = document.getElementById('clearChatBtn');
 
-const pawSvgMini = `
-  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-    <ellipse cx="12" cy="15.5" rx="4.5" ry="3.5"/>
-    <circle cx="6.8" cy="10.5" r="1.8"/>
-    <circle cx="10.2" cy="8.2" r="1.9"/>
-    <circle cx="13.8" cy="8.2" r="1.9"/>
-    <circle cx="17.2" cy="10.5" r="1.8"/>
-  </svg>`;
+  if (chatHeaderName) chatHeaderName.textContent = partnerDisplayName;
+  if (chatHeaderPresence) chatHeaderPresence.textContent = presence.label;
+  if (chatHeaderDot) chatHeaderDot.className = `absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ${presence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'} border-2 border-white`;
+  if (clearChatBtn) clearChatBtn.classList.toggle('hidden', !isOwnerMode);
+
+  if (chatHeaderImg && chatHeaderEmoji) {
+    if (partnerAvatar) {
+      chatHeaderImg.src = partnerAvatar;
+      chatHeaderImg.classList.remove('hidden');
+      chatHeaderEmoji.classList.add('hidden');
+    } else {
+      chatHeaderImg.classList.add('hidden');
+      chatHeaderEmoji.textContent = isOwnerMode ? cfg.emoji : '♕';
+      chatHeaderEmoji.classList.remove('hidden');
+    }
+  }
+
+  const unreadCount = getUnreadChatCount();
+  ['navChatBadge', 'sideNavChatBadge'].forEach(id => {
+    const badge = document.getElementById(id);
+    if (!badge) return;
+    if (unreadCount > 0 && currentActiveTab !== 'chat') {
+      badge.textContent = unreadCount;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+  });
+
+  const container = document.getElementById('chatMessagesContainer');
+  if (!container) return;
+  const msgs = state.messages || [];
+  if (msgs.length === 0) {
+    container.innerHTML = `
+      <div class="my-auto text-center py-8 px-4 space-y-1.5 opacity-75">
+        <div class="text-3xl">${cfg.emoji}💬</div>
+        <div class="text-sm font-bold">${t(`Say hi to ${escapeHtml(partnerDisplayName)}!`, `¡Saludá a ${escapeHtml(partnerDisplayName)}!`)}</div>
+        <div class="text-xs">${t('Messages sync live between both devices.', 'Los mensajes se sincronizan en vivo entre ambos dispositivos.')}</div>
+      </div>`;
+    return;
+  }
+
+  const myRole = isOwnerMode ? 'owner' : 'bunny';
+  container.innerHTML = msgs.map(m => {
+    const isMine = m.sender === myRole;
+    return `
+      <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'} max-w-[82%] ${isMine ? 'self-end' : 'self-start'}">
+        <div class="px-3.5 py-2.5 rounded-2xl text-xs md:text-sm font-semibold leading-snug break-words ${isMine ? 'themed-accent-btn rounded-br-xs' : 'surface-soft rounded-bl-xs'}">
+          ${escapeHtml(m.text)}
+        </div>
+        <span class="text-[10px] opacity-60 mt-0.5 px-1">${escapeHtml(m.time)}</span>
+      </div>`;
+  }).join('');
+}
 
 function renderTaskCard(task, compact = false) {
   const status = task.status || 'todo';
-  const isPlaceholder = Boolean(task.isPlaceholder);
-  let statusPill = '';
-  let actionControl = '';
+  const isExample = Boolean(task.isPlaceholder);
+  const displayTitle = localizeDynamicText(task.title);
+  const displayHint = localizeDynamicText(task.proofHint);
+  const roleLabel = getAnimalRoleLabel(currentAnimal);
 
-  const scheduleTag = task.scheduledTime
+  const proofBadge = task.requireProof
+    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full themed-secondary-btn">📷 ${escapeHtml(displayHint || t('Proof', 'Prueba'))}</span>`
+    : '';
+  const timeBadge = task.scheduledTime
     ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-soft">⏰ ${escapeHtml(task.scheduledTime)}</span>`
     : '';
-  const placeholderTag = isPlaceholder
-    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full themed-secondary-btn">${t('Sample', 'Ejemplo')}</span>`
+  const penaltyBadge = (isOwnerMode && task.penalty > 0 && !isExample)
+    ? `<span class="text-[10px] font-bold opacity-65">-${task.penalty} ${t('if rejected', 'si se rechaza')}</span>`
+    : '';
+  const exampleBadge = isExample
+    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-soft opacity-75">${t('Example', 'Ejemplo')}</span>`
     : '';
 
-  if (status === 'todo') {
-    statusPill = task.requireProof
-      ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full themed-secondary-btn">📷 ${escapeHtml(localizeDynamicText(task.proofHint) || t('Proof required', 'Requiere prueba'))}</span>`
-      : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full surface-soft">✨ ${t('No proof needed', 'Sin prueba requerida')}</span>`;
+  let statusChip = '';
+  let actionControl = '';
 
-    if (!isOwnerMode) {
+  if (status === 'todo') {
+    statusChip = `<span class="text-[11px] font-bold themed-highlight-text">+${task.points} pts</span>`;
+    if (isOwnerMode) {
+      actionControl = `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full surface-soft opacity-75">${t(`Waiting on ${roleLabel}`, `Esperando a ${roleLabel}`)}</span>`;
+    } else if (isExample) {
+      actionControl = `<button type="button" onclick="handleBunnyTaskAction(${task.id})" class="px-3 py-1.5 rounded-full surface-soft text-xs font-bold opacity-75 cursor-pointer">${t('Example', 'Ejemplo')}</button>`;
+    } else {
       actionControl = `
         <button type="button" onclick="handleBunnyTaskAction(${task.id})"
-          class="px-3.5 py-2 rounded-full themed-accent-btn font-bold text-xs shadow-xs active:scale-95 transition shrink-0 cursor-pointer">
-          ${task.requireProof ? t('📷 Attach Proof', '📷 Adjuntar prueba') : t('✓ Complete', '✓ Completar')}
+          class="px-3.5 py-1.5 rounded-full themed-accent-btn font-bold text-xs shadow-xs active:scale-95 transition shrink-0 cursor-pointer">
+          ${task.requireProof ? t('Done + Proof 📷', 'Listo + prueba 📷') : t('Mark Done ✓', 'Marcar hecha ✓')}
         </button>`;
-    } else {
-      actionControl = `<span class="text-[11px] font-bold opacity-65 shrink-0">${t(`Waiting for ${escapeHtml(getDisplayUserName())}`, `Esperando a ${escapeHtml(getDisplayUserName())}`)}</span>`;
     }
   } else if (status === 'review') {
-    statusPill = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full themed-accent-btn">⏳ ${t('Under Revision', 'En revisión')}</span>`;
+    statusChip = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full themed-secondary-btn">⏳ ${t('Under Revision', 'En revisión')}</span>`;
     if (isOwnerMode) {
       actionControl = `
         <button type="button" onclick="openReviewTaskModal(${task.id})"
-          class="px-3.5 py-2 rounded-full themed-secondary-btn font-bold text-xs shadow-xs active:scale-95 transition shrink-0 cursor-pointer">
-          ${task.proofDataUrl ? t('⏳ Review Proof', '⏳ Revisar prueba') : t('⏳ Review Task', '⏳ Revisar tarea')}
+          class="px-3.5 py-1.5 rounded-full themed-accent-btn font-bold text-xs shadow-xs active:scale-95 transition shrink-0 cursor-pointer">
+          ${t('Review', 'Revisar')} ${task.proofMediaType === 'video' ? '🎥' : (task.proofMediaType === 'image' ? '📷' : '♕')}
         </button>`;
     } else {
-      actionControl = `<span class="text-[11px] font-bold themed-highlight-text shrink-0">⏳ ${t('Under Revision', 'En revisión')}</span>`;
+      actionControl = `<span class="text-[11px] font-bold opacity-75 px-2.5 py-1 rounded-full surface-soft">${t('Sent to Owner', 'Enviada al Dueño')}</span>`;
     }
   } else if (status === 'approved') {
-    statusPill = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full themed-secondary-btn">✓ ${t('Approved', 'Aprobada')}</span>`;
-    if (isOwnerMode && task.repeatable !== false) {
+    statusChip = `<span class="text-[11px] font-bold text-[#5EB589]">✓ ${t('Approved', 'Aprobada')} (+${task.points})</span>`;
+    if (isOwnerMode && task.repeatable) {
       actionControl = `
         <button type="button" onclick="resetTaskToTodo(${task.id})"
-          class="px-3 py-1.5 rounded-full surface-soft font-bold text-[11px] active:scale-95 transition shrink-0 cursor-pointer">
-          🔄 ${t('Reset Again', 'Reiniciar tarea')}
+          class="px-3 py-1.5 rounded-full surface-soft font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer">
+          🔄 ${t('Reset', 'Reiniciar')}
         </button>`;
     } else {
-      actionControl = `<span class="text-xs font-bold themed-highlight-text shrink-0">${t('Done! 🎉', '¡Lista! 🎉')}</span>`;
+      actionControl = `<span class="text-xs font-bold text-[#5EB589] px-2">★</span>`;
     }
   } else if (status === 'rejected') {
-    statusPill = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full surface-soft themed-highlight-text">✕ ${t('Needs Redo', 'Debe reintentar')}</span>`;
+    statusChip = `<span class="text-[11px] font-bold themed-highlight-text">✕ ${t('Rejected — Redo', 'Rechazada — rehacer')}</span>`;
     if (!isOwnerMode) {
       actionControl = `
         <button type="button" onclick="handleBunnyTaskAction(${task.id})"
-          class="px-3.5 py-2 rounded-full themed-accent-btn font-bold text-xs shadow-xs active:scale-95 transition shrink-0 cursor-pointer">
-          ${t('✕ Rejected — Redo', '✕ Rechazada — Reintentar')}
+          class="px-3.5 py-1.5 rounded-full themed-accent-btn font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer">
+          ${t('Redo Task', 'Rehacer tarea')} 🔄
         </button>`;
     } else {
-      actionControl = `<span class="text-[11px] font-bold themed-highlight-text shrink-0">${t('Rejected', 'Rechazada')}</span>`;
+      actionControl = `<span class="text-[11px] font-bold opacity-70">${t(`Returned to ${roleLabel}`, `Devuelta a ${roleLabel}`)}</span>`;
     }
   }
 
   return `
-    <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-3 ${status === 'approved' ? 'opacity-80' : ''}">
-      <div class="flex items-start gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl surface-soft flex items-center justify-center text-lg shrink-0 mt-0.5">
+    <div class="surface-card rounded-[22px] p-3.5 flex items-center justify-between gap-2.5 ${status === 'approved' ? 'opacity-80' : ''}">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-full surface-soft flex items-center justify-center text-lg shrink-0">
           ${escapeHtml(task.emoji)}
         </div>
-        <div class="min-w-0 space-y-1">
-          <div class="font-bold text-sm leading-snug ${status === 'approved' ? 'line-through opacity-75' : ''}">
-            ${escapeHtml(localizeDynamicText(task.title))}
+        <div class="min-w-0">
+          <div class="font-bold text-sm leading-snug truncate ${status === 'approved' ? 'line-through opacity-75' : ''}">
+            ${escapeHtml(displayTitle)}
           </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-bold themed-highlight-text">+${task.points} pts</span>
-            ${placeholderTag}
-            ${scheduleTag}
-            ${statusPill}
+          <div class="flex items-center flex-wrap gap-1.5 mt-1">
+            ${statusChip}
+            ${exampleBadge}
+            ${timeBadge}
+            ${proofBadge}
+            ${penaltyBadge}
           </div>
         </div>
       </div>
@@ -2967,8 +3039,8 @@ function renderTaskCard(task, compact = false) {
       <div class="flex items-center gap-1.5 shrink-0">
         ${actionControl}
         ${isOwnerMode && !compact ? `
-          <button type="button" onclick="deleteTask(${task.id})" title="${t('Delete task', 'Eliminar tarea')}"
-            class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-xs opacity-65 hover:opacity-100 cursor-pointer">
+          <button type="button" onclick="deleteTask(${task.id})" title="Delete task"
+            class="w-7 h-7 rounded-full surface-soft opacity-60 hover:opacity-100 text-xs font-bold flex items-center justify-center cursor-pointer">
             ✕
           </button>` : ''}
       </div>
@@ -2978,13 +3050,16 @@ function renderTaskCard(task, compact = false) {
 function renderAll() {
   const cfg = getAnimalConfig(currentAnimal);
   const roleLabel = getAnimalRoleLabel(currentAnimal);
-  const displayUser = getDisplayUserName();
-  const displayPartner = getDisplayPartnerName();
+  const activeName = isOwnerMode ? getDisplayPartnerName() : getDisplayUserName();
+  const greetingHtml = `${t('Hi', 'Hola')}, <span class="themed-highlight-text">${escapeHtml(activeName)}</span>`;
+  document.getElementById('greetingContainer').innerHTML = greetingHtml;
+  const desktopGreeting = document.getElementById('desktopGreetingContainer');
+  if (desktopGreeting) desktopGreeting.innerHTML = greetingHtml;
 
-  document.getElementById('headerRoomCodeText').textContent = activeRoomCode || 'BUNNY-0000';
-  document.getElementById('settingsRoomCodeDisplay').textContent = activeRoomCode || 'BUNNY-0000';
-  const sideRoomEl = document.getElementById('sideRoomCodeText');
-  if (sideRoomEl) sideRoomEl.textContent = activeRoomCode || 'BUNNY-0000';
+  document.getElementById('headerRoomCodeText').textContent = activeRoomCode || `${cfg.brandPrefix.toUpperCase()}-0000`;
+  const sideRoomCode = document.getElementById('sideRoomCodeText');
+  if (sideRoomCode) sideRoomCode.textContent = activeRoomCode || `${cfg.brandPrefix.toUpperCase()}-0000`;
+  document.getElementById('settingsRoomCodeDisplay').textContent = activeRoomCode || `${cfg.brandPrefix.toUpperCase()}-0000`;
 
   const syncDot = document.getElementById('syncIndicatorDot');
   const sideSyncDot = document.getElementById('sideSyncDot');
@@ -2992,83 +3067,43 @@ function renderAll() {
   if (isCloudReady) {
     syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#5EB589] border-2 border-white';
     if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#5EB589]';
-    syncBadge.textContent = t('☁️ Cloud Synced', '☁️ Sincronizado');
+    syncBadge.textContent = t('☁️ Live Cloud Sync', '☁️ Sincronización en vivo');
   } else {
     syncDot.className = 'absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FFACC7] border-2 border-white';
     if (sideSyncDot) sideSyncDot.className = 'w-2 h-2 rounded-full bg-[#FFACC7]';
-    syncBadge.textContent = t('💾 Local Only', '💾 Solo local');
+    syncBadge.textContent = t('📱 Local Backup Mode', '📱 Copia local');
   }
 
-  const currentAvatar = isOwnerMode ? state.ownerAvatar : state.bunnyAvatar;
-  const partnerAvatar = isOwnerMode ? state.bunnyAvatar : state.ownerAvatar;
-  const headerProfileImg = document.getElementById('headerProfileImg');
-  const headerDefaultPawIcon = document.getElementById('headerDefaultPawIcon');
-  if (currentAvatar) {
-    headerProfileImg.src = currentAvatar;
-    headerProfileImg.classList.remove('hidden');
-    headerDefaultPawIcon.classList.add('hidden');
-  } else {
-    headerProfileImg.classList.add('hidden');
-    headerDefaultPawIcon.classList.remove('hidden');
-  }
-
-  const settingsAvatarPreviewImg = document.getElementById('settingsAvatarPreviewImg');
-  const settingsAvatarFallbackEmoji = document.getElementById('settingsAvatarFallbackEmoji');
-  const removeAvatarBtn = document.getElementById('removeAvatarBtn');
-  document.getElementById('settingsAvatarTitle').textContent = isOwnerMode
-    ? t(`${displayPartner} Profile Photo`, `Foto de perfil de ${displayPartner}`)
-    : t(`${displayUser} Profile Photo`, `Foto de perfil de ${displayUser}`);
-  if (currentAvatar) {
-    settingsAvatarPreviewImg.src = currentAvatar;
-    settingsAvatarPreviewImg.classList.remove('hidden');
-    settingsAvatarFallbackEmoji.classList.add('hidden');
-    removeAvatarBtn.classList.remove('hidden');
-  } else {
-    settingsAvatarPreviewImg.classList.add('hidden');
-    settingsAvatarFallbackEmoji.textContent = isOwnerMode ? '♕' : cfg.emoji;
-    settingsAvatarFallbackEmoji.classList.remove('hidden');
-    removeAvatarBtn.classList.add('hidden');
-  }
-
-  const greetingHtml = isOwnerMode
-    ? `${t('Hi', 'Hola')}, <span class="underline decoration-wavy decoration-2 underline-offset-4">${escapeHtml(displayPartner)}</span>`
-    : `${t('Hi', 'Hola')}, <span class="underline decoration-wavy decoration-2 underline-offset-4">${escapeHtml(displayUser)}</span>`;
-
-  document.getElementById('greetingContainer').innerHTML = greetingHtml;
-  const desktopGreetingEl = document.getElementById('desktopGreetingContainer');
-  if (desktopGreetingEl) desktopGreetingEl.innerHTML = greetingHtml;
-
-  const headerRoleBtn = document.getElementById('headerRoleBtn');
-  document.getElementById('headerRoleEmoji').textContent = isOwnerMode ? '♕' : cfg.emoji;
-  document.getElementById('headerRoleText').textContent = isOwnerMode
-    ? t('Owner Mode', 'Modo Dueño')
-    : t(`${cfg.roleLabelEn} Mode`, `Modo ${roleLabel}`);
-  document.getElementById('headerLockIcon').textContent = isOwnerMode ? '🔓' : '🔒';
-  headerRoleBtn.className = isOwnerMode
-    ? 'px-3.5 md:px-4 py-2 rounded-full themed-accent-btn text-xs md:text-sm font-bold flex items-center gap-1.5 shadow-xs active:scale-95 transition-transform cursor-pointer'
-    : 'px-3.5 md:px-4 py-2 rounded-full surface-card text-xs md:text-sm font-bold flex items-center gap-1.5 active:scale-95 transition-transform cursor-pointer';
-
-  const roleTarget = isOwnerMode ? 'owner' : 'bunny';
-  const roleAlerts = (state.notifications || []).filter(n => n.target === roleTarget);
+  const roleTarget = getCurrentPushRole();
+  const roleAlerts = (state.notifications || []).filter(n => normalizePushTargetRole(n.target) === roleTarget);
   const readSet = getReadNotifIds();
   const unreadAlerts = roleAlerts.filter(n => !readSet.has(n.id));
   const alertDot = document.getElementById('headerAlertDot');
   const liveBanner = document.getElementById('liveAlertBanner');
-  alertDot.classList.toggle('hidden', unreadAlerts.length === 0);
 
   if (unreadAlerts.length > 0) {
+    alertDot.classList.remove('hidden');
     const latest = unreadAlerts[0];
     document.getElementById('liveAlertBannerIcon').textContent = latest.icon || '🔔';
     document.getElementById('liveAlertBannerTitle').textContent = latest.title;
     document.getElementById('liveAlertBannerSub').textContent = latest.body;
-    document.getElementById('liveAlertUnreadPill').textContent = unreadAlerts.length > 1 ? `${unreadAlerts.length} ${t('new', 'nuevas')}` : t('New', 'Nueva');
+    document.getElementById('liveAlertUnreadPill').textContent = unreadAlerts.length > 1
+      ? t(`${unreadAlerts.length} New`, `${unreadAlerts.length} nuevas`)
+      : t('New', 'Nueva');
     liveBanner.classList.remove('hidden');
   } else {
+    alertDot.classList.add('hidden');
     liveBanner.classList.add('hidden');
   }
 
+  document.getElementById('headerRoleEmoji').textContent = isOwnerMode ? '♕' : cfg.emoji;
+  document.getElementById('headerRoleText').textContent = isOwnerMode
+    ? t('Owner Mode', 'Modo Dueño')
+    : t(`${roleLabel} Mode`, `Modo ${roleLabel}`);
+  document.getElementById('headerLockIcon').textContent = isOwnerMode ? '🔓' : '🔒';
+
   document.getElementById('heroBalanceLabel').textContent = isOwnerMode
-    ? t(`${displayUser}'s ${cfg.brandName} ${cfg.treatEmoji}`, `${cfg.brandName} de ${displayUser} ${cfg.treatEmoji}`)
+    ? t(`${getDisplayUserName()}'s ${cfg.brandName} ${cfg.treatEmoji}`, `${cfg.brandName} de ${getDisplayUserName()} ${cfg.treatEmoji}`)
     : t(`Your ${cfg.brandName} ${cfg.treatEmoji}`, `Tus ${cfg.brandName} ${cfg.treatEmoji}`);
   document.getElementById('pointsBalanceDisplay').textContent = state.points;
   document.getElementById('shopBalanceDisplay').textContent = state.points;
@@ -3078,282 +3113,177 @@ function renderAll() {
   quickControls.classList.toggle('hidden', !isOwnerMode);
   quickControls.classList.toggle('flex', isOwnerMode);
   document.getElementById('homeBunnyHint').classList.toggle('hidden', isOwnerMode);
+
   document.getElementById('homeAddTaskBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('tasksAddBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('ledgerLogEntryBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('shopAddRewardBtn').classList.toggle('hidden', !isOwnerMode);
+  document.getElementById('homeClearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
+  document.getElementById('clearLedgerWrapper').classList.toggle('hidden', !isOwnerMode);
+  document.getElementById('clearHistoryBtn').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('ownerRoomEditCard').classList.toggle('hidden', !isOwnerMode);
   document.getElementById('ownerResetCard').classList.toggle('hidden', !isOwnerMode);
-  document.getElementById('clearLedgerWrapper').classList.toggle('hidden', !isOwnerMode);
-  document.getElementById('clearChatBtn').classList.toggle('hidden', !isOwnerMode);
 
   document.getElementById('settingsRoleTitle').textContent = isOwnerMode
-    ? t('Owner Mode Unlocked ♕', 'Modo Dueño desbloqueado ♕')
-    : t(`${cfg.roleLabelEn} Mode Active ${cfg.emoji}`, `Modo ${roleLabel} activo ${cfg.emoji}`);
+    ? t(`Owner Mode Active (${getDisplayPartnerName()}) ♕`, `Modo Dueño activo (${getDisplayPartnerName()}) ♕`)
+    : t(`${roleLabel} Mode Active (${getDisplayUserName()}) ${cfg.emoji}`, `Modo ${roleLabel} activo (${getDisplayUserName()}) ${cfg.emoji}`);
   document.getElementById('settingsRoleSubtitle').textContent = isOwnerMode
-    ? t(`Lock to return to ${cfg.roleLabelEn} Mode & Day theme`, `Bloquear para volver al modo ${roleLabel} y tema Día`)
+    ? t(`Switch back to ${getDisplayUserName()}'s ${roleLabel} view`, `Volver a la vista ${roleLabel} de ${getDisplayUserName()}`)
     : t('Unlock Owner Mode with your 4-digit PIN', 'Desbloqueá el Modo Dueño con tu PIN de 4 dígitos');
   document.getElementById('settingsRoleToggleBtn').textContent = isOwnerMode
-    ? t('Lock Mode', 'Bloquear modo')
+    ? t(`Switch to ${roleLabel}`, `Cambiar a ${roleLabel}`)
     : t('Unlock Owner', 'Desbloquear Dueño');
 
-  document.getElementById('partnerNameDisplay').textContent = isOwnerMode ? displayUser : displayPartner;
-  const partnerPresence = formatPresenceStatus(isOwnerMode ? state.bunnyLastSeen : state.ownerLastSeen);
-  document.getElementById('partnerPresenceText').textContent = partnerPresence.label;
-  document.getElementById('partnerOnlineDot').className = `absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white ${partnerPresence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'}`;
+  renderPushNotificationSettings();
 
-  const partnerCardAvatarImg = document.getElementById('partnerCardAvatarImg');
-  const partnerCardDefaultPaw = document.getElementById('partnerCardDefaultPaw');
-  if (partnerAvatar) {
-    partnerCardAvatarImg.src = partnerAvatar;
-    partnerCardAvatarImg.classList.remove('hidden');
-    partnerCardDefaultPaw.classList.add('hidden');
-  } else {
-    partnerCardAvatarImg.classList.add('hidden');
-    partnerCardDefaultPaw.classList.remove('hidden');
-  }
-  document.getElementById('partnerCardActionBtn').textContent = isOwnerMode
-    ? t(`${cfg.roleLabelEn} Mode`, `Modo ${roleLabel}`)
-    : t('Owner Mode', 'Modo Dueño');
+  const tasks = state.tasks || [];
+  const reviewCount = tasks.filter(t => t.status === 'review').length;
+  const todoCount = tasks.filter(t => (t.status === 'todo' || t.status === 'rejected') && !t.isPlaceholder).length;
+  const badgeCount = isOwnerMode ? reviewCount : todoCount;
 
-  const partnerRoleKey = isOwnerMode ? 'bunny' : 'owner';
-  const partnerZone = state[`${partnerRoleKey}Timezone`];
-  const partnerLocation = [state[`${partnerRoleKey}City`], state[`${partnerRoleKey}Country`]].filter(Boolean).join(', ');
-  let partnerLocalTime = '';
-  if (partnerZone) {
-    try { partnerLocalTime = new Intl.DateTimeFormat([], { timeZone: partnerZone, hour: '2-digit', minute: '2-digit' }).format(new Date()); } catch (e) {}
-  }
-  document.getElementById('partnerLocalTimeText').textContent = partnerLocalTime
-    ? `${t('Partner local time', 'Hora local de tu pareja')}: ${partnerLocalTime}${partnerLocation ? ` (${partnerLocation})` : ''}`
-    : t('Your partner has not shared a time zone.', 'Tu pareja todavía no compartió su zona horaria.');
-
-  const allTasks = state.tasks || [];
-  const reviewTasks = allTasks.filter(t => t.status === 'review');
-  const actionableTasks = allTasks.filter(t => t.status === 'todo' || t.status === 'rejected' || t.status === 'review');
-
-  const badgeCount = isOwnerMode ? reviewTasks.length : actionableTasks.length;
-  ['homeTasksCountBadge', 'navTasksBadge', 'sideNavTasksBadge'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (badgeCount > 0) {
-      el.textContent = badgeCount;
-      el.classList.remove('hidden');
-    } else {
-      el.classList.add('hidden');
+  const navBadge = document.getElementById('navTasksBadge');
+  const sideNavBadge = document.getElementById('sideNavTasksBadge');
+  const homeBadge = document.getElementById('homeTasksCountBadge');
+  if (badgeCount > 0) {
+    navBadge.textContent = badgeCount;
+    navBadge.classList.remove('hidden');
+    if (sideNavBadge) {
+      sideNavBadge.textContent = badgeCount;
+      sideNavBadge.classList.remove('hidden');
     }
-  });
-
-  const summaryBanner = document.getElementById('tasksReviewSummaryBanner');
-  if (reviewTasks.length > 0) {
-    document.getElementById('tasksReviewSummaryText').textContent = isOwnerMode
-      ? (reviewTasks.length === 1
-        ? t(`1 task submitted by ${displayUser} ready for your review!`, `¡1 tarea enviada por ${displayUser} lista para revisar!`)
-        : t(`${reviewTasks.length} tasks submitted by ${displayUser} ready for your review!`, `¡${reviewTasks.length} tareas enviadas por ${displayUser} listas para revisar!`))
-      : (reviewTasks.length === 1
-        ? t(`1 task under revision by ${displayPartner}`, `1 tarea en revisión por ${displayPartner}`)
-        : t(`${reviewTasks.length} tasks under revision by ${displayPartner}`, `${reviewTasks.length} tareas en revisión por ${displayPartner}`));
-    summaryBanner.classList.remove('hidden');
+    homeBadge.textContent = isOwnerMode
+      ? t(`${badgeCount} to review`, `${badgeCount} por revisar`)
+      : t(`${badgeCount} todo`, `${badgeCount} pendientes`);
+    homeBadge.classList.remove('hidden');
   } else {
-    summaryBanner.classList.add('hidden');
+    navBadge.classList.add('hidden');
+    if (sideNavBadge) sideNavBadge.classList.add('hidden');
+    homeBadge.classList.add('hidden');
+  }
+
+  const reviewBanner = document.getElementById('tasksReviewSummaryBanner');
+  if (reviewCount > 0) {
+    reviewBanner.classList.remove('hidden');
+    document.getElementById('tasksReviewSummaryText').textContent = isOwnerMode
+      ? t(`${reviewCount} task${reviewCount > 1 ? 's' : ''} waiting for your review!`, `¡${reviewCount} ${reviewCount > 1 ? 'tareas esperan' : 'tarea espera'} tu revisión!`)
+      : t(`${reviewCount} task${reviewCount > 1 ? 's' : ''} under Owner revision`, `${reviewCount} ${reviewCount > 1 ? 'tareas en revisión del Dueño' : 'tarea en revisión del Dueño'}`);
+  } else {
+    reviewBanner.classList.add('hidden');
   }
 
   document.getElementById('tasksTabSubtitle').textContent = isOwnerMode
-    ? t(`Review ${displayUser}'s submitted proofs & add daily tasks`, `Revisá las pruebas de ${displayUser} y agregá tareas diarias`)
+    ? t(`Review ${getDisplayUserName()}'s submissions & manage tasks`, `Revisá las entregas de ${getDisplayUserName()} y administrá tareas`)
     : t(`Complete tasks & attach proof to earn ${cfg.brandName}`, `Completá tareas y adjuntá pruebas para ganar ${cfg.brandName}`);
 
   const homeTasksEl = document.getElementById('homeTasksPreview');
-  const previewTasks = allTasks.slice(0, 3);
-  if (previewTasks.length === 0) {
-    homeTasksEl.innerHTML = `<div class="surface-soft rounded-2xl p-4 text-center text-xs opacity-70">${t('No tasks yet. Owner can add tasks!', 'Todavía no hay tareas. ¡El Dueño puede agregarlas!')}</div>`;
-  } else {
-    homeTasksEl.innerHTML = previewTasks.map(t => renderTaskCard(t, true)).join('');
-  }
+  const priorityTasks = [
+    ...tasks.filter(t => t.status === 'review'),
+    ...tasks.filter(t => t.status === 'rejected'),
+    ...tasks.filter(t => t.status === 'todo'),
+    ...tasks.filter(t => t.status === 'approved')
+  ];
+  homeTasksEl.innerHTML = priorityTasks.length
+    ? priorityTasks.slice(0, 3).map(t => renderTaskCard(t, true)).join('')
+    : `<div class="surface-card rounded-[22px] p-4 text-center text-xs opacity-70">${t('No tasks yet! Owner can add tasks above ✅', '¡Todavía no hay tareas! El Dueño puede agregar arriba ✅')}</div>`;
 
   const fullTasksEl = document.getElementById('fullTasksList');
-  if (allTasks.length === 0) {
-    fullTasksEl.innerHTML = `<div class="surface-soft rounded-2xl p-5 text-center text-xs opacity-70 md:col-span-2">${t('No tasks yet. Unlock Owner Mode to add one!', 'Todavía no hay tareas. ¡Desbloqueá el Modo Dueño para agregar una!')}</div>`;
-  } else {
-    fullTasksEl.innerHTML = allTasks.map(t => renderTaskCard(t, false)).join('');
-  }
+  fullTasksEl.innerHTML = priorityTasks.length
+    ? priorityTasks.map(t => renderTaskCard(t, false)).join('')
+    : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('No tasks created yet.', 'Todavía no se crearon tareas.')}</div>`;
 
-  const homeShopEl = document.getElementById('homeShopPreview');
-  const previewRewards = (state.rewards || []).slice(0, 3);
-  homeShopEl.innerHTML = previewRewards.map(r => {
-    const canAfford = state.points >= r.cost;
-    const isPlaceholder = Boolean(r.isPlaceholder);
-    const btnText = isPlaceholder ? t('Example', 'Ejemplo') : (isOwnerMode ? `${r.cost} pts` : t('Redeem', 'Canjear'));
+  const homeShop = document.getElementById('homeShopPreview');
+  homeShop.innerHTML = state.rewards.slice(0, 2).map(r => {
+    const isExample = Boolean(r.isPlaceholder);
+    const displayTitle = localizeDynamicText(r.title);
+    const canAfford = state.points >= r.cost && !isExample;
     return `
-      <div class="surface-card rounded-[24px] p-3.5 px-4 flex items-center justify-between gap-3">
+      <div class="surface-card rounded-[22px] p-3.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-2xl surface-soft flex items-center justify-center text-lg shrink-0">
-            ${escapeHtml(r.emoji)}
-          </div>
+          <div class="w-11 h-11 rounded-full surface-soft flex items-center justify-center text-xl shrink-0">${escapeHtml(r.emoji)}</div>
           <div class="truncate">
-            <div class="font-bold text-sm truncate">${escapeHtml(localizeDynamicText(r.title))}</div>
-            <div class="text-xs font-bold themed-highlight-text">${r.cost} pts</div>
+            <div class="font-bold text-sm truncate">${escapeHtml(displayTitle)}</div>
+            <div class="text-xs font-semibold opacity-75">
+              ${isExample ? `${t('Example', 'Ejemplo')} • ` : ''}<span class="themed-highlight-text font-bold">${r.cost}</span> ${t('pts', 'pts')}
+            </div>
           </div>
         </div>
         <button type="button" onclick="redeemReward(${r.id})"
-          class="px-4 py-2 rounded-full font-bold text-xs transition shrink-0 cursor-pointer ${
-            isPlaceholder
-              ? 'surface-soft opacity-70'
-              : (isOwnerMode
-                ? 'surface-soft opacity-75'
-                : (canAfford ? 'themed-accent-btn active:scale-95 shadow-xs' : 'surface-soft opacity-60'))
-          }">
-          ${btnText}
+          class="px-4 py-2 rounded-full ${canAfford && !isOwnerMode ? 'themed-accent-btn' : 'surface-soft opacity-70'} font-bold text-xs active:scale-95 transition shrink-0 cursor-pointer">
+          ${isExample ? t('Example', 'Ejemplo') : (isOwnerMode ? `${r.cost} pts` : t('Redeem', 'Canjear'))}
         </button>
       </div>`;
   }).join('');
 
-  const fullShopEl = document.getElementById('fullShopList');
-  fullShopEl.innerHTML = (state.rewards || []).map(r => {
-    const canAfford = state.points >= r.cost;
-    const isPlaceholder = Boolean(r.isPlaceholder);
-    const btnText = isPlaceholder ? t('Example', 'Ejemplo') : (isOwnerMode ? `${r.cost} pts` : t('Redeem', 'Canjear'));
+  const fullShop = document.getElementById('fullShopList');
+  fullShop.innerHTML = state.rewards.length ? state.rewards.map(r => {
+    const isExample = Boolean(r.isPlaceholder);
+    const displayTitle = localizeDynamicText(r.title);
+    const canAfford = state.points >= r.cost && !isExample;
     return `
-      <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl surface-soft flex items-center justify-center text-xl shrink-0">
-            ${escapeHtml(r.emoji)}
-          </div>
-          <div class="truncate">
-            <div class="font-bold text-sm truncate">${escapeHtml(localizeDynamicText(r.title))}</div>
-            <div class="text-xs font-bold themed-highlight-text">${r.cost} ${cfg.brandName}</div>
+      <div class="surface-card rounded-[24px] p-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl surface-soft flex items-center justify-center text-2xl shrink-0">${escapeHtml(r.emoji)}</div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm leading-snug truncate">${escapeHtml(displayTitle)}</div>
+            <div class="text-xs font-semibold opacity-75 mt-0.5">
+              ${isExample ? `${t('Example', 'Ejemplo')} • ` : ''}<span class="themed-highlight-text font-bold">${r.cost}</span> ${cfg.brandName}
+            </div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="redeemReward(${r.id})"
-            class="px-4 py-2 rounded-full font-bold text-xs transition cursor-pointer ${
-              isPlaceholder
-                ? 'surface-soft opacity-70'
-                : (isOwnerMode
-                  ? 'surface-soft opacity-75'
-                  : (canAfford ? 'themed-accent-btn active:scale-95 shadow-xs' : 'surface-soft opacity-60'))
-            }">
-            ${btnText}
+            class="px-4 py-2 rounded-full ${canAfford && !isOwnerMode ? 'themed-accent-btn' : 'surface-soft opacity-70'} font-bold text-xs active:scale-95 transition cursor-pointer">
+            ${isExample ? t('Example', 'Ejemplo') : (isOwnerMode ? `${r.cost} pts` : t('Redeem', 'Canjear'))}
           </button>
-          ${isOwnerMode ? `
-            <button type="button" onclick="deleteReward(${r.id})" title="${t('Delete reward', 'Eliminar recompensa')}"
-              class="w-7 h-7 rounded-full surface-soft flex items-center justify-center text-xs opacity-65 hover:opacity-100 cursor-pointer">
-              ✕
-            </button>` : ''}
+          ${isOwnerMode ? `<button type="button" onclick="deleteReward(${r.id})" class="w-7 h-7 rounded-full surface-soft opacity-60 hover:opacity-100 text-xs font-bold flex items-center justify-center cursor-pointer">✕</button>` : ''}
         </div>
       </div>`;
-  }).join('');
+  }).join('') : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('No rewards yet! Owner can add treats above 🍓', '¡Todavía no hay recompensas! El Dueño puede agregar premios arriba 🍓')}</div>`;
 
-  const homeActEl = document.getElementById('homeActivityList');
-  const recentItems = (state.activity || []).slice(0, 3);
-  document.getElementById('homeClearHistoryBtn').classList.toggle('hidden', (state.activity || []).length === 0);
+  const homeActivity = document.getElementById('homeActivityList');
+  const recentItems = state.activity.slice(0, 3);
+  homeActivity.innerHTML = recentItems.length ? recentItems.map(item => `
+    <div class="surface-card rounded-[20px] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full ${item.amount >= 0 ? 'bg-[#5EB589]' : 'bg-[#E07A9E]'} shrink-0"></span>
+        <span class="text-sm font-semibold truncate">${escapeHtml(item.note)}</span>
+      </div>
+      <span class="text-sm font-bold ${item.amount >= 0 ? 'text-[#5EB589]' : 'themed-highlight-text'} shrink-0">
+        ${item.amount >= 0 ? '+' : ''}${item.amount}
+      </span>
+    </div>`).join('') : `<div class="surface-card rounded-[20px] p-4 text-center text-xs opacity-70">${t(`No ${cfg.brandName} logged yet ✨`, `Todavía no hay ${cfg.brandName} registrados ✨`)}</div>`;
 
-  if (recentItems.length === 0) {
-    homeActEl.innerHTML = `<div class="surface-soft rounded-2xl p-4 text-center text-xs opacity-70">${t(`No activity yet. Complete a task to earn ${cfg.brandName}! ${cfg.treatEmoji}`, `Todavía no hay actividad. ¡Completá una tarea para ganar ${cfg.brandName}! ${cfg.treatEmoji}`)}</div>`;
+  const fullLedger = document.getElementById('fullLedgerList');
+  fullLedger.innerHTML = state.activity.length ? state.activity.map(item => `
+    <div class="surface-card rounded-[22px] p-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-full surface-soft flex items-center justify-center text-sm shrink-0">${item.amount >= 0 ? cfg.treatEmoji : '🎀'}</div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm truncate">${escapeHtml(item.note)}</div>
+          <div class="text-[11px] opacity-65">${escapeHtml(item.time)}</div>
+        </div>
+      </div>
+      <span class="font-bold text-sm ${item.amount >= 0 ? 'text-[#5EB589]' : 'themed-highlight-text'} shrink-0">
+        ${item.amount >= 0 ? '+' : ''}${item.amount} pts
+      </span>
+    </div>`).join('') : `<div class="surface-card rounded-[24px] p-6 text-center text-sm opacity-70 md:col-span-2">${t('Your ledger is clean and ready for good deeds!', '¡Tu historial está limpio y listo para sumar puntos!')}</div>`;
+
+  const partnerNameEl = document.getElementById('partnerNameDisplay');
+  const partnerBtnEl = document.getElementById('partnerCardActionBtn');
+  if (isOwnerMode) {
+    partnerNameEl.textContent = getDisplayUserName();
+    partnerBtnEl.textContent = t(`${roleLabel} Mode`, `Modo ${roleLabel}`);
   } else {
-    homeActEl.innerHTML = recentItems.map(item => `
-      <div class="surface-soft rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="themed-highlight-text">${pawSvgMini}</span>
-          <span class="font-bold truncate">${escapeHtml(item.note)}</span>
-        </div>
-        <span class="font-bold shrink-0 ${item.amount >= 0 ? 'themed-highlight-text' : 'opacity-75'}">
-          ${item.amount >= 0 ? '+' : ''}${item.amount}
-        </span>
-      </div>`).join('');
+    partnerNameEl.textContent = getDisplayPartnerName();
+    partnerBtnEl.textContent = t('Owner Mode', 'Modo Dueño');
   }
 
-  const fullLedgerEl = document.getElementById('fullLedgerList');
-  document.getElementById('clearHistoryBtn').classList.toggle('hidden', !isOwnerMode || (state.activity || []).length === 0);
-  if ((state.activity || []).length === 0) {
-    fullLedgerEl.innerHTML = `<div class="surface-soft rounded-2xl p-5 text-center text-xs opacity-70 md:col-span-2">${t('No entries in the ledger yet.', 'Todavía no hay movimientos en el historial.')}</div>`;
-  } else {
-    fullLedgerEl.innerHTML = (state.activity || []).map(item => `
-      <div class="surface-card rounded-2xl p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${item.amount >= 0 ? 'themed-secondary-btn' : 'themed-accent-btn'}">
-            ${pawSvgMini}
-          </div>
-          <div class="truncate">
-            <div class="font-bold text-sm truncate">${escapeHtml(item.note)}</div>
-            <div class="text-[11px] opacity-65">${escapeHtml(item.time)}</div>
-          </div>
-        </div>
-        <div class="font-bold text-sm shrink-0 ${item.amount >= 0 ? 'themed-highlight-text' : 'opacity-80'}">
-          ${item.amount >= 0 ? '+' : ''}${item.amount} pts
-        </div>
-      </div>`).join('');
-  }
-
-  renderChatView(partnerPresence, partnerAvatar);
-  if (currentActiveTab === 'settings') {
-    renderPushNotificationSettings();
-  }
+  renderPresenceAndChat();
 }
 
-function renderChatView(partnerPresence, partnerAvatar) {
-  const myRole = isOwnerMode ? 'owner' : 'bunny';
-  const partnerRole = isOwnerMode ? 'bunny' : 'owner';
-  const partnerName = isOwnerMode ? getDisplayUserName() : getDisplayPartnerName();
-
-  document.getElementById('chatHeaderPartnerName').textContent = partnerName;
-  document.getElementById('chatHeaderPresenceText').textContent = partnerPresence.label;
-  document.getElementById('chatHeaderOnlineDot').className = `absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-white ${partnerPresence.online ? 'bg-[#5EB589]' : 'bg-[#B59CA5]'}`;
-
-  const chatAvatarImg = document.getElementById('chatHeaderAvatarImg');
-  const chatAvatarEmoji = document.getElementById('chatHeaderAvatarEmoji');
-  if (partnerAvatar) {
-    chatAvatarImg.src = partnerAvatar;
-    chatAvatarImg.classList.remove('hidden');
-    chatAvatarEmoji.classList.add('hidden');
-  } else {
-    chatAvatarImg.classList.add('hidden');
-    chatAvatarEmoji.textContent = isOwnerMode ? getAnimalConfig(currentAnimal).emoji : '♕';
-    chatAvatarEmoji.classList.remove('hidden');
-  }
-
-  const messages = state.messages || [];
-  const lastReadId = Math.max(getLastReadChatId(), Number(state[isOwnerMode ? 'ownerReadChatId' : 'bunnyReadChatId'] || 0));
-  const partnerReadId = Number(state[isOwnerMode ? 'bunnyReadChatId' : 'ownerReadChatId'] || 0);
-  const unreadIncoming = messages.filter(m => m.sender === partnerRole && m.id > lastReadId);
-
-  if (currentActiveTab === 'chat' && unreadIncoming.length > 0) {
-    markChatRead();
-  }
-
-  const unreadCount = currentActiveTab === 'chat' ? 0 : unreadIncoming.length;
-  ['navChatBadge', 'sideNavChatBadge'].forEach(id => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (unreadCount > 0) {
-      el.textContent = unreadCount;
-      el.classList.remove('hidden');
-    } else {
-      el.classList.add('hidden');
-    }
-  });
-
-  const container = document.getElementById('chatMessagesContainer');
-  if (messages.length === 0) {
-    container.innerHTML = `
-      <div class="m-auto text-center space-y-1.5 opacity-70 py-8">
-        <div class="text-3xl">💌</div>
-        <div class="text-sm font-bold">${t('No messages yet', 'Todavía no hay mensajes')}</div>
-        <div class="text-xs">${t('Say hi to', 'Saludá a')} ${escapeHtml(partnerName)}!</div>
-      </div>`;
-    return;
-  }
-
-  container.innerHTML = messages.map(m => {
-    const isMine = m.sender === myRole;
-    return `
-      <div class="flex flex-col ${isMine ? 'items-end' : 'items-start'}">
-        <div class="max-w-[82%] sm:max-w-[72%] px-4 py-2.5 rounded-2xl text-sm font-semibold leading-snug break-words ${
-          isMine ? 'themed-accent-btn rounded-br-xs' : 'surface-soft rounded-bl-xs'
-        }">
-          ${escapeHtml(m.text)}
-        </div>
-        <span class="text-[10px] opacity-60 mt-1 px-1">${escapeHtml(formatChatTime(m))}${isMine && m.id <= partnerReadId ? ` · ${t('Seen', 'Visto')}` : ''}</span>
-      </div>`;
-  }).join('');
+function formatNow() {
+  const now = new Date();
+  return now.toLocaleTimeString(currentLanguage === 'es' ? 'es-AR' : [], { hour: '2-digit', minute: '2-digit' });
 }
 
 function escapeHtml(str) {
@@ -3365,82 +3295,72 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (activeRoomCode) {
-    sendPresenceHeartbeat(document.visibilityState === 'hidden');
-  }
-});
-
-window.addEventListener('pagehide', () => {
-  if (activeRoomCode) {
-    sendPresenceHeartbeat(true);
-  }
-});
-
-document.addEventListener('click', (event) => {
-  if (animalWheelPopoverOpen && !event.target.closest('#animalWheelContainer')) {
+document.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('#animalWheelContainer') && !e.target.closest('#animalWheelPopover')) {
     setAnimalWheelPopoverOpen(false);
   }
 });
 
-window.setLanguage = setLanguage;
-window.setThemePalette = setThemePalette;
-window.toggleTheme = toggleTheme;
-window.handleRoleToggle = handleRoleToggle;
-window.openAlertsModal = openAlertsModal;
-window.handleProfileBadgeClick = handleProfileBadgeClick;
-window.handleGreetingClick = handleGreetingClick;
-window.copyRoomCode = copyRoomCode;
-window.copyInviteLink = copyInviteLink;
-window.switchTab = switchTab;
-window.openPointsModal = openPointsModal;
-window.setPointsMode = setPointsMode;
-window.submitPointsModal = submitPointsModal;
-window.quickAdjustPoints = quickAdjustPoints;
-window.openAddTaskModal = openAddTaskModal;
-window.setScheduledTimePreset = setScheduledTimePreset;
-window.toggleTaskProofSwitch = toggleTaskProofSwitch;
-window.setProofPreset = setProofPreset;
-window.toggleTaskRepeatableSwitch = toggleTaskRepeatableSwitch;
-window.submitNewTask = submitNewTask;
-window.deleteTask = deleteTask;
-window.resetTaskToTodo = resetTaskToTodo;
-window.handleBunnyTaskAction = handleBunnyTaskAction;
-window.handleProofFileSelected = handleProofFileSelected;
-window.confirmSubmitProof = confirmSubmitProof;
-window.openReviewTaskModal = openReviewTaskModal;
-window.openFullscreenImage = openFullscreenImage;
-window.handleOwnerRejectTask = handleOwnerRejectTask;
-window.handleOwnerAcceptTask = handleOwnerAcceptTask;
-window.redeemReward = redeemReward;
-window.openAddRewardModal = openAddRewardModal;
-window.submitNewReward = submitNewReward;
-window.deleteReward = deleteReward;
-window.saveLocalTimeProfile = saveLocalTimeProfile;
-window.requestSystemNotificationPermission = requestSystemNotificationPermission;
-window.toggleRolePushNotifications = toggleRolePushNotifications;
-window.saveRolePushPreferences = saveRolePushPreferences;
-window.handleProfileAvatarUpload = handleProfileAvatarUpload;
-window.removeCurrentProfileAvatar = removeCurrentProfileAvatar;
-window.leaveSpaceToWelcome = leaveSpaceToWelcome;
-window.saveSettingsFromTab = saveSettingsFromTab;
-window.openConfirmResetModal = openConfirmResetModal;
-window.confirmResetApp = confirmResetApp;
-window.clearHistory = clearHistory;
-window.sendChatMessage = sendChatMessage;
-window.clearChatHistory = clearChatHistory;
-window.submitOwnerPin = submitOwnerPin;
-window.clearAlertsForCurrentRole = clearAlertsForCurrentRole;
-window.closeModal = closeModal;
-window.handleWelcomeJoin = handleWelcomeJoin;
-window.handleWelcomeCreate = handleWelcomeCreate;
-window.handleAnimalWheelPointerDown = handleAnimalWheelPointerDown;
-window.handleAnimalWheelPointerMove = handleAnimalWheelPointerMove;
-window.handleAnimalWheelPointerUp = handleAnimalWheelPointerUp;
-window.handleAnimalWheelScroll = handleAnimalWheelScroll;
-window.requestAnimalChange = requestAnimalChange;
-window.cancelAnimalChange = cancelAnimalChange;
-window.confirmAnimalChange = confirmAnimalChange;
-window.spinAndRequestAnimalChange = spinAndRequestAnimalChange;
+// Exponer handlers globales para atributos onclick del HTML
+Object.assign(window, {
+  setLanguage,
+  setThemePalette,
+  toggleTheme,
+  switchTab,
+  copyRoomCode,
+  copyInviteLink,
+  handleGreetingClick,
+  handleProfileBadgeClick,
+  handleRoleToggle,
+  openAlertsModal,
+  openPointsModal,
+  quickAdjustPoints,
+  setPointsMode,
+  submitPointsModal,
+  openAddTaskModal,
+  setScheduledTimePreset,
+  toggleTaskProofSwitch,
+  toggleTaskRepeatableSwitch,
+  submitNewTask,
+  deleteTask,
+  resetTaskToTodo,
+  handleBunnyTaskAction,
+  handleProofFileSelected,
+  confirmSubmitProof,
+  openReviewTaskModal,
+  openFullscreenImage,
+  handleOwnerAcceptTask,
+  handleOwnerRejectTask,
+  redeemReward,
+  openAddRewardModal,
+  submitNewReward,
+  deleteReward,
+  saveLocalTimeProfile,
+  requestSystemNotificationPermission,
+  toggleRolePushNotifications,
+  saveRolePushPreferences,
+  handleProfileAvatarUpload,
+  removeCurrentProfileAvatar,
+  leaveSpaceToWelcome,
+  saveSettingsFromTab,
+  openConfirmResetModal,
+  confirmResetApp,
+  clearHistory,
+  sendChatMessage,
+  clearChatHistory,
+  submitOwnerPin,
+  clearAlertsForCurrentRole,
+  closeModal,
+  handleWelcomeJoin,
+  handleWelcomeCreate,
+  handleAnimalWheelPointerDown,
+  handleAnimalWheelPointerMove,
+  handleAnimalWheelPointerUp,
+  handleAnimalWheelScroll,
+  requestAnimalChange,
+  cancelAnimalChange,
+  confirmAnimalChange,
+  spinAndRequestAnimalChange
+});
 
 initApp();
